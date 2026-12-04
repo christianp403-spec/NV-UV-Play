@@ -9,7 +9,7 @@
   <link rel="alternate" hreflang="en" href="news.html">
   <link rel="icon" type="image/png" href="assets/wordmark.png">
   <meta name="description" content="NV-UV Play 2.1.13 · Der Kurveneditor ist jetzt einfacher">
-  <link rel="stylesheet" href="styles.css?v=20261204-2113">
+  <link rel="stylesheet" href="styles.css?v=20261205-2113">
   <link rel="stylesheet" href="site-search.css?v=20261022-inline">
   <script src="guide.de.js?v=20261102-overlay-219" defer></script>
   <script src="guide-app.js?v=20261021-search" defer></script>
@@ -55,10 +55,6 @@
 <section class="update-preview" id="updates-2113" aria-labelledby="update-2113-title">
   <p class="eyebrow">NV-UV Play v2.1.13</p>
   <h2 id="update-2113-title">Der Kurveneditor ist jetzt einfacher</h2>
-  <div id="curve-2113">
-    <p class="release-intro">Du siehst schon vor dem Anwenden, wie deine Kurve aussieht. Du kannst sie direkt in einem Profilslot speichern oder erst im Spiel ausprobieren.</p>
-    <figure class="release-wide-image"><a href="assets/play-curve-editor-de-v2.1.13.png" target="_blank" rel="noopener"><img src="assets/play-curve-editor-de-v2.1.13.png" width="1800" height="1308" alt="Kurveneditor mit markiertem Punkt bei 900 mV und der Schaltfläche „Kurve speichern“ rechts."></a><figcaption>Die gestrichelte Vorschau zeigt, wie die Kurve ab 900 mV bei 2700 MHz flach verläuft.</figcaption></figure>
-  </div>
   <nav class="release-topics" aria-label="Themen in Version 2.1.13">
     <a href="#curve-2113">Kurveneditor</a>
     <a href="#overlay-2113">Overlay</a>
@@ -68,6 +64,32 @@
     <a href="#diagnostics-2113">Diagnose</a>
     <a href="#games-2113">Spiele</a>
   </nav>
+  <div id="curve-2113">
+    <p class="release-intro">Du siehst schon vor dem Anwenden, wie deine Kurve aussieht. Du kannst sie direkt in einem Profilslot speichern oder erst im Spiel ausprobieren.</p>
+    <figure id="curve-editor-example-2113" class="release-wide-image"><a href="assets/play-curve-editor-de-v2.1.13.png" target="_blank" rel="noopener"><img src="assets/play-curve-editor-de-v2.1.13.png" width="1800" height="1308" alt="Kurveneditor mit markiertem Punkt bei 900 mV und der Schaltfläche „Kurve speichern“ rechts."></a><figcaption>Die gestrichelte Vorschau zeigt, wie die Kurve ab 900 mV bei 2700 MHz flach verläuft.</figcaption></figure>
+  </div>
+  <section class="release-feature-section release-curve-guide" id="curve-mode-2113">
+    <div>
+      <h3>Was macht der Modus?</h3>
+      <p>Der separate Flatline-Button entfällt. Unter <strong>Modus</strong> ist Flatline schon ausgewählt.</p>
+      <ul class="release-steps">
+        <li><strong>Flatline + Gradient</strong> lässt den Takt bis zum Zielpunkt nach GPU-Vorgabe ansteigen. Danach bleibt er gleich. Je nach GPU heißt der Modus <strong>Flatline + Vorgabe</strong>.</li>
+        <li><strong>Ausgewählter Punkt</strong> macht die Kurve ab deinem Punkt waagerecht. Links davon bleiben deine Werte erhalten.</li>
+        <li><strong>Freie Punktbearbeitung</strong> übernimmt jeden Punkt so, wie du ihn setzt.</li>
+      </ul>
+      <p>Ziehe einen Punkt oder gib den Zieltakt oder Offset ein. Fahre über <strong>Kurve speichern</strong>, um die Flatline zu sehen.</p>
+      <p><kbd>Strg+Alt+F</kbd> bereitet die Flatline im Entwurf vor. Mit <kbd>Strg+Alt+A</kbd> kommst du direkt zur Auswahl zum Anwenden oder Speichern. Play bereitet die gewählte Flatline dabei gleich mit vor.</p>
+    </div>
+    <figure><a href="assets/play-curve-mode-de-v2.1.13.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/play-curve-mode-de-v2.1.13.png" width="768" height="526" alt="Geöffnetes Modus-Menü im Kurveneditor mit einem Häkchen bei „Flatline + Gradient“."></a></figure>
+  </section>
+  <section class="release-feature-section release-curve-guide" id="curve-profile-2113">
+    <div>
+      <h3>Kurve als Profil speichern</h3>
+      <p>Klicke auf <strong>Kurve speichern</strong>, gib deinem neuen Profil einen Namen und wähle bei Bedarf einen Slot. Mit <strong>Anwenden und speichern</strong> wird die Kurve aktiv und bleibt unter <strong>Meine Profile</strong> verfügbar.</p>
+      <p>Zum Ausprobieren wählst du <strong>Nur anwenden</strong>. Bei einem <a href="assets/play-slot-de-v2.1.13.png" target="_blank" rel="noopener">belegten Slot</a> ist das vorausgewählt. Gefällt dir die Kurve, kannst du sie später über <strong>Kurve speichern</strong> behalten.</p>
+    </div>
+    <figure><a href="assets/play-curve-profile-de-v2.1.13.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/play-curve-profile-de-v2.1.13.png" width="795" height="573" alt="Speicherdialog mit dem Profilnamen „2700 MHz @ 900 mV“, Slot 3 und der Schaltfläche „Anwenden und speichern“."></a><figcaption>Im Beispiel bekommt die Kurve „2700 MHz @ 900 mV“ den Slot 3. Das bisherige Profil bleibt in der Liste.</figcaption></figure>
+  </section>
   <section class="release-feature-section" id="overlay-2113">
     <h3>Weniger CPU-Last auf dem Desktop</h3>
     <p>Ist das Desktop-Overlay ausgeblendet, pausiert Play die NVIDIA-Abfragen. Du kannst NVIDIA unter <strong>Gemischte Quellen</strong> verbunden lassen. Im erkannten Spiel oder in der Vorschau sind die Messwerte automatisch wieder da.</p>

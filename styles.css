@@ -296,3 +296,6 @@ body.story-image-open{overflow:hidden}#story-image-dialog{padding:0;width:min(15
 /* One-time update migration notice. Keep visible before downloads and news. */
 
 #updates-2113 .release-vix-2113{max-width:680px;margin:20px 0}
+#updates-2113 .release-curve-guide{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start;gap:20px 36px}
+#updates-2113 .release-curve-guide kbd{white-space:nowrap}
+@media(max-width:800px){#updates-2113 .release-curve-guide{grid-template-columns:minmax(0,1fr)}#updates-2113 .release-curve-guide figure{max-width:520px}}

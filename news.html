@@ -9,7 +9,7 @@
   <link rel="alternate" hreflang="en" href="news.html">
   <link rel="icon" type="image/png" href="assets/wordmark.png">
   <meta name="description" content="NV-UV Play 2.1.13 · The curve editor is now easier to use">
-  <link rel="stylesheet" href="styles.css?v=20261204-2113">
+  <link rel="stylesheet" href="styles.css?v=20261205-2113">
   <link rel="stylesheet" href="site-search.css?v=20261022-inline">
   <script src="guide.en.js?v=20261102-overlay-219" defer></script>
   <script src="guide.ui.en.js?v=20261015-v2.1.2" defer></script>
@@ -56,10 +56,6 @@
 <section class="update-preview" id="updates-2113" aria-labelledby="update-2113-title">
   <p class="eyebrow">NV-UV Play v2.1.13</p>
   <h2 id="update-2113-title">The curve editor is now easier to use</h2>
-  <div id="curve-2113">
-    <p class="release-intro">You can see what your curve looks like before you apply it. Save it straight to a profile slot or try it in a game first.</p>
-    <figure class="release-wide-image"><a href="assets/play-curve-editor-en-v2.1.13.png" target="_blank" rel="noopener"><img src="assets/play-curve-editor-en-v2.1.13.png" width="1650" height="1308" alt="Curve editor with the 900 mV point selected and the Save curve button on the right."></a><figcaption>The dashed preview shows the curve staying at 2700 MHz from 900 mV onward.</figcaption></figure>
-  </div>
   <nav class="release-topics" aria-label="Topics in version 2.1.13">
     <a href="#curve-2113">Curve editor</a>
     <a href="#overlay-2113">Overlay</a>
@@ -69,6 +65,32 @@
     <a href="#diagnostics-2113">Diagnostics</a>
     <a href="#games-2113">Games</a>
   </nav>
+  <div id="curve-2113">
+    <p class="release-intro">You can see what your curve looks like before you apply it. Save it straight to a profile slot or try it in a game first.</p>
+    <figure id="curve-editor-example-2113" class="release-wide-image"><a href="assets/play-curve-editor-en-v2.1.13.png" target="_blank" rel="noopener"><img src="assets/play-curve-editor-en-v2.1.13.png" width="1650" height="1308" alt="Curve editor with the 900 mV point selected and the Save curve button on the right."></a><figcaption>The dashed preview shows the curve staying at 2700 MHz from 900 mV onward.</figcaption></figure>
+  </div>
+  <section class="release-feature-section release-curve-guide" id="curve-mode-2113">
+    <div>
+      <h3>Choose how to edit your curve</h3>
+      <p>The separate Flatline button is gone. Open <strong>Mode</strong> to see the choices. Flatline is selected by default.</p>
+      <ul class="release-steps">
+        <li><strong>Flatline + gradient</strong> uses your GPU’s preset for the rise up to your target, then holds the clock steady. On some GPUs this mode is called <strong>Flatline + preset</strong>.</li>
+        <li><strong>Selected point</strong> flattens the curve from your point to the right. The points on the left keep their values.</li>
+        <li><strong>Free point editing</strong> keeps each point where you put it.</li>
+      </ul>
+      <p>Drag a point or enter a target clock or offset. Hover over <strong>Save curve</strong> to preview the flatline.</p>
+      <p><kbd>Ctrl+Alt+F</kbd> prepares the flatline in your draft. <kbd>Ctrl+Alt+A</kbd> takes you straight to the apply and save options, preparing the selected flatline as part of that step.</p>
+    </div>
+    <figure><a href="assets/play-curve-mode-en-v2.1.13.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/play-curve-mode-en-v2.1.13.png" width="750" height="490" alt="The curve editor’s Mode menu with Flatline + gradient selected."></a></figure>
+  </section>
+  <section class="release-feature-section release-curve-guide" id="curve-profile-2113">
+    <div>
+      <h3>Save your curve as a profile</h3>
+      <p>Click <strong>Save curve</strong>, name your new profile and choose a slot if you want one. <strong>Apply and save</strong> activates the curve and keeps it in <strong>My profiles</strong>.</p>
+      <p>To try the curve first, choose <strong>Apply only</strong>. It’s the default for an <a href="assets/play-slot-en-v2.1.13.png" target="_blank" rel="noopener">occupied slot</a>. If you like the curve, open <strong>Save curve</strong> again to keep it.</p>
+    </div>
+    <figure><a href="assets/play-curve-profile-en-v2.1.13.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/play-curve-profile-en-v2.1.13.png" width="795" height="573" alt="Save dialog with the profile name 2700 MHz @ 900 mV, slot 3 selected and the Apply and save button."></a><figcaption>In this example, slot 3 gets the new “2700 MHz @ 900 mV” profile. The previous profile stays in your list.</figcaption></figure>
+  </section>
   <section class="release-feature-section" id="overlay-2113">
     <h3>Lower CPU usage on the desktop</h3>
     <p>Play pauses NVIDIA queries when the desktop overlay is hidden. You can leave NVIDIA connected under <strong>Mixed Setup</strong>. Readings return automatically in a recognized game or when you open the preview.</p>
