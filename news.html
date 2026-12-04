@@ -8,8 +8,8 @@
   <link rel="alternate" hreflang="de" href="neuigkeiten.html">
   <link rel="alternate" hreflang="en" href="news.html">
   <link rel="icon" type="image/png" href="assets/wordmark.png">
-  <meta name="description" content="NV-UV Play 2.1.12.1 · Hotfix for Scanner startup">
-  <link rel="stylesheet" href="styles.css?v=20261124-21121">
+  <meta name="description" content="NV-UV Play 2.1.13 · The curve editor is now easier to use">
+  <link rel="stylesheet" href="styles.css?v=20261204-2113">
   <link rel="stylesheet" href="site-search.css?v=20261022-inline">
   <script src="guide.en.js?v=20261102-overlay-219" defer></script>
   <script src="guide.ui.en.js?v=20261015-v2.1.2" defer></script>
@@ -26,11 +26,12 @@
 </header>
 <main id="top">
   <nav class="section-nav news-version-nav wrap" aria-label="Versions">
+    <a href="#updates-2113">2.1.13</a>
     <a href="#updates-21121">2.1.12.1</a>
-    <a href="#updates-2112">2.1.12</a>
     <details class="news-version-menu" data-news-version-menu>
       <summary>Older versions</summary>
       <ul class="news-version-list">
+        <li><a href="#updates-2112">2.1.12</a></li>
         <li><a href="#updates-21111">2.1.11.1</a></li>
         <li><a href="#updates-2111">2.1.11</a></li>
         <li><a href="#updates-2110">2.1.10</a></li>
@@ -52,12 +53,62 @@
   </nav>
   <section class="guide-section wrap" aria-labelledby="news-title">
     <div class="section-heading"><div><p class="eyebrow">UPDATES AND DEVELOPMENT</p><h1 id="news-title">Play News</h1></div></div>
+<section class="update-preview" id="updates-2113" aria-labelledby="update-2113-title">
+  <p class="eyebrow">NV-UV Play v2.1.13</p>
+  <h2 id="update-2113-title">The curve editor is now easier to use</h2>
+  <div id="curve-2113">
+    <p class="release-intro">You can see what your curve looks like before you apply it. Save it straight to a profile slot or try it in a game first.</p>
+    <figure class="release-wide-image"><a href="assets/play-curve-editor-en-v2.1.13.png" target="_blank" rel="noopener"><img src="assets/play-curve-editor-en-v2.1.13.png" width="1650" height="1308" alt="Curve editor with the 900 mV point selected and the Save curve button on the right."></a><figcaption>The dashed preview shows the curve staying at 2700 MHz from 900 mV onward.</figcaption></figure>
+  </div>
+  <nav class="release-topics" aria-label="Topics in version 2.1.13">
+    <a href="#curve-2113">Curve editor</a>
+    <a href="#overlay-2113">Overlay</a>
+    <a href="#dcc-2113">DCC and VSync</a>
+    <a href="#vbios-2113">Vix integration</a>
+    <a href="#stabilizer-2113">Stabilizer</a>
+    <a href="#diagnostics-2113">Diagnostics</a>
+    <a href="#games-2113">Games</a>
+  </nav>
+  <section class="release-feature-section" id="overlay-2113">
+    <h3>Lower CPU usage on the desktop</h3>
+    <p>Play pauses NVIDIA queries when the desktop overlay is hidden. You can leave NVIDIA connected under <strong>Mixed Setup</strong>. Readings return automatically in a recognized game or when you open the preview.</p>
+    <p>If Play can’t identify a game’s graphics API, it pauses the search. Switching back to the game or turning the reading on again starts another attempt. The FPS counter keeps running.</p>
+  </section>
+  <section class="release-feature-section" id="dcc-2113">
+    <h3>VSync follows your driver setting</h3>
+    <p>Turn VSync off in the NVIDIA Control Panel and Play shows <strong>Off</strong> too. In Play, click <strong>Apply</strong> to change that same setting, even with DCC off. Switching DCC on or off keeps your choice.</p>
+    <p>After standby, DCC checks which GPU and game are active. If a second NVIDIA card has appeared, the experimental efficiency mode pauses. After a full Windows restart, Play turns the mode back on if you had it enabled and it can identify the card.</p>
+  </section>
+  <section class="release-feature-section" id="vbios-2113">
+    <h3>Better Vix integration for fan and GPU clock settings</h3>
+    <p>With Vix, you can now change more of your graphics card’s settings directly in Play. Depending on the card’s BIOS, you can set a target fan speed in RPM or control the fans by percentage. Open <strong>Vix setup</strong> to install or update the Vix tools.</p>
+    <p>Open the advanced options to see which GPU clock and idle power settings your BIOS supports. Hover over a value to see what it does. For example, you can see which load level the GPU uses to adjust its clock and what that value was in the original BIOS. Changes take effect after Windows restarts.</p>
+    <figure class="release-vix-2113"><a href="assets/play-vix-clock-en-v2.1.13.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/play-vix-clock-en-v2.1.13.png" width="1178" height="394" alt="The Vix clock behaviour and idle power panel showing the graphics load target."></a><figcaption>The saved load target here is 44%. Choose Use original to select the BIOS value of 40% again.</figcaption></figure>
+    <p>You can also <a href="assets/play-vix-fans-en-v2.1.13.png" target="_blank" rel="noopener">reset just the fan settings</a> to restore the original fan curve and keep your power and offset values.</p>
+  </section>
+  <section class="release-feature-section" id="stabilizer-2113">
+    <h3>Raising voltage only</h3>
+    <p>When Stabilizer only raises voltage, the frequency step shows <strong>0 MHz</strong>. Switch back to frequency reduction and your chosen step returns. Resetting a correction also cancels its pending recovery.</p>
+    <p>Play draws its windows using the CPU while Stabilizer is active or a scan is running. At other times it can use the GPU.</p>
+  </section>
+  <section class="release-feature-section" id="diagnostics-2113">
+    <h3>More detail in diagnostic reports</h3>
+    <p>If usage is high, you can now see how much CPU and memory Play is using. For VSync, the report shows the driver value before and after DCC startup and whether Play changed it.</p>
+  </section>
+  <section class="release-feature-section" id="games-2113">
+    <h3>Four more games for Games only mode</h3>
+    <p>Database 2.55 contains <strong>779 games</strong>. Play now recognizes Deep Rock Galactic, Deep Rock Galactic: Survivor, Diablo Immortal and Petit Planet automatically in <strong>Games only</strong> overlay mode. All four use Balanced as their starting profile.</p>
+  </section>
+</section>
+
 <section class="update-preview" id="updates-21121" aria-labelledby="update-21121-title">
   <p class="eyebrow">NV-UV Play v2.1.12.1</p>
   <h2 id="update-21121-title">Hotfix for Scanner startup</h2>
   <p class="release-intro">In Play 2.1.11.1 and 2.1.12, the Scanner could stop during calibration on some Windows systems. This happened when Play needed to compile a shader, for example on the first scan with an empty shader cache. This hotfix fixes the calibration error.</p>
 </section>
 
+<details class="news-archive">
+  <summary>NV-UV Play v2.1.12</summary>
 <section class="update-preview" id="updates-2112" aria-labelledby="update-2112-title">
   <p class="eyebrow">NEW IN VERSION 2.1.12</p>
   <h2 id="update-2112-title">The overlay can now monitor two NVIDIA cards at once</h2>
@@ -93,6 +144,8 @@
     <p>Version 2.52 contains 758 games. The five additions since 2.50 are KovaaK’s, Hell is Us, Star Citizen, Dawn of War: Definitive Edition and RetroSpace.</p>
   </section>
 </section>
+
+</details>
 
 <details class="news-archive">
   <summary>NV-UV Play v2.1.11.1</summary>
