@@ -8,7 +8,7 @@
   <link rel="alternate" hreflang="de" href="neuigkeiten.html">
   <link rel="alternate" hreflang="en" href="news.html">
   <link rel="icon" type="image/png" href="assets/wordmark.png">
-  <meta name="description" content="NV-UV Play 2.1.13 · The curve editor is now easier to use">
+  <meta name="description" content="NV-UV Play 2.1.13 · The curve editor is now a little simpler">
   <link rel="stylesheet" href="styles.css?v=20261205-2113">
   <link rel="stylesheet" href="site-search.css?v=20261022-inline">
   <script src="guide.en.js?v=20261102-overlay-219" defer></script>
@@ -55,7 +55,7 @@
     <div class="section-heading"><div><p class="eyebrow">UPDATES AND DEVELOPMENT</p><h1 id="news-title">Play News</h1></div></div>
 <section class="update-preview" id="updates-2113" aria-labelledby="update-2113-title">
   <p class="eyebrow">NV-UV Play v2.1.13</p>
-  <h2 id="update-2113-title">The curve editor is now easier to use</h2>
+  <h2 id="update-2113-title">The curve editor is now a little simpler</h2>
   <nav class="release-topics" aria-label="Topics in version 2.1.13">
     <a href="#curve-2113">Curve editor</a>
     <a href="#overlay-2113">Overlay</a>
@@ -92,8 +92,9 @@
     <figure><a href="assets/play-curve-profile-en-v2.1.13.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/play-curve-profile-en-v2.1.13.png" width="795" height="573" alt="Save dialog with the profile name 2700 MHz @ 900 mV, slot 3 selected and the Apply and save button."></a><figcaption>In this example, slot 3 gets the new “2700 MHz @ 900 mV” profile. The previous profile stays in your list.</figcaption></figure>
   </section>
   <section class="release-feature-section" id="overlay-2113">
-    <h3>Lower CPU usage on the desktop</h3>
-    <p>Play pauses NVIDIA queries when the desktop overlay is hidden. You can leave NVIDIA connected under <strong>Mixed Setup</strong>. Readings return automatically in a recognized game or when you open the preview.</p>
+    <h3 id="rendering-2113">App rendering changes and lower CPU usage on the desktop</h3>
+    <p>For stability, Play uses the CPU to draw its own windows while Stabilizer is active or a scan is running. Once both are inactive, the GPU can take over again.</p>
+    <p>When the desktop overlay is hidden, Play pauses its NVIDIA queries for the overlay. This saves CPU time even if NVIDIA stays connected under <strong>Mixed Setup</strong>. Play requests readings again when you open the preview or switch to a recognized game.</p>
     <p>If Play can’t identify a game’s graphics API, it pauses the search. Switching back to the game or turning the reading on again starts another attempt. The FPS counter keeps running.</p>
   </section>
   <section class="release-feature-section" id="dcc-2113">
@@ -111,16 +112,11 @@
   <section class="release-feature-section" id="stabilizer-2113">
     <h3>Raising voltage only</h3>
     <p>When Stabilizer only raises voltage, the frequency step shows <strong>0 MHz</strong>. Switch back to frequency reduction and your chosen step returns. Resetting a correction also cancels its pending recovery.</p>
-    <p>Play draws its windows using the CPU while Stabilizer is active or a scan is running. At other times it can use the GPU.</p>
   </section>
-  <section class="release-feature-section" id="diagnostics-2113">
-    <h3>More detail in diagnostic reports</h3>
-    <p>If usage is high, you can now see how much CPU and memory Play is using. For VSync, the report shows the driver value before and after DCC startup and whether Play changed it.</p>
-  </section>
-  <section class="release-feature-section" id="games-2113">
-    <h3>Four more games for Games only mode</h3>
-    <p>Database 2.55 contains <strong>779 games</strong>. Play now recognizes Deep Rock Galactic, Deep Rock Galactic: Survivor, Diablo Immortal and Petit Planet automatically in <strong>Games only</strong> overlay mode. All four use Balanced as their starting profile.</p>
-  </section>
+  <ul class="release-feature-section release-steps">
+    <li id="diagnostics-2113">Improved diagnostic reports</li>
+    <li id="games-2113">Updated game database</li>
+  </ul>
 </section>
 
 <section class="update-preview" id="updates-21121" aria-labelledby="update-21121-title">

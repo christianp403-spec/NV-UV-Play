@@ -8,7 +8,7 @@
   <link rel="alternate" hreflang="de" href="neuigkeiten.html">
   <link rel="alternate" hreflang="en" href="news.html">
   <link rel="icon" type="image/png" href="assets/wordmark.png">
-  <meta name="description" content="NV-UV Play 2.1.13 · Der Kurveneditor ist jetzt einfacher">
+  <meta name="description" content="NV-UV Play 2.1.13 · Der Kurveneditor ist jetzt etwas einfacher gehalten">
   <link rel="stylesheet" href="styles.css?v=20261205-2113">
   <link rel="stylesheet" href="site-search.css?v=20261022-inline">
   <script src="guide.de.js?v=20261102-overlay-219" defer></script>
@@ -54,7 +54,7 @@
     <div class="section-heading"><div><p class="eyebrow">UPDATES UND ENTWICKLUNG</p><h1 id="news-title">Play-Neuigkeiten</h1></div></div>
 <section class="update-preview" id="updates-2113" aria-labelledby="update-2113-title">
   <p class="eyebrow">NV-UV Play v2.1.13</p>
-  <h2 id="update-2113-title">Der Kurveneditor ist jetzt einfacher</h2>
+  <h2 id="update-2113-title">Der Kurveneditor ist jetzt etwas einfacher gehalten</h2>
   <nav class="release-topics" aria-label="Themen in Version 2.1.13">
     <a href="#curve-2113">Kurveneditor</a>
     <a href="#overlay-2113">Overlay</a>
@@ -91,8 +91,9 @@
     <figure><a href="assets/play-curve-profile-de-v2.1.13.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/play-curve-profile-de-v2.1.13.png" width="795" height="573" alt="Speicherdialog mit dem Profilnamen „2700 MHz @ 900 mV“, Slot 3 und der Schaltfläche „Anwenden und speichern“."></a><figcaption>Im Beispiel bekommt die Kurve „2700 MHz @ 900 mV“ den Slot 3. Das bisherige Profil bleibt in der Liste.</figcaption></figure>
   </section>
   <section class="release-feature-section" id="overlay-2113">
-    <h3>Weniger CPU-Last auf dem Desktop</h3>
-    <p>Ist das Desktop-Overlay ausgeblendet, pausiert Play die NVIDIA-Abfragen. Du kannst NVIDIA unter <strong>Gemischte Quellen</strong> verbunden lassen. Im erkannten Spiel oder in der Vorschau sind die Messwerte automatisch wieder da.</p>
+    <h3 id="rendering-2113">Angepasstes App-Rendering und weniger CPU-Last auf dem Desktop</h3>
+    <p>Solange der Stabilizer aktiv ist oder ein Scan läuft, nutzt Play für seine Fenster die CPU. Das sorgt für mehr Stabilität. Sind beide inaktiv, kann die GPU die Darstellung wieder übernehmen.</p>
+    <p>Ist das Desktop-Overlay ausgeblendet, pausiert Play die NVIDIA-Abfragen für das Overlay. Das spart CPU-Zeit, auch wenn NVIDIA unter <strong>Gemischte Quellen</strong> verbunden bleibt. Öffnest du die Vorschau oder wechselst in ein erkanntes Spiel, ruft Play die Messwerte wieder ab.</p>
     <p>Findet Play die Grafik-API eines Spiels nicht, pausiert die Suche. Sobald du zurück ins Spiel wechselst oder den Messwert erneut einschaltest, versucht Play es wieder. Die FPS-Anzeige läuft weiter.</p>
   </section>
   <section class="release-feature-section" id="dcc-2113">
@@ -110,16 +111,11 @@
   <section class="release-feature-section" id="stabilizer-2113">
     <h3>Nur Spannung erhöhen</h3>
     <p>Hebt der Stabilizer nur die Spannung an, zeigt der Frequenzschritt <strong>0 MHz</strong>. Wechselst du zurück zur Taktsenkung, ist deine gewählte Schrittweite wieder da. Setzt du eine Korrektur zurück, entfällt auch ihre geplante Wiederherstellung.</p>
-    <p>Bei aktivem Stabilizer oder während eines Scans zeichnet Play seine Fenster über die CPU. Sonst kann die GPU übernehmen.</p>
   </section>
-  <section class="release-feature-section" id="diagnostics-2113">
-    <h3>Mehr Angaben im Diagnosebericht</h3>
-    <p>Bei hoher Auslastung siehst du jetzt, wie viel CPU und Arbeitsspeicher Play nutzt. Bei VSync zeigt der Bericht den Treiberwert vor und nach dem DCC-Start und ob Play ihn geändert hat.</p>
-  </section>
-  <section class="release-feature-section" id="games-2113">
-    <h3>Vier neue Spiele für „Nur Spiele“</h3>
-    <p>Datenbank 2.55 enthält <strong>779 Spiele</strong>. Deep Rock Galactic, Deep Rock Galactic: Survivor, Diablo Immortal und Petit Planet erkennt Play jetzt automatisch im Overlay-Modus <strong>Nur Spiele</strong>. Alle vier starten mit dem Profil Balanced.</p>
-  </section>
+  <ul class="release-feature-section release-steps">
+    <li id="diagnostics-2113">Verbesserte Diagnoseberichte</li>
+    <li id="games-2113">Spieledatenbank aktualisiert</li>
+  </ul>
 </section>
 
 <section class="update-preview" id="updates-21121" aria-labelledby="update-21121-title">
