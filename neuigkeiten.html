@@ -8,8 +8,8 @@
   <link rel="alternate" hreflang="de" href="neuigkeiten.html">
   <link rel="alternate" hreflang="en" href="news.html">
   <link rel="icon" type="image/png" href="assets/wordmark.png">
-  <meta name="description" content="NV-UV Play 2.1.13 · Der Kurveneditor ist jetzt etwas einfacher gehalten">
-  <link rel="stylesheet" href="styles.css?v=20261205-2113">
+  <meta name="description" content="NV-UV Play 2.1.14 · Welche Apps belegen deinen Grafikspeicher?">
+  <link rel="stylesheet" href="styles.css?v=20261208-2114">
   <link rel="stylesheet" href="site-search.css?v=20261022-inline">
   <script src="guide.de.js?v=20261102-overlay-219" defer></script>
   <script src="guide-app.js?v=20261021-search" defer></script>
@@ -25,11 +25,12 @@
 </header>
 <main id="top">
   <nav class="section-nav news-version-nav wrap" aria-label="Versionen">
+    <a href="#updates-2114">2.1.14</a>
     <a href="#updates-2113">2.1.13</a>
-    <a href="#updates-21121">2.1.12.1</a>
     <details class="news-version-menu" data-news-version-menu>
       <summary>Ältere Versionen</summary>
       <ul class="news-version-list">
+        <li><a href="#updates-21121">2.1.12.1</a></li>
         <li><a href="#updates-2112">2.1.12</a></li>
         <li><a href="#updates-21111">2.1.11.1</a></li>
         <li><a href="#updates-2111">2.1.11</a></li>
@@ -52,6 +53,52 @@
   </nav>
   <section class="guide-section wrap" aria-labelledby="news-title">
     <div class="section-heading"><div><p class="eyebrow">UPDATES UND ENTWICKLUNG</p><h1 id="news-title">Play-Neuigkeiten</h1></div></div>
+<section class="update-preview" id="updates-2114" aria-labelledby="update-2114-title">
+  <p class="eyebrow">NV-UV Play v2.1.14</p>
+  <h2 id="update-2114-title">Welche Apps belegen deinen Grafikspeicher?</h2>
+  <p class="release-intro">Wer ein lokales KI-Modell lädt oder ein Spiel startet, möchte wissen, wie viel Platz auf der Grafikkarte frei ist. Im neuen experimentellen VRAM Taskmanager siehst du die Speicherbelegung pro App und kannst selbst festlegen, welche Hintergrund-Apps Play schließen darf.</p>
+  <nav class="release-topics" aria-label="Themen in Version 2.1.14">
+    <a href="#memory-2114">Grafikspeicher</a>
+    <a href="#background-2114">Hintergrund-Apps</a>
+    <a href="#igpu-2114">iGPU und CASO</a>
+    <a href="#profiles-2114">Hotkeys und CMD</a>
+    <a href="#fixes-2114">Fehlerbehebungen</a>
+  </nav>
+  <section class="release-feature-section release-2114-columns" id="memory-2114">
+    <div><h3>Speicher pro App und Grafikkarte</h3>
+      <p>Öffne den <strong>VRAM Taskmanager</strong> neben den Einstellungen und wähle deine NVIDIA-Karte aus. Oben stehen der freie VRAM dieser Karte und der verfügbare Arbeitsspeicher des PCs. In der Tabelle siehst du pro Prozess, wie viel Speicher Windows ihm auf jeder GPU zurechnet. Die Spalte <strong>System-RAM</strong> zeigt den Hauptspeicher, den die jeweilige GPU mitbenutzt.</p>
+      <p>Klicke auf den Sortierpfeil unter <strong>VRAM</strong>, um die größten Speicherfresser zu finden. Klappe eine App auf, um ihre Unterprozesse zu sehen. Über den Rechtsklick kannst du unterstützte Apps neu starten oder beenden.</p>
+    </div>
+    <figure><a href="assets/play-taskmanager-de-v2.1.14.png" target="_blank" rel="noopener"><img src="assets/play-taskmanager-de-v2.1.14.png" loading="lazy" width="1275" height="1065" alt="Beispiel mit RTX 5090 und Radeon-Grafik. Der Prozess llama-server.exe belegt 21.000 MiB VRAM auf der RTX."></a><figcaption>Beispiel mit simulierten Werten. Der Modellserver belegt 21.000 MiB auf der RTX. Oben siehst du die verbleibenden 7,97 GiB.</figcaption></figure>
+  </section>
+  <section class="release-feature-section release-2114-columns" id="background-2114">
+    <div><h3>Einmal auswählen, mit einem Klick optimieren</h3>
+      <p>Öffne über den Pfeil neben <strong>VRAM optimieren</strong> die <strong>Hintergrund-Apps</strong>. Mit dem ersten Schalter erlaubst du Play, eine App beim Optimieren zu schließen, wenn sie VRAM auf der gewählten Karte belegt. Mit dem zweiten kannst du einen unterstützten Autostart für die nächste Windows-Anmeldung pausieren. Die App lässt sich weiterhin von Hand öffnen. Im selben Dialog hebst du die Pause wieder auf.</p>
+      <p>Beim nächsten Klick auf <strong>VRAM optimieren</strong> nutzt Play deine Auswahl. Bei Bedarf prüft es außerdem, ob laufende Apps Speicher zur Freigabe anbieten. Das Ergebnis zeigt die gemessene Änderung beim freien VRAM und Arbeitsspeicher.</p>
+    </div>
+    <figure><a href="assets/play-background-de-v2.1.14.png" target="_blank" rel="noopener"><img src="assets/play-background-de-v2.1.14.png" loading="lazy" width="1110" height="863" alt="Hintergrund-Apps mit Suchfeld und getrennten Schaltern für Schließen und Autostartpause."></a><figcaption>In dieser Beispielauswahl darf Play beim Optimieren die Wallpaper-App schließen. Der Autostart lässt sich pro Eintrag separat verwalten.</figcaption></figure>
+  </section>
+  <section class="release-feature-section" id="igpu-2114">
+    <h3>Desktop-Apps auf der iGPU, Spiele auf der NVIDIA-Karte</h3>
+    <p><strong>Der Monitor bleibt an der NVIDIA-Karte.</strong> Deine aktive iGPU kann Desktop-Apps auch dann rendern, wenn an ihr kein Monitorkabel steckt. Wählst du bei einer App <strong>iGPU bevorzugen</strong>, speichert Play deine Wahl als Windows-Grafikvorgabe und startet unterstützte Apps samt Unterprozessen neu. Folgt die App der Vorgabe, kann sie ihre Grafikdaten im Arbeitsspeicher des PCs ablegen. Dadurch kann auf der NVIDIA-Karte VRAM für Spiele oder KI-Modelle frei werden.</p>
+    <p>Wie viel das bei dir bringt, siehst du am freien VRAM der NVIDIA-Karte vor und nach dem App-Neustart. Manche Apps wählen ihre GPU selbst. Mit <strong>Windows-Standard</strong> kannst du die Vorgabe zurücknehmen.</p>
+    <p><strong>Der Monitor hängt an der iGPU.</strong> Die NVIDIA-Karte kann weiterhin das Spiel rendern. Beim schnellen Bildpfad <strong>CASO (Cross Adapter Scan-Out)</strong> kopiert die NVIDIA-Karte das fertige Bild einmal in einen gemeinsamen Puffer. Die iGPU gibt es direkt daraus aus. So entfällt die zweite Kopie pro Bild. Das kann die Latenz bis zur Anzeige senken.</p>
+    <p>Meldet das Overlay <strong>„2 Kopien“</strong>, versucht Play bei geeigneten Fensterspielen, den Wechsel auf den schnellen CASO-Pfad anzustoßen. Play führt dich zur Windows-Option <strong>„Optimierungen für Fensterspiele“</strong>. Aktivierst du sie und startest das Spiel neu, misst Play erneut. An <strong>„CASO · 1 Kopie“</strong> erkennst du, dass Windows und der Treiber den schnellen Pfad für dieses Spiel tatsächlich nutzen.</p>
+  </section>
+  <section class="release-feature-section release-2114-columns" id="profiles-2114">
+    <div><h3>Profil wechseln, während Play im Tray bleibt</h3>
+      <p>Unter <strong>Einstellungen → Hotkeys</strong> kannst du das GPU-Standardprofil und jeden der sechs Profilslots direkt auf eine Tastenkombination legen. Standardmäßig ruft <kbd>Strg + linke Alt + 1</kbd> Slot 1 auf. Mit <kbd>Strg + linke Alt + 0</kbd> kehrst du zum GPU-Standard zurück.</p>
+      <p>Für ein Skript oder ein eigenes Tray-Tool stehen dieselben Aktionen per CMD bereit. Bei laufendem Play mit aktivierter Profilsteuerung wählt <code>NV-UV-Play.exe --profile 1</code> Slot 1, wenn dort ein Profil gespeichert ist. <code>--restore-default</code> stellt das Standardprofil wieder her, <code>--auto</code> schaltet auf UV Pilot. <code>--status --json</code> und <code>--list-slots --json</code> liefern Status und Slotliste. Starte das aufrufende Programm mit Administratorrechten unter demselben Windows-Benutzer in derselben Sitzung.</p>
+    </div>
+    <figure><a href="assets/play-hotkeys-de-v2.1.14.png" target="_blank" rel="noopener"><img src="assets/play-hotkeys-de-v2.1.14.png" loading="lazy" width="975" height="1163" alt="Hotkey-Übersicht mit Direktwahl für das Standardprofil und die sechs Slots."></a><figcaption>Klicke auf eine Belegung, um sie zu ändern. Hier findest du auch das Overlay-Kürzel.</figcaption></figure>
+  </section>
+  <section class="release-feature-section" id="fixes-2114">
+    <h3>Wiederherstellung, Overlay und FPS-Limit</h3>
+    <p>Sind die Wiederherstellungsdaten des erweiterten GPU-Tunings beschädigt, nutzt Play eine lesbare Sicherung. Fehlt diese, archiviert Play die beschädigten Daten nach einem vollständigen Windows-Neustart. Danach kannst du eines deiner gespeicherten Profile wieder auswählen.</p>
+    <p>Bei einem minimierten Windows-Start erfasst das Overlay auch die zweite NVIDIA-GPU, bevor du das Hauptfenster öffnest. Im DCC-Fenster erscheint nach einer zurückgenommenen FPS-Eingabe beim nächsten Einlesen wieder der aktuelle Treiberwert. Der Diagnosebericht enthält jetzt auch Speicherverläufe und Messungen des VRAM Taskmanagers.</p>
+  </section>
+</section>
+
 <section class="update-preview" id="updates-2113" aria-labelledby="update-2113-title">
   <p class="eyebrow">NV-UV Play v2.1.13</p>
   <h2 id="update-2113-title">Der Kurveneditor ist jetzt etwas einfacher gehalten</h2>
@@ -118,11 +165,15 @@
   </ul>
 </section>
 
+<details class="news-archive">
+  <summary>NV-UV Play v2.1.12.1</summary>
 <section class="update-preview" id="updates-21121" aria-labelledby="update-21121-title">
   <p class="eyebrow">NV-UV Play v2.1.12.1</p>
   <h2 id="update-21121-title">Hotfix für den Scannerstart</h2>
   <p class="release-intro">In Play 2.1.11.1 und 2.1.12 konnte der Scanner auf manchen Windows-Systemen schon bei der Kalibrierung abbrechen. Das passierte, wenn Play einen benötigten Shader neu kompilieren musste, etwa beim ersten Scan mit leerem Shader-Cache. Der Hotfix behebt diesen Fehler.</p>
 </section>
+
+</details>
 
 <details class="news-archive">
   <summary>NV-UV Play v2.1.12</summary>

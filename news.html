@@ -8,8 +8,8 @@
   <link rel="alternate" hreflang="de" href="neuigkeiten.html">
   <link rel="alternate" hreflang="en" href="news.html">
   <link rel="icon" type="image/png" href="assets/wordmark.png">
-  <meta name="description" content="NV-UV Play 2.1.13 · The curve editor is now a little simpler">
-  <link rel="stylesheet" href="styles.css?v=20261205-2113">
+  <meta name="description" content="NV-UV Play 2.1.14 · Which apps are using your VRAM?">
+  <link rel="stylesheet" href="styles.css?v=20261208-2114">
   <link rel="stylesheet" href="site-search.css?v=20261022-inline">
   <script src="guide.en.js?v=20261102-overlay-219" defer></script>
   <script src="guide.ui.en.js?v=20261015-v2.1.2" defer></script>
@@ -26,11 +26,12 @@
 </header>
 <main id="top">
   <nav class="section-nav news-version-nav wrap" aria-label="Versions">
+    <a href="#updates-2114">2.1.14</a>
     <a href="#updates-2113">2.1.13</a>
-    <a href="#updates-21121">2.1.12.1</a>
     <details class="news-version-menu" data-news-version-menu>
       <summary>Older versions</summary>
       <ul class="news-version-list">
+        <li><a href="#updates-21121">2.1.12.1</a></li>
         <li><a href="#updates-2112">2.1.12</a></li>
         <li><a href="#updates-21111">2.1.11.1</a></li>
         <li><a href="#updates-2111">2.1.11</a></li>
@@ -53,6 +54,52 @@
   </nav>
   <section class="guide-section wrap" aria-labelledby="news-title">
     <div class="section-heading"><div><p class="eyebrow">UPDATES AND DEVELOPMENT</p><h1 id="news-title">Play News</h1></div></div>
+<section class="update-preview" id="updates-2114" aria-labelledby="update-2114-title">
+  <p class="eyebrow">NV-UV Play v2.1.14</p>
+  <h2 id="update-2114-title">Which apps are using your VRAM?</h2>
+  <p class="release-intro">When you load a local AI model or start a game, it helps to know how much space is left on the graphics card. The new experimental VRAM Task Manager shows memory use by app and lets you choose which background apps Play may close.</p>
+  <nav class="release-topics" aria-label="Topics in version 2.1.14">
+    <a href="#memory-2114">GPU memory</a>
+    <a href="#background-2114">Background apps</a>
+    <a href="#igpu-2114">iGPU and CASO</a>
+    <a href="#profiles-2114">Hotkeys and CMD</a>
+    <a href="#fixes-2114">Bug fixes</a>
+  </nav>
+  <section class="release-feature-section release-2114-columns" id="memory-2114">
+    <div><h3>Memory use by app and graphics card</h3>
+      <p>Open <strong>VRAM Task Manager</strong> next to Settings and select your NVIDIA card. The top line shows free VRAM on that card and available system RAM on your PC. The table shows how much memory Windows attributes to a process on each GPU. The <strong>System RAM</strong> column is the portion of main memory used by that GPU for the process.</p>
+      <p>Click the sort arrow under <strong>VRAM</strong> to find the biggest users. Expand an app to see its child processes. Right-click a supported app to restart or end it.</p>
+    </div>
+    <figure><a href="assets/play-taskmanager-en-v2.1.14.png" target="_blank" rel="noopener"><img src="assets/play-taskmanager-en-v2.1.14.png" loading="lazy" width="1275" height="1065" alt="Example with an RTX 5090 and Radeon graphics. The llama-server.exe process uses 21,000 MiB of VRAM on the RTX."></a><figcaption>Example with simulated readings. The model server uses 21,000 MiB on the RTX. The top line shows the remaining 7.97 GiB.</figcaption></figure>
+  </section>
+  <section class="release-feature-section release-2114-columns" id="background-2114">
+    <div><h3>Choose background apps once, optimize with one click</h3>
+      <p>Use the arrow next to <strong>Optimize VRAM</strong> to open <strong>Background apps</strong>. The first switch allows Play to close an app during optimization if it uses VRAM on the selected card. The second pauses a supported startup entry from your next Windows sign-in. You can still open that app yourself and restore its startup entry in the same dialog.</p>
+      <p>Click <strong>Optimize VRAM</strong> to use your selection. If needed, Play also checks whether running apps offer memory they can release. The result shows the measured change in free VRAM and available system RAM.</p>
+    </div>
+    <figure><a href="assets/play-background-en-v2.1.14.png" target="_blank" rel="noopener"><img src="assets/play-background-en-v2.1.14.png" loading="lazy" width="1110" height="863" alt="Background apps with a search field and separate switches for closing apps and pausing startup."></a><figcaption>In this example, Play may close the wallpaper app when optimizing. Startup can be managed separately for each supported entry.</figcaption></figure>
+  </section>
+  <section class="release-feature-section" id="igpu-2114">
+    <h3>Desktop apps on the iGPU, games on the NVIDIA card</h3>
+    <p><strong>Monitor connected to the NVIDIA card.</strong> An active iGPU can render desktop apps even when no monitor is plugged into it. If you choose <strong>Prefer iGPU</strong> for an app, Play saves your choice as its Windows graphics preference and restarts supported apps with their child processes. When an app follows that preference, it can use system RAM for its graphics resources and free up VRAM on the NVIDIA card for games or local AI models.</p>
+    <p>Compare the free VRAM on the NVIDIA card before and after the app restarts to see how much changes on your system. Some apps choose their own GPU. Select <strong>Windows default</strong> to reset the preference.</p>
+    <p><strong>Monitor connected to the iGPU.</strong> The NVIDIA card can still render the game. On the fast <strong>CASO (Cross Adapter Scan-Out)</strong> path, the NVIDIA card copies each finished frame into a shared buffer once. The iGPU sends it to the display directly from that buffer. Skipping the second copy can reduce display latency.</p>
+    <p>If the overlay reports <strong>“2 copies”</strong>, Play helps eligible windowed games switch to the faster CASO path. It takes you to the Windows <strong>“Optimizations for windowed games”</strong> setting. Enable it and restart the game, and Play measures again. <strong>“CASO · 1 copy”</strong> confirms that Windows and the driver are using the fast path for that game.</p>
+  </section>
+  <section class="release-feature-section release-2114-columns" id="profiles-2114">
+    <div><h3>Switch profiles while Play stays in the tray</h3>
+      <p>Open <strong>Settings → Hotkeys</strong> to assign a direct shortcut to the default GPU profile or any of the six profile slots. By default, <kbd>Ctrl + Left Alt + 1</kbd> selects slot 1 and <kbd>Ctrl + Left Alt + 0</kbd> restores the default GPU profile.</p>
+      <p>A script or tray tool can also switch profiles from the command line. With Play running and profile control enabled, <code>NV-UV-Play.exe --profile 1</code> applies the profile in slot 1 if it is occupied. <code>--restore-default</code> restores the default GPU profile and <code>--auto</code> switches back to UV Pilot. Use <code>--status --json</code> and <code>--list-slots --json</code> to read status and slots. Run the calling program as administrator under the same Windows account and in the same session.</p>
+    </div>
+    <figure><a href="assets/play-hotkeys-en-v2.1.14.png" target="_blank" rel="noopener"><img src="assets/play-hotkeys-en-v2.1.14.png" loading="lazy" width="975" height="1163" alt="Hotkey settings with direct shortcuts for the default GPU profile and all six slots."></a><figcaption>Click a binding to change it. The overlay shortcut is available here too.</figcaption></figure>
+  </section>
+  <section class="release-feature-section" id="fixes-2114">
+    <h3>Profile recovery, overlay readings and the FPS limit</h3>
+    <p>If Advanced GPU Tuning recovery data is damaged, Play uses a readable backup. If none is available, Play archives the damaged data after a full Windows restart. You can then select one of your saved profiles again.</p>
+    <p>When Play starts minimized with Windows, the overlay picks up the second NVIDIA GPU before you open the main window. If you change the FPS limit in DCC and return it to its original value, the next refresh displays the current driver setting. Diagnostic reports now include memory history and measurements from VRAM Task Manager.</p>
+  </section>
+</section>
+
 <section class="update-preview" id="updates-2113" aria-labelledby="update-2113-title">
   <p class="eyebrow">NV-UV Play v2.1.13</p>
   <h2 id="update-2113-title">The curve editor is now a little simpler</h2>
@@ -119,11 +166,15 @@
   </ul>
 </section>
 
+<details class="news-archive">
+  <summary>NV-UV Play v2.1.12.1</summary>
 <section class="update-preview" id="updates-21121" aria-labelledby="update-21121-title">
   <p class="eyebrow">NV-UV Play v2.1.12.1</p>
   <h2 id="update-21121-title">Hotfix for Scanner startup</h2>
   <p class="release-intro">In Play 2.1.11.1 and 2.1.12, the Scanner could stop during calibration on some Windows systems. This happened when Play needed to compile a shader, for example on the first scan with an empty shader cache. This hotfix fixes the calibration error.</p>
 </section>
+
+</details>
 
 <details class="news-archive">
   <summary>NV-UV Play v2.1.12</summary>
