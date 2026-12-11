@@ -8,8 +8,8 @@
   <link rel="alternate" hreflang="de" href="neuigkeiten.html">
   <link rel="alternate" hreflang="en" href="news.html">
   <link rel="icon" type="image/png" href="assets/wordmark.png">
-  <meta name="description" content="NV-UV Play 2.1.14 · Which apps are using your VRAM?">
-  <link rel="stylesheet" href="styles.css?v=20261208-2114">
+  <meta name="description" content="NV-UV Play 2.1.15 · One power limit for your games">
+  <link rel="stylesheet" href="styles.css?v=20261211-2115">
   <link rel="stylesheet" href="site-search.css?v=20261022-inline">
   <script src="guide.en.js?v=20261102-overlay-219" defer></script>
   <script src="guide.ui.en.js?v=20261015-v2.1.2" defer></script>
@@ -26,11 +26,12 @@
 </header>
 <main id="top">
   <nav class="section-nav news-version-nav wrap" aria-label="Versions">
+    <a href="#updates-2115">2.1.15</a>
     <a href="#updates-2114">2.1.14</a>
-    <a href="#updates-2113">2.1.13</a>
     <details class="news-version-menu" data-news-version-menu>
       <summary>Older versions</summary>
       <ul class="news-version-list">
+        <li><a href="#updates-2113">2.1.13</a></li>
         <li><a href="#updates-21121">2.1.12.1</a></li>
         <li><a href="#updates-2112">2.1.12</a></li>
         <li><a href="#updates-21111">2.1.11.1</a></li>
@@ -54,6 +55,38 @@
   </nav>
   <section class="guide-section wrap" aria-labelledby="news-title">
     <div class="section-heading"><div><p class="eyebrow">UPDATES AND DEVELOPMENT</p><h1 id="news-title">Play News</h1></div></div>
+<section class="update-preview" id="updates-2115" aria-labelledby="update-2115-title">
+  <p class="eyebrow">NV-UV Play v2.1.15</p>
+  <h2 id="update-2115-title">One power limit for your games</h2>
+  <p class="release-intro">UV Pilot can use the same power limit for Eco, Balanced, Performance and Max. Each game keeps its assigned voltage/frequency curve. You can also keep an active GPU profile applied when you exit Play.</p>
+  <nav class="release-topics" aria-label="Topics in version 2.1.15">
+    <a href="#power-2115">Power limits in UV Pilot</a>
+    <a href="#exit-2115">Keep a profile on exit</a>
+    <a href="#fixes-2115">Fixes and games</a>
+  </nav>
+  <section class="release-feature-section release-2115-columns" id="power-2115">
+    <div><h3>Choose a power limit for all four presets</h3>
+      <p>On a supported desktop GPU, open <strong>Game override &amp; presets</strong> in the Game Library and turn on <strong>Global power limit for games</strong>. Choose a power limit within the range the graphics driver reports for your card’s VBIOS. UV Pilot uses that limit for all four presets. Each game keeps its assigned curve.</p>
+      <p>To run one game at 95%, for example, right-click the game and set its own power limit. That setting takes priority. An assigned custom profile otherwise uses its saved limit. When you exit the game, the desktop profile's own limit applies again.</p>
+    </div>
+    <figure><a href="assets/play-power-en-v2.1.15.png" target="_blank" rel="noopener"><img src="assets/play-power-en-v2.1.15.png" loading="lazy" width="540" height="275" alt="Global power limit set to 110 percent. Game override uses each game's own assignment."></a><figcaption>The screenshot shows 110% as an example setting.</figcaption></figure>
+  </section>
+  <section class="release-feature-section release-2115-columns" id="exit-2115">
+    <div><h3>Keep your active profile when you exit Play</h3>
+      <p>Want to close Play completely and keep gaming with your undervolt? Right-click the slot containing your profile and select <strong>Keep this profile when exiting Play</strong>.</p>
+      <p>While that profile is active, you can quit Play from the system tray. Your GPU keeps using the profile’s voltage/frequency curve, power limit and VRAM offset, even after Play has stopped running.</p>
+      <p><strong>Use as startup profile</strong> controls what loads at the next Windows sign-in. For example, you can exit Play with Balanced applied today and sign in with Eco tomorrow.</p>
+    </div>
+    <figure><a href="assets/play-exit-en-v2.1.15.png" target="_blank" rel="noopener"><img src="assets/play-exit-en-v2.1.15.png" loading="lazy" width="563" height="352" alt="Profile slot menu with Keep this profile when exiting Play checked and Use as startup profile unchecked."></a><figcaption>To keep the profile on exit, select the second checkbox.</figcaption></figure>
+  </section>
+  <section class="release-feature-section" id="fixes-2115">
+    <h3>Driver limits, profile switching and three games</h3>
+    <p>The preset editor also lets you set the power limit in whole percentages. If the upper limit falls between two percentages, Play rounds down. Slot profiles can store values above 150% on cards that support them.</p>
+    <p>Changing the language in General settings restarts Play as expected. Hotkeys and command-line commands can switch profiles with the main window open or with Play in the tray. The portable package also takes up less space.</p>
+    <p>Game database 2.56 contains 782 games. <strong>Blast Head</strong> and <strong>Citystate Metropolis</strong> start with Balanced. <strong>Gothic 3 with Adanos Engine</strong> uses <code>adanos.exe</code> and starts with Performance. The classic <code>Gothic3.exe</code> uses Eco.</p>
+  </section>
+</section>
+
 <section class="update-preview" id="updates-2114" aria-labelledby="update-2114-title">
   <p class="eyebrow">NV-UV Play v2.1.14</p>
   <h2 id="update-2114-title">Which apps are using your VRAM?</h2>
@@ -100,6 +133,8 @@
   </section>
 </section>
 
+<details class="news-archive">
+  <summary>NV-UV Play v2.1.13</summary>
 <section class="update-preview" id="updates-2113" aria-labelledby="update-2113-title">
   <p class="eyebrow">NV-UV Play v2.1.13</p>
   <h2 id="update-2113-title">The curve editor is now a little simpler</h2>
@@ -165,6 +200,8 @@
     <li id="games-2113">Updated game database</li>
   </ul>
 </section>
+
+</details>
 
 <details class="news-archive">
   <summary>NV-UV Play v2.1.12.1</summary>

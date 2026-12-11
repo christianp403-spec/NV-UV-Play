@@ -8,8 +8,8 @@
   <link rel="alternate" hreflang="de" href="neuigkeiten.html">
   <link rel="alternate" hreflang="en" href="news.html">
   <link rel="icon" type="image/png" href="assets/wordmark.png">
-  <meta name="description" content="NV-UV Play 2.1.14 · Welche Apps belegen deinen Grafikspeicher?">
-  <link rel="stylesheet" href="styles.css?v=20261208-2114">
+  <meta name="description" content="NV-UV Play 2.1.15 · Ein Powerlimit für deine Spiele">
+  <link rel="stylesheet" href="styles.css?v=20261211-2115">
   <link rel="stylesheet" href="site-search.css?v=20261022-inline">
   <script src="guide.de.js?v=20261102-overlay-219" defer></script>
   <script src="guide-app.js?v=20261021-search" defer></script>
@@ -25,11 +25,12 @@
 </header>
 <main id="top">
   <nav class="section-nav news-version-nav wrap" aria-label="Versionen">
+    <a href="#updates-2115">2.1.15</a>
     <a href="#updates-2114">2.1.14</a>
-    <a href="#updates-2113">2.1.13</a>
     <details class="news-version-menu" data-news-version-menu>
       <summary>Ältere Versionen</summary>
       <ul class="news-version-list">
+        <li><a href="#updates-2113">2.1.13</a></li>
         <li><a href="#updates-21121">2.1.12.1</a></li>
         <li><a href="#updates-2112">2.1.12</a></li>
         <li><a href="#updates-21111">2.1.11.1</a></li>
@@ -53,6 +54,38 @@
   </nav>
   <section class="guide-section wrap" aria-labelledby="news-title">
     <div class="section-heading"><div><p class="eyebrow">UPDATES UND ENTWICKLUNG</p><h1 id="news-title">Play-Neuigkeiten</h1></div></div>
+<section class="update-preview" id="updates-2115" aria-labelledby="update-2115-title">
+  <p class="eyebrow">NV-UV Play v2.1.15</p>
+  <h2 id="update-2115-title">Ein Powerlimit für deine Spiele</h2>
+  <p class="release-intro">UV Pilot kann für Eco, Balanced, Performance und Max dasselbe Powerlimit verwenden. Die Spiele behalten ihre zugewiesenen Spannungskurven. Neu ist auch die Möglichkeit, ein aktives GPU-Profil beim Beenden von Play beizubehalten.</p>
+  <nav class="release-topics" aria-label="Themen in Version 2.1.15">
+    <a href="#power-2115">Powerlimit in UV Pilot</a>
+    <a href="#exit-2115">Profil beim Beenden</a>
+    <a href="#fixes-2115">Korrekturen und Spiele</a>
+  </nav>
+  <section class="release-feature-section release-2115-columns" id="power-2115">
+    <div><h3>Das Powerlimit für alle vier Vorgaben festlegen</h3>
+      <p>Öffne in der Spielebibliothek <strong>Spielübersteuerung und Vorgaben</strong> und aktiviere auf einer unterstützten Desktop-GPU <strong>Globales Powerlimit für Spiele</strong>. Wähle dein Powerlimit in dem Bereich, den der Grafiktreiber für das VBIOS deiner Karte meldet. UV Pilot übernimmt den Wert für alle vier Vorgaben. Jedes Spiel behält seine zugewiesene Kurve.</p>
+      <p>Soll ein einzelnes Spiel etwa mit 95 % laufen, setze per Rechtsklick auf das Spiel sein eigenes Powerlimit. Dieser Wert hat Vorrang. Ein zugewiesenes eigenes Profil verwendet sonst sein gespeichertes Limit. Nach Spielende gilt wieder der Wert des Desktopprofils.</p>
+    </div>
+    <figure><a href="assets/play-power-de-v2.1.15.png" target="_blank" rel="noopener"><img src="assets/play-power-de-v2.1.15.png" loading="lazy" width="540" height="275" alt="Globales Powerlimit auf 110 Prozent. Die Spielübersteuerung verwendet die einzelnen Spielzuordnungen."></a><figcaption>Im Screenshot sind beispielhaft 110 % eingestellt.</figcaption></figure>
+  </section>
+  <section class="release-feature-section release-2115-columns" id="exit-2115">
+    <div><h3>Play beenden und das aktive Profil behalten</h3>
+      <p>Du möchtest Play vollständig schließen und mit deiner Undervolting-Kurve weiterspielen? Klicke mit der rechten Maustaste auf den gewünschten belegten Profilslot und wähle <strong>Dieses Profil beim Beenden von Play beibehalten</strong>.</p>
+      <p>Wenn dieses Profil aktiv ist, kannst du Play über das Tray beenden. Die Grafikkarte verwendet die Spannungs-/Frequenzkurve, das Powerlimit und den VRAM-Offset des Profils weiter, auch ohne Play im Hintergrund.</p>
+      <p>Für die nächste Windows-Anmeldung zählt die separate Option <strong>Als Startprofil verwenden</strong>. So kannst du zum Beispiel heute Balanced beim Beenden behalten und morgen mit Eco starten.</p>
+    </div>
+    <figure><a href="assets/play-exit-de-v2.1.15.png" target="_blank" rel="noopener"><img src="assets/play-exit-de-v2.1.15.png" loading="lazy" width="716" height="352" alt="Kontextmenü eines Profilslots. Beim Beenden beibehalten ist angehakt, als Startprofil verwenden ist frei."></a><figcaption>Zum Beibehalten beim Beenden reicht der zweite Haken.</figcaption></figure>
+  </section>
+  <section class="release-feature-section" id="fixes-2115">
+    <h3>Treibergrenzen, Profilwechsel und drei Spiele</h3>
+    <p>Auch im Preset-Editor kannst du das Powerlimit in ganzen Prozent einstellen. Liegt die Obergrenze zwischen zwei Prozentwerten, rundet Play ab. Slotprofile lassen sich auch mit mehr als 150 % speichern, wenn die Karte das unterstützt.</p>
+    <p>Der Sprachwechsel in den allgemeinen Einstellungen startet Play wieder wie vorgesehen neu. Auch Profilwechsel per Hotkey und Kommandozeile funktionieren wieder bei geöffnetem Hauptfenster und im Tray. Das portable Paket benötigt weniger Speicherplatz.</p>
+    <p>Die Spieledatenbank 2.56 enthält 782 Spiele. Für <strong>Blast Head</strong> und <strong>Citystate Metropolis</strong> ist Balanced als Startwert hinterlegt. <strong>Gothic 3 mit Adanos Engine</strong> wird über <code>adanos.exe</code> erkannt und startet mit Performance. Das klassische <code>Gothic3.exe</code> verwendet Eco.</p>
+  </section>
+</section>
+
 <section class="update-preview" id="updates-2114" aria-labelledby="update-2114-title">
   <p class="eyebrow">NV-UV Play v2.1.14</p>
   <h2 id="update-2114-title">Welche Apps belegen deinen Grafikspeicher?</h2>
@@ -99,6 +132,8 @@
   </section>
 </section>
 
+<details class="news-archive">
+  <summary>NV-UV Play v2.1.13</summary>
 <section class="update-preview" id="updates-2113" aria-labelledby="update-2113-title">
   <p class="eyebrow">NV-UV Play v2.1.13</p>
   <h2 id="update-2113-title">Der Kurveneditor ist jetzt etwas einfacher gehalten</h2>
@@ -164,6 +199,8 @@
     <li id="games-2113">Spieledatenbank aktualisiert</li>
   </ul>
 </section>
+
+</details>
 
 <details class="news-archive">
   <summary>NV-UV Play v2.1.12.1</summary>
