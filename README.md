@@ -28,6 +28,7 @@ NV⚡UV Play applies your chosen GPU profile when a game starts. Use the communi
 - **DCC:** Automatic clock regulation with per-game learning, plus an experimental NVIDIA Power Efficiency mode.
 - **Overlay:** choose Play, RTSS or NVIDIA output and matching templates. Mixed Setup connects NVIDIA and RTSS independently and combines their readings with Play readings. Right-click a reading value, status badge or graph in the preview to see its original name and source. Edit readings with drag-and-drop and multi-step Undo, adjust label/value text sizes separately, and configure the frametime graph independently.
 - **Performance readings:** FPS, 1% lows, frame times, GPU usage, voltage, power, clocks and temperatures, plus available CPU and RAM readings. Sensor availability depends on the hardware; some readings require optional PawnIO setup.
+- **VRAM Task Manager (experimental)** shows how much VRAM each app uses on each GPU. Choose which background apps Play may close, then run **Optimize VRAM** to see the measured change in free VRAM and available system RAM.
 - **Stabilizer and Smart Hz:** profile corrections after detected driver crashes and automatic display refresh-rate switching. **Enhanced Stabilizer** is a separate option under Experimental features: it can adjust selected Advanced GPU Tuning settings using your own per-profile steps and stop values. These corrections are not sufficiently validated and can improve or worsen stability; no recommended values are supplied. It is separate from DCC NVIDIA Experimental (Power Efficiency Mode).
 - **Game library, diagnostics and updates:** game database updates, game requests, diagnostic exports and optional report uploads, plus a signed in-app updater. Play can restart after a repeatedly confirmed NVIDIA driver version change, waiting for open editors and running operations. A driver crash, brief reset or same-version reinstall does not trigger this restart.
 
@@ -46,7 +47,9 @@ For a new installation:
 ## Requirements and hardware support
 
 - **Windows 10 22H2 or Windows 11 (64-bit)**, with current Windows updates and an up-to-date NVIDIA driver.
-- **NVIDIA desktop GeForce RTX 20-, 30-, 40- or 50-series GPU.** The current Kilby Alpha has been tested by the developer only on Blackwell / RTX 50-series. Other supported desktop families still need validation; Ampere and Turing remain experimental.
+- **Desktop GPUs:** Play supports NVIDIA GeForce RTX 30, 40 and 50 Series graphics cards.
+- **GeForce RTX 20 Series (Turing):** Desktop support is experimental.
+- **Laptop support is experimental.** On an RTX laptop, I recommend starting with **Curve editor → UV Try**. Choose a laptop profile for your GPU and check the laptop model and power mode before testing.
 - **Multi-GPU in v2.0.2 Alpha:** profiles, readings and DCC Automatic use the selected NVIDIA GPU. Choose the card used by your game; Play does not change the game's or Lossless Scaling's GPU assignment. If the saved card is unavailable, Play requires a new selection instead of silently switching cards. The scanner and NVIDIA Experimental currently require a single NVIDIA GPU. Multi-GPU hardware validation is still pending.
 
 ## Using DCC
@@ -57,9 +60,13 @@ The optional **NVIDIA Max Frame Rate** and **Global NVIDIA VSync** controls appl
 
 ## Overlay modes
 
+For the best compatibility across games, I recommend choosing **NVIDIA** or **RTSS** as the overlay output in Play.
+
 - **Play output:** supports desktop and windowed/borderless display. It can have higher latency and does not support exclusive fullscreen.
-- **RTSS output:** requires RivaTuner Statistics Server 7.3.7 or newer.
-- **NVIDIA output:** experimental and unofficial integration. Fullscreen and anti-cheat compatibility varies by game. NVIDIA's own overlay can also be configured from Play.
+- **RTSS output:** requires RivaTuner Statistics Server 7.3.7 or newer. This is the same tool MSI Afterburner uses for its on-screen display. Play connects to RTSS directly, so you can leave Afterburner closed.
+- **NVIDIA output:** experimental and unofficial integration. Fullscreen support varies by game. NVIDIA's own overlay can also be configured from Play.
+
+**Anti-cheat restrictions can affect any overlay.** Check the game's rules before enabling an overlay. If in doubt, leave it off for that game.
 
 ## Game library
 
