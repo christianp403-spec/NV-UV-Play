@@ -313,3 +313,5 @@ body.story-image-open{overflow:hidden}#story-image-dialog{padding:0;width:min(15
 #languages-2116 figure img{height:196px;object-fit:cover;object-position:left center}
 #notes-2116 kbd{white-space:nowrap}
 @media(max-width:1080px){#updates-2116 .release-2116-columns{grid-template-columns:minmax(0,1fr)}}
+
+#languages-2116 .general-example img{height:auto;object-fit:contain}#languages-2116 .general-example{margin-bottom:10px}
