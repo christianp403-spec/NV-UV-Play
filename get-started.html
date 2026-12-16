@@ -9,13 +9,13 @@
   <link rel="alternate" hreflang="de" href="loslegen.html">
   <link rel="alternate" hreflang="en" href="get-started.html">
   <link rel="icon" type="image/png" href="assets/wordmark.png">
-  <link rel="stylesheet" href="styles.css?v=20261015-v2.1.2">
+  <link rel="stylesheet" href="styles.css?v=20261216-guide-21161">
   <link rel="stylesheet" href="site-search.css?v=20261022-inline">
-  <script src="guide.en.js?v=20261015-v2.1.2" defer></script>
+  <script src="guide.en.js?v=20261216-guide-21161" defer></script>
   <script src="guide.ui.en.js?v=20261015-v2.1.2" defer></script>
-  <script src="guide-app.js?v=20261021-search" defer></script>
+  <script src="guide-app.js?v=20261216-guide-21161" defer></script>
   <script src="site-navigation.js?v=20261015-v2.1.2" defer></script>
-  <script src="site-search.js?v=20261022-inline" defer></script>
+  <script src="site-search.js?v=20261216-guide-21161" defer></script>
 </head>
 <body data-page="start">
 <a class="skip-link" href="#top">Skip to content</a>
@@ -32,33 +32,136 @@
       <h3 id="faq-title">Questions before you start?</h3>
       <details open>
         <summary>Which graphics cards does Play support?</summary>
-        <p>Play supports NVIDIA GeForce RTX 30, 40 and 50 Series desktop graphics cards on Windows 10 22H2 or Windows 11 (64-bit). Individual features depend on the GPU and driver.</p>
-        <p>Support for <strong>GeForce RTX 20 Series (Turing)</strong> desktop GPUs is experimental.</p>
-        <p><strong>Laptop support is experimental.</strong> On an RTX laptop, I recommend starting with <strong>Curve editor → UV Try</strong>. Choose a laptop profile for your GPU and check the laptop model and power mode before testing.</p>
+        <p>Play supports GeForce RTX 30, 40 and 50 Series desktop cards on Windows 10 22H2 or Windows 11 (64-bit). Individual features depend on your GPU and driver.</p>
+        <p><strong>Support for RTX 20 Series (Turing) and laptops is experimental.</strong> On an RTX laptop, open <strong>Curve editor → UV Try</strong> for separate RTX 30, 40 and 50 Series laptop tables. Check the GPU, laptop model and power mode.</p>
+        <p><a class="text-link" href="features.html#feature-community">Laptop profiles in UV Try <span aria-hidden="true">→</span></a></p>
       </details>
-      <details><summary>Does Play work with a multi-GPU setup?</summary><p>Do you have more than one GeForce graphics card in your PC? Yes, Play lets you select a target GPU. Under Settings → NVIDIA GPU for Play, choose the card you want Play to control. Save the selection and restart Play.</p><p><strong>Profiles, readings and DCC Automatic use the selected card.</strong> The limitation applies to the separate <strong>DCC NVIDIA Experimental mode (Power Efficiency Mode)</strong>, which currently requires a single NVIDIA GPU. The Voltage Step Scanner has the same restriction.</p><p>Selecting a GPU in Play does not change the GPU used by a game or Lossless Scaling. Full multi-GPU hardware validation is still pending.</p></details>
-      <details><summary>Do I need MSI Afterburner for Play?</summary><p>No. NV-UV is the companion app for MSI Afterburner. NV-UV Play is a standalone application and does not require Afterburner. Use Play separately from MSI Afterburner for GPU tuning.</p></details>
-      <details><summary>Does Play cost anything?</summary><p>No. NV-UV Play is free of charge.</p></details>
-      <details><summary>Is Play open source?</summary><p>NV-UV Play is currently not open source. Please refer to the included license notices for terms of use and further licensing questions.</p></details>
-      <details><summary>What should I know about the alpha?</summary><p>So far, I have personally verified Play on Blackwell (RTX 50). The community has also confirmed compatibility with Ada (RTX 40) and Ampere (RTX 30).</p><p>Multi-GPU hardware tests are still pending. New hardware writes, such as experimental voltage settings and fan control, have not been comprehensively validated.</p></details>
-      <details><summary>Do I need to test profiles on my card?</summary><p>The included presets are based on relatively conservative community profiles. However, instability or crashes can still occur, particularly with <strong>Performance and Max</strong>. Every GPU chip is different, and stability requirements can vary from game to game.</p><p>The <strong>Stabilizer is enabled by default</strong> when you first start Play. Please keep it enabled while getting familiar with your card’s stability. When it detects a GPU driver crash, it adjusts the affected profile step by step.</p><p>Based on experience so far, one or two corrections are often enough to reach stable settings. Some cards and games may require further adjustments, and stability in one game does not guarantee stability in every game.</p><p>After a successful Stabilizer correction, Play displays a message in the main window showing what changed.</p></details>
-      <details><summary>Can Play apply my profile and stay closed afterwards?</summary><p>In v2.0.10: save a profile, right-click <strong>Use as startup profile</strong> and leave normal Play Autostart off if desired. At Windows sign-in, the short startup process waits 15 seconds, applies the profile and exits. DCC and other ongoing automatic features still need Play running.</p></details>
-      <details><summary>How do I skip an unstable startup profile?</summary><p>Hold <strong>Shift while signing in to Windows</strong>. Automatic Play startup is skipped for that sign-in. You can then open Play manually and change the startup profile. This does not reset a curve that has already been applied.</p></details>
-      <details><summary>Why can’t I save an old DCC entry as a UV profile?</summary><p>The new export feature needs the curve and settings recorded during learning. Older entries may lack them. Select only the affected entry, reset it, click Apply and play again with DCC. Existing learned clocks remain usable without export.</p></details>
-      <details><summary>Can UV Pilot use my own desktop profile?</summary><p>UV Pilot uses Stock on the desktop by default. Choose your own desktop profile in Game override & presets. Play returns to it after the game ends. Game override remains independent.</p></details>
-      <details><summary>How do I switch profiles without the main window?</summary><p>Switch with Ctrl + Alt + Page Up/Down or the tray menu. Both use occupied slots 1 to 6 by default. Advanced options lets you change shortcuts and include all saved profiles.</p></details>
+      <details>
+        <summary>Does Play work with a multi-GPU setup?</summary>
+        <p>Choose your card under <strong>Settings → NVIDIA GPU for Play</strong>, save and restart Play. Profiles and DCC Automatic use that card. Your game and Lossless Scaling keep their own GPU assignments. The overlay can show readings from either NVIDIA card or both.</p>
+        <p>With multiple NVIDIA cards, Stabilizer pauses because Play can’t reliably tell which card caused a driver crash. The experimental <strong>NVIDIA Power Efficiency Mode</strong> in DCC requires a single NVIDIA GPU. The Voltage Step Scanner requires a single supported NVIDIA desktop card.</p>
+        <p><a class="text-link" href="features.html#feature-settings">Choose your GPU <span aria-hidden="true">→</span></a></p>
+      </details>
+      <details>
+        <summary>Do I need MSI Afterburner for Play?</summary>
+        <p>No. Play runs on its own. Use one GPU tuning app at a time so Play and MSI Afterburner don’t change the same settings simultaneously.</p>
+      </details>
+      <details>
+        <summary>Does Play cost anything?</summary>
+        <p>No. NV-UV Play is free.</p>
+      </details>
+      <details>
+        <summary>Is Play open source?</summary>
+        <p>NV-UV Play is currently closed source. See the included license notices for the terms of use.</p>
+      </details>
+      <details>
+        <summary>What should I know about the alpha?</summary>
+        <p>I’ve tested Play on Blackwell (RTX 50). Users have confirmed compatibility with Ada (RTX 40) and Ampere (RTX 30). Full multi-GPU hardware testing is still pending. Experimental voltage changes and fan control have yet to be tested comprehensively.</p>
+      </details>
+      <details>
+        <summary id="search-faq-language">How do I change the language in Play?</summary>
+        <p>Play starts in your Windows display language if supported, otherwise in English. Go to <strong>Settings → General → Language</strong> to choose German, English, Russian, Spanish, Simplified Chinese or Brazilian Portuguese.</p>
+        <p>Close other editors and finish any running tasks before switching. Play saves your choice and restarts. Your keyboard layout stays the same. Press <strong>Ctrl + F</strong> in Patch notes to search past updates in the selected language.</p>
+        <p><a class="text-link" href="features.html#feature-settings">General settings <span aria-hidden="true">→</span></a></p>
+      </details>
+      <details>
+        <summary>Do I need to test profiles on my card?</summary>
+        <p>Yes. Two cards of the same model can need different settings. The presets draw on community experience. <strong>Performance and Max</strong> in particular can cause crashes.</p>
+        <p>Test your profile in the games you play. On a supported desktop card you can also check individual points with the Voltage Step Scanner. Turn DCC off and finish any pending recovery first. Passing a scan doesn’t guarantee stability in every game.</p>
+        <p><a class="text-link" href="features.html#feature-scanner">Test voltage points <span aria-hidden="true">→</span></a></p>
+      </details>
+      <details>
+        <summary id="search-faq-stabilizer">What does Stabilizer do after a crash?</summary>
+        <p>Play tries to enable Stabilizer on first launch. If it detects a GPU driver crash, it adjusts the affected game or global profile and tries to reapply it after 15 seconds. A game crash alone doesn’t trigger a correction.</p>
+        <p>Depending on your strategy, Play lowers the clock, raises the voltage or does both. <strong>VRAM only</strong> reduces a positive memory offset toward 0 MHz and leaves the GPU curve alone. Review or reset corrections in the profile manager. DCC and Stabilizer can’t run at the same time.</p>
+        <p><a class="text-link" href="features.html#feature-stabilizer">Configure Stabilizer <span aria-hidden="true">→</span></a></p>
+      </details>
+      <details>
+        <summary>Can Play apply my profile and stay closed afterwards?</summary>
+        <p>Yes. Right-click a filled profile slot and select <strong>Use as startup profile</strong>. At Windows sign-in the startup process waits 15 seconds, applies the profile and exits. You can leave normal Play autostart off. UV Pilot, DCC and other ongoing features need Play to keep running.</p>
+        <p><a class="text-link" href="features.html#feature-startup">Set a startup profile <span aria-hidden="true">→</span></a></p>
+      </details>
+      <details>
+        <summary id="search-faq-exit">How do I keep my active profile when I exit Play?</summary>
+        <p>Right-click the Play icon in the system tray. Select <strong>Keep active profile on exit</strong>, then <strong>Exit</strong>. If the saved profile you marked is active when you quit, the GPU keeps its curve, power limit and VRAM offset. This leaves your startup profile for the next Windows sign-in unchanged.</p>
+        <p><a class="text-link" href="features.html#feature-exit">Keep a profile on exit <span aria-hidden="true">→</span></a></p>
+      </details>
+      <details>
+        <summary>How do I skip an unstable startup profile?</summary>
+        <p>Hold <strong>Shift while signing in to Windows</strong> to skip automatic startup for that sign-in. Open Play manually and change your startup profile. This won’t reset a curve that was already applied.</p>
+      </details>
+      <details>
+        <summary>Can UV Pilot use my own desktop profile?</summary>
+        <p>Yes. UV Pilot uses stock settings on the desktop by default. Choose your desktop profile under <strong>Game Library → Game override &amp; presets</strong>. UV Pilot switches to the assigned game profile when the game starts and returns to your desktop profile when it closes.</p>
+        <p><a class="text-link" href="features.html#feature-pilot">Set up UV Pilot <span aria-hidden="true">→</span></a></p>
+      </details>
+      <details>
+        <summary id="search-faq-power">Can I use the same power limit for several games?</summary>
+        <p>On supported desktop cards, open <strong>Game Library → Game override &amp; presets</strong> and enable <strong>Global power limit for games</strong>. Each game keeps its assigned curve. Right-click a game to set a limit that takes priority. The desktop profile gets its own limit back when the game closes.</p>
+        <p><a class="text-link" href="features.html#feature-power">Power limits and exceptions <span aria-hidden="true">→</span></a></p>
+      </details>
+      <details>
+        <summary>How do I switch profiles without the main window?</summary>
+        <p>Press <strong>Ctrl + Left Alt + Page Up or Page Down</strong> to cycle through filled slots. Use Ctrl + Left Alt with a number from 1 to 6 to select a slot directly, or 0 to restore the default GPU profile. Change the shortcuts under <strong>Settings → Hotkeys</strong>. You can also choose a profile from the tray menu.</p>
+        <p><a class="text-link" href="features.html#feature-hotkeys">Assign hotkeys <span aria-hidden="true">→</span></a></p>
+      </details>
+      <details>
+        <summary id="search-faq-cmd">How do I control Play from the command line?</summary>
+        <p>For profile changes, Play must be running with profile control enabled. Open Command Prompt as administrator under the same Windows account in the same session. Switch to the Play folder.</p>
+        <p><code>NV-UV-Play.exe --profile 1</code> activates slot 1 if it’s filled. Replace <code>--profile 1</code> with <code>--restore-default</code> for the default GPU profile or <code>--auto</code> for UV Pilot. Use <code>--status --json</code> and <code>--list-slots --json</code> to read the status and slot list.</p>
+      </details>
+      <details>
+        <summary id="search-faq-dcc">Do the FPS limit and VSync stay set when I turn DCC off?</summary>
+        <p>Yes. <strong>Apply</strong> saves changes to NVIDIA Max Frame Rate and VSync in the global driver settings, even when DCC is off. Switching DCC on or off leaves these values unchanged. To remove the global FPS cap, turn off <strong>NVIDIA Max Frame Rate</strong> and click <strong>Apply</strong>.</p>
+        <p><a class="text-link" href="features.html#feature-dcc">DCC and driver settings <span aria-hidden="true">→</span></a></p>
+      </details>
+      <details>
+        <summary>Why can’t I save an old DCC entry as a UV profile?</summary>
+        <p>Exporting a profile requires the curve and settings recorded during learning. Older entries may lack this data. The learned clocks still work. To export the profile, reset just that entry, click <strong>Apply</strong> and play again with DCC enabled.</p>
+      </details>
+      <details>
+        <summary id="search-faq-flatline">Why does the flatline rise again on the right?</summary>
+        <p>Each point has its own stock clock. Say you want <strong>1980 MHz at 875 mV</strong>. A point further to the right has a stock clock of 2992 MHz. Reaching 1980 MHz there would take a −1012 MHz offset. If the driver only allows −1000 MHz, that point stays at <strong>1992 MHz</strong>.</p>
+        <p>The preview marks limited points in blue. If the GPU uses one under load, the clock can exceed your target. The GPU may not hold the target clock. Readback shows the curve reported by the driver. Check the live clock and voltage to see which point the GPU uses in a game.</p>
+        <p><a class="text-link" href="features.html#feature-curve">Flatline and preview <span aria-hidden="true">→</span></a></p>
+      </details>
+      <details>
+        <summary id="search-faq-vix">Can I change the offset limit with Vix?</summary>
+        <p>On supported cards, the experimental Vix section lets you adjust the <strong>GPU offset floor</strong> separately from the ceiling. The option is off by default. A more negative offset can extend the flat part of the curve if the driver accepts it. After restarting Windows, check the limit reported by the driver and review the preview. The example values are for illustration only.</p>
+        <p><a class="text-link" href="features.html#feature-vix">Vix and offset limits <span aria-hidden="true">→</span></a></p>
+      </details>
       <details>
         <summary>Which apps are using VRAM and how can I free some up?</summary>
-        <p>Open <strong>VRAM Task Manager (experimental)</strong> next to Settings in the main window. Select your NVIDIA card and sort the table by <strong>VRAM</strong> to see which apps use the most memory on that card.</p>
-        <p>Use the arrow next to <strong>Optimize VRAM</strong> to open <strong>Background apps</strong>. Choose which apps Play may close if they use VRAM on the selected card. Then click <strong>Optimize VRAM</strong>. Play shows you how much free VRAM and available system RAM changed.</p>
+        <p>Open the experimental <strong>VRAM Task Manager</strong> next to Settings. Select your NVIDIA card, sort by <strong>VRAM</strong> and expand an app to see its processes. Shared memory comes from system RAM and doesn’t add to the card’s free VRAM.</p>
+        <p>To keep a local AI model loaded, leave the model server running. Check which other apps use memory on the same GPU.</p>
+        <p>Save your work first. <strong>Optimize VRAM</strong> can close selected background apps and release memory offered by running apps. Play then shows the measured change in free VRAM and available system RAM.</p>
+        <p><a class="text-link" href="features.html#feature-vram">Explore VRAM Task Manager <span aria-hidden="true">→</span></a></p>
+      </details>
+      <details>
+        <summary id="search-faq-background">Which background apps can Play close?</summary>
+        <p>Use the arrow next to <strong>Optimize VRAM</strong> to open <strong>Background apps</strong>. Choose which supported apps Play may close during optimization if they use VRAM on that card. Saving the selection alone won’t close anything.</p>
+        <p>You can separately pause individual Windows startup entries. They stay paused until you re-enable them. You can still start the apps manually.</p>
+        <p><a class="text-link" href="features.html#feature-background">Choose background apps <span aria-hidden="true">→</span></a></p>
+      </details>
+      <details>
+        <summary id="search-faq-igpu">Can desktop apps use the integrated GPU?</summary>
+        <p>Yes, if your iGPU is active. Save your work first. In VRAM Task Manager, right-click a supported app and select <strong>Prefer iGPU</strong>. Play saves the Windows graphics preference and restarts the app. Some apps choose their own GPU. Select <strong>Windows default</strong> to undo the preference.</p>
       </details>
       <details>
         <summary>Which overlay output works best for games?</summary>
-        <p>For the best compatibility across games, I recommend choosing <strong>NVIDIA</strong> or <strong>RTSS</strong> as the overlay output in Play. RivaTuner Statistics Server (RTSS) is the same tool MSI Afterburner uses for its on-screen display. Play connects to RTSS directly, so you can leave Afterburner closed.</p>
-        <p>Play’s own overlay supports the desktop, windowed games and borderless mode. It has not supported exclusive fullscreen since v2.0.8.</p>
-        <p><strong>Anti-cheat restrictions can affect any overlay.</strong> Check the game's rules before enabling an overlay. If in doubt, leave it off for that game.</p>
+        <p>For games I recommend <strong>NVIDIA</strong> or <strong>RTSS</strong> output. NVIDIA integration is experimental. Play connects directly to RivaTuner Statistics Server (RTSS), so MSI Afterburner can stay closed. Play’s own overlay supports the desktop, windowed games and borderless mode. It doesn’t support exclusive fullscreen.</p>
+        <p><strong>Anti-cheat systems can restrict any overlay.</strong> Check which overlays your game allows. If in doubt, keep the overlay off.</p>
+        <p><a class="text-link" href="features.html#feature-overlay">Set up the overlay <span aria-hidden="true">→</span></a></p>
       </details>
-      <details><summary>Can the overlay use a second monitor?</summary><p>Choose a display under Overlay settings → Display → Monitor. Show game readings on a second screen. If it disconnects, Play uses the primary monitor and remembers your choice.</p></details>
+      <details>
+        <summary id="search-faq-readings">What do Game FPS, iGPU and CASO mean in the overlay?</summary>
+        <p><strong>Game FPS (Reflex)</strong> counts original frames rendered by the game when it provides Reflex markers. With frame generation, the displayed frame rate can be higher. This reading is experimental.</p>
+        <p>The <strong>iGPU</strong> readings category currently supports integrated AMD graphics. If your display is connected to an integrated GPU and the NVIDIA card renders the game, Play can show whether frames reach the display via <strong>CASO</strong> or two copies when Windows reports that information.</p>
+      </details>
+      <details>
+        <summary>Can the overlay use a second monitor?</summary>
+        <p>Yes. For Play’s own overlay, select a screen under <strong>Overlay → Display → Monitor</strong>. If you disconnect it, Play switches to the primary monitor and remembers your choice. NVIDIA and RTSS manage their own output.</p>
+      </details>
     </section>
   </section>
 </main>

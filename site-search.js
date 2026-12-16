@@ -170,7 +170,8 @@
       entries = pages.flatMap(page => page.status === 'fulfilled' ? page.value : []);
       entries.push(...(window.PLAY_SEARCH_FEATURES || []).map(entry => ({...entry, category: labels.pages[2][1], context: ''})));
       entries = entries.map(entry => ({...entry,
-        haystack: normalize([entry.title, entry.version, entry.text].join(' ')), titleKey: normalize(entry.title)}));
+        haystack: normalize([entry.title, entry.version, entry.text, entry.keywords].join(' ')),
+        keywords: normalize(entry.keywords || ''), titleKey: normalize(entry.title)}));
     })();
     try { await loading; } finally { loading = null; }
   }
@@ -198,7 +199,8 @@
     if (!entries) { status.textContent = labels.loading; return; }
     const matches = entries.filter(entry => words.every(word => entry.haystack.includes(word)))
       .map(entry => ({entry, score: words.reduce((score, word) => score + (entry.titleKey.includes(word) ? 8 : 0), 0)
-        + (entry.titleKey.includes(query) ? 12 : 0) + (entry.url.includes('#feature-') ? 2 : 0)}))
+        + (entry.titleKey.includes(query) ? 12 : 0) + (entry.url.includes('#feature-') ? 2 : 0)
+        + (entry.keywords && words.every(word=>entry.keywords.includes(word)) ? 14 : 0)}))
       .sort((a, b) => b.score - a.score);
     status.textContent = matches.length ? labels.count(Math.min(limit, matches.length), matches.length) : labels.empty;
     for (const {entry} of matches.slice(0, limit)) {

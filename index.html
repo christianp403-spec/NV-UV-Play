@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="NV-UV Play: Undervolting für deine RTX GPU. Mit Community-Profilen einsteigen und die Funktionen direkt in den Originalfenstern kennenlernen.">
+  <meta name="description" content="NV-UV Play für GeForce RTX. Entdecke UV-Profile, Kurveneditor, VRAM Taskmanager und Overlay in interaktiven Beispielen.">
   <meta name="theme-color" content="#0a0c0b">
   <title>NV-UV Play | Effizienz siegt.</title>
   <link rel="alternate" hreflang="de" href="index.html">
   <link rel="alternate" hreflang="en" href="en.html">
   <link rel="icon" type="image/png" href="assets/wordmark.png">
-  <link rel="stylesheet" href="styles.css?v=20261103-hotfix-2191">
+  <link rel="stylesheet" href="styles.css?v=20261216-guide-21161">
   <link rel="stylesheet" href="site-search.css?v=20261022-inline">
-  <script src="guide.de.js?v=20261102-overlay-219" defer></script>
-  <script src="guide-app.js?v=20261021-search" defer></script>
+  <script src="guide.de.js?v=20261216-guide-21161" defer></script>
+  <script src="guide-app.js?v=20261216-guide-21161" defer></script>
   <script src="site-navigation.js?v=20261102-news-219" defer></script>
-  <script src="site-search.js?v=20261022-inline" defer></script>
+  <script src="site-search.js?v=20261216-guide-21161" defer></script>
 </head>
 <body data-page="home">
 <a class="skip-link" href="#top">Zum Inhalt</a>
@@ -32,7 +32,8 @@
       <p class="hero-description">NV-UV Play ist eine eigenständige Undervolting-Software für NVIDIA RTX-Grafikkarten.</p>
       <p class="intro">Schon von Undervolting gehört, aber bisher nicht näher damit beschäftigt? Play macht den Einstieg einfach: <strong>Community-erprobte Profile, vorausgewählt und mit einem Klick aktiviert.</strong></p>
       <div class="hero-actions"><a class="button primary" href="https://github.com/christianp403-spec/NV-UV-Play/releases/tag/v2.1.16.1" target="_blank" rel="noopener noreferrer">Download für Windows <span aria-hidden="true">↓</span></a></div>
-      <div class="hero-meta"><span>Windows 10 22H2 / 11 · 64 Bit</span><span>GeForce RTX Desktop</span><span>Kostenlos</span><span>Portable ZIP</span></div>
+      <div class="hero-meta"><span>Windows 10 22H2 / 11 · 64 Bit</span><span>GeForce RTX 30 / 40 / 50 Desktop</span><span>6 Sprachen</span><span>Kostenlos</span><span>Portable ZIP</span></div>
+      <p class="compat-note">RTX 20 und Notebooks werden experimentell unterstützt. <a href="loslegen.html#faq">Kompatibilität prüfen ↗</a></p>
     </div>
   </section>
   <section class="why-section wrap" id="why" aria-labelledby="why-title">
@@ -43,7 +44,7 @@
       <div class="stage-caption"><span><span class="live-dot"></span> INTERAKTIVES PLAY-FENSTER</span><button class="quiet" id="show-hotspots" aria-pressed="false">Klickbereiche zeigen</button></div>
       <p class="interaction-hint" id="interaction-hint"><span aria-hidden="true">↖</span> <strong>Lerne Play direkt kennen.</strong> Klicke oder tippe auf die Funktionen im Play-Fenster und erfahre, was sie machen und wofür du sie nutzen kannst.</p>
       <div class="stage-body">
-        <figure class="original-main"><div id="main-screen" class="hotspot-image" aria-describedby="interaction-hint"></div><figcaption>Play 2.1.2 · MFG-Beispielansicht mit simuliertem GPU-Zustand</figcaption></figure>
+        <figure class="original-main"><div id="main-screen" class="hotspot-image" aria-describedby="interaction-hint"></div><figcaption>Play mit aktivem MFG-Profil und simulierten GPU-Daten</figcaption></figure>
         <aside class="coach" aria-labelledby="explore-title">
           <h2 id="explore-title">Play auf einen Blick</h2>
           <p class="explore-intro">Wähle in Play ein vorbereitetes UV-Profil, etwa Eco oder Balanced. Ein Klick übernimmt die Einstellungen für dich, ohne dass du eine eigene Kurve erstellen musst. Du entscheidest, ob du die Vorgaben nutzt oder die Profilplätze mit eigenen Einstellungen belegst.</p>
@@ -52,8 +53,10 @@
             <button class="explore-card" data-open="pilot"><span class="explore-card-top"><span class="explore-icon" aria-hidden="true">▷</span><span class="explore-arrow" aria-hidden="true">↗</span></span><strong>UV Pilot</strong><span class="explore-description">Für jedes Spiel automatisch das passende Profil verwenden.</span></button>
             <button class="explore-card" data-open="dcc"><span class="explore-card-top"><span class="explore-icon" aria-hidden="true">◇</span><span class="explore-arrow" aria-hidden="true">↗</span></span><strong>DCC</strong><span class="explore-description">Den Takt an die Last anpassen und unnötigen Verbrauch reduzieren.</span></button>
             <button class="explore-card" data-open="stabilizer"><span class="explore-card-top"><span class="explore-icon" aria-hidden="true">♢</span><span class="explore-arrow" aria-hidden="true">↗</span></span><strong>Stabilizer</strong><span class="explore-description">Nach erkannten Treiberabstürzen automatisch nachjustieren.</span></button>
-            <button class="explore-card" data-open="curve"><span class="explore-card-top"><span class="explore-icon" aria-hidden="true">⌁</span><span class="explore-arrow" aria-hidden="true">↗</span></span><strong>Curve editor</strong><span class="explore-description">Spannung und Takt selbst abstimmen und die eigene UV-Kurve anpassen.</span></button>
-            <button class="explore-card" data-open="overlay"><span class="explore-card-top"><span class="explore-icon" aria-hidden="true">▥</span><span class="explore-arrow" aria-hidden="true">↗</span></span><strong>Telemetry &amp; Overlay</strong><span class="explore-description">Verbrauch, Spannung, Temperaturen und FPS im Blick behalten.</span></button>
+            <button class="explore-card" data-open="curve"><span class="explore-card-top"><span class="explore-icon" aria-hidden="true">⌁</span><span class="explore-arrow" aria-hidden="true">↗</span></span><strong>Kurveneditor</strong><span class="explore-description">Passe Spannung und Takt deiner GPU an und speichere eigene Kurven.</span></button>
+            <button class="explore-card" data-open="vram"><span class="explore-card-top"><span class="explore-icon" aria-hidden="true">▦</span><span class="explore-arrow" aria-hidden="true">↗</span></span><strong>VRAM Taskmanager</strong><span class="explore-description">Finde die größten Verbraucher und wähle Hintergrund-Apps aus.</span></button>
+            <button class="explore-card" data-open="overlay"><span class="explore-card-top"><span class="explore-icon" aria-hidden="true">▥</span><span class="explore-arrow" aria-hidden="true">↗</span></span><strong>Messwerte &amp; Overlay</strong><span class="explore-description">Beobachte Takt, Leistung und FPS auf einer oder zwei GPUs.</span></button>
+            <button class="explore-card" data-open="vix"><span class="explore-card-top"><span class="explore-icon" aria-hidden="true">±</span><span class="explore-arrow" aria-hidden="true">↗</span></span><strong>Vix und VBIOS-Grenzen</strong><span class="explore-description">Lies die Offsetgrenzen ab und erfahre, wie sie die Kurve beeinflussen.</span></button>
           </div>
           <a class="text-link explore-all" href="funktionen.html">Alle Funktionen entdecken <span aria-hidden="true">↗</span></a>
         </aside>

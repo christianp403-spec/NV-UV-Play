@@ -144,7 +144,8 @@ body[data-page="home"] .hero h1 .hero-product-name{color:var(--text);white-space
 /* Give the space beside the original window useful, directly selectable topics. */
 body[data-page="home"] .stage-body{grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:40px;padding:32px;align-items:center;background:#0d120d;background-image:radial-gradient(ellipse at 100% 0%,#7dac2b0f,transparent 65%);border-color:#34422b}
 body[data-page="home"] .original-main{max-width:380px}
-body[data-page="home"] .original-main .hotspot-image{box-shadow:0 12px 32px #0005}
+body[data-page="home"] .original-main .hotspot-image{box-shadow:none}
+body[data-page="home"] .original-main .hotspot-image img{filter:drop-shadow(0 12px 16px #0005)}
 body[data-page="home"] .coach{max-width:none;padding:0}
 body[data-page="home"] .coach>.eyebrow{font-size:10px;color:#a5c984;margin-bottom:12px}
 body[data-page="home"] .coach h2{font-size:clamp(1.65rem,2.5vw,2.25rem);max-width:650px;margin-bottom:14px;line-height:1.15}
@@ -315,3 +316,33 @@ body.story-image-open{overflow:hidden}#story-image-dialog{padding:0;width:min(15
 @media(max-width:1080px){#updates-2116 .release-2116-columns{grid-template-columns:minmax(0,1fr)}}
 
 #languages-2116 .general-example img{height:auto;object-fit:contain}#languages-2116 .general-example{margin-bottom:10px}
+
+/* Interactive guide */
+.compat-note{margin:12px 0 0;color:#a7b49e;font-size:14px;line-height:1.55}
+.compat-note a,.original-screen figcaption a,.guide-article{color:#b4dd76;text-underline-offset:3px}
+.guide-shortcuts{display:flex;flex-wrap:wrap;align-items:center;gap:6px 21px;margin:0 0 28px;padding:12px 0;border-block:1px solid var(--line);font-size:14px}
+.guide-shortcuts strong{color:#c4cdb9}
+.guide-shortcuts .text-link{margin:0;min-height:36px;font-size:14px}
+.guide-article{display:inline-flex;margin-top:18px}
+.original-screen.compact{max-width:560px}
+.original-screen.tray{max-width:385px}
+.original-screen figcaption{font-size:13px;color:#b1c0a3}
+.original-screen figcaption a{display:inline-block;margin:4px 0 0 6px}
+.feature-card h3,.explore-card strong,.dialog-chrome h2,.control-explanations summary,.feature-summary,.scenario-answer,.curve-examples button{overflow-wrap:anywhere;hyphens:auto}
+.dialog-chrome h2,.feature-summary,.guide-shortcuts .text-link,#dialog-body .image-instruction>*{min-width:0}
+#feature-dialog .dialog-chrome button{flex-shrink:0}
+#feature-dialog .image-instruction{flex-wrap:wrap;gap:8px}
+#feature-dialog .image-scroll{overflow-x:auto;max-width:100%}
+#feature-dialog .curve-examples button{min-height:40px}
+@media(max-width:680px){
+  .guide-shortcuts{gap:4px 16px}
+  .guide-shortcuts strong{width:100%}
+  .guide-shortcuts .text-link{min-height:40px;text-align:left}
+  .category-tabs button:last-child:nth-child(odd){grid-column:1/-1}
+  .original-screen figcaption a{margin-left:0}
+  #feature-dialog .dialog-chrome h2{font-size:18px;line-height:1.25}
+  #feature-dialog .dialog-chrome{gap:8px}
+  #feature-dialog .curve-examples button{padding:9px}
+  .feature-layout .original-screen.wide .hotspot-image{min-width:740px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
