@@ -8,8 +8,8 @@
   <link rel="alternate" hreflang="de" href="neuigkeiten.html">
   <link rel="alternate" hreflang="en" href="news.html">
   <link rel="icon" type="image/png" href="assets/wordmark.png">
-  <meta name="description" content="NV-UV Play 2.1.15 · Ein Powerlimit für deine Spiele">
-  <link rel="stylesheet" href="styles.css?v=20261211-2115">
+  <meta name="description" content="NV-UV Play 2.1.16 · NV-UV Play sagt hallo">
+  <link rel="stylesheet" href="styles.css?v=20261216-2116">
   <link rel="stylesheet" href="site-search.css?v=20261022-inline">
   <script src="guide.de.js?v=20261102-overlay-219" defer></script>
   <script src="guide-app.js?v=20261021-search" defer></script>
@@ -25,11 +25,12 @@
 </header>
 <main id="top">
   <nav class="section-nav news-version-nav wrap" aria-label="Versionen">
+    <a href="#updates-2116">2.1.16</a>
     <a href="#updates-2115">2.1.15</a>
-    <a href="#updates-2114">2.1.14</a>
     <details class="news-version-menu" data-news-version-menu>
       <summary>Ältere Versionen</summary>
       <ul class="news-version-list">
+        <li><a href="#updates-2114">2.1.14</a></li>
         <li><a href="#updates-2113">2.1.13</a></li>
         <li><a href="#updates-21121">2.1.12.1</a></li>
         <li><a href="#updates-2112">2.1.12</a></li>
@@ -54,6 +55,46 @@
   </nav>
   <section class="guide-section wrap" aria-labelledby="news-title">
     <div class="section-heading"><div><p class="eyebrow">UPDATES UND ENTWICKLUNG</p><h1 id="news-title">Play-Neuigkeiten</h1></div></div>
+<section class="update-preview" id="updates-2116" aria-labelledby="update-2116-title">
+  <p class="eyebrow">NV-UV Play v2.1.16</p>
+  <h2 id="update-2116-title">NV-UV Play sagt hallo</h2>
+  <p class="release-intro"><strong><span lang="ru">Привет!</span> <span lang="es">¡Hola!</span> <span lang="zh-Hans">你好！</span> <span lang="pt-BR">Olá!</span></strong> Neben Deutsch und Englisch kannst du in Play jetzt Russisch, Spanisch, vereinfachtes Chinesisch und brasilianisches Portugiesisch wählen. Auch die Tooltips und alle bisherigen Versionshinweise in der App sind übersetzt.</p>
+  <nav class="release-topics" aria-label="Themen in Version 2.1.16">
+    <a href="#languages-2116">Sprache wechseln</a>
+    <a href="#notes-2116">Versionshinweise durchsuchen</a>
+    <a href="#tray-2116">Profil beim Beenden</a>
+    <a href="#fixes-2116">Eingabe und Anzeige</a>
+  </nav>
+  <section class="release-feature-section release-2116-columns" id="languages-2116">
+    <div><h3 id="search-languages-2116">Welche Sprache verwendet Play?</h3>
+      <p>Standardmäßig übernimmt Play deine Windows-Anzeigesprache. Wird diese Sprache nicht unterstützt, startet Play auf Englisch.</p>
+      <p>Unter <strong>Einstellungen → Allgemein → Sprache</strong> kannst du selbst eine der sechs Sprachen wählen. Play speichert deine Auswahl und startet automatisch neu.</p>
+      <p>Deine Windows-Anzeigesprache und dein Tastaturlayout bleiben unverändert.</p>
+    </div>
+    <figure><a href="assets/play-language-zh-Hans-v2.1.16.png" target="_blank" rel="noopener"><img src="assets/play-language-zh-Hans-v2.1.16.png" loading="lazy" width="2277" height="624" alt="Sprachmenü von Play mit allen sechs Sprachen. Vereinfachtes Chinesisch ist ausgewählt."></a><figcaption>Jede Sprache steht mit ihrem eigenen Namen in der Liste.</figcaption></figure>
+  </section>
+  <section class="release-feature-section" id="notes-2116">
+    <h3 id="search-notes-2116">Auch ältere Versionshinweise in deiner Sprache durchsuchen</h3>
+    <p>Du hast Play auf Spanisch umgestellt und suchst die Änderung zum Powerlimit für Spiele? Öffne <strong lang="es">Notas de la versión</strong>, drücke <kbd>Strg + F</kbd> und suche nach <strong lang="es">límite de potencia</strong>. So findest du auch den Eintrag zu Version 2.1.15.</p>
+    <div class="release-2116-columns">
+      <figure><a href="assets/play-notes-ru-v2.1.16.png" target="_blank" rel="noopener"><img src="assets/play-notes-ru-v2.1.16.png" loading="lazy" width="574" height="63" alt="Russischer Suchhinweis. Alle Suchbegriffe müssen in derselben Version vorkommen. Strg + F öffnet die Suche."></a><figcaption>Der Tooltip zur Suche auf Russisch.</figcaption></figure>
+      <figure><a href="assets/play-notes-es-v2.1.16.png" target="_blank" rel="noopener"><img src="assets/play-notes-es-v2.1.16.png" loading="lazy" width="627" height="63" alt="Spanischer Suchhinweis. Alle Suchbegriffe müssen in derselben Version vorkommen. Strg + F öffnet die Suche."></a><figcaption>Der gleiche Hinweis auf Spanisch.</figcaption></figure>
+    </div>
+  </section>
+  <section class="release-feature-section release-2116-columns" id="tray-2116">
+    <div><h3 id="search-tray-2116">Das aktive Profil direkt im Tray beibehalten</h3>
+      <p>Ist eines deiner gespeicherten Profile aktiv, klicke mit der rechten Maustaste auf das Play-Symbol im Infobereich der Taskleiste. Setze direkt über <strong>Beenden</strong> den Haken bei <strong>Aktives Profil beim Beenden beibehalten</strong>.</p>
+      <p>Beendest du Play mit diesem Profil über das Tray, bleiben GPU-Kurve, Powerlimit und VRAM-Offset aktiv. Dein Startprofil für die nächste Windows-Anmeldung bleibt unverändert.</p>
+    </div>
+    <figure><a href="assets/play-tray-pt-BR-v2.1.16.png" target="_blank" rel="noopener"><img src="assets/play-tray-pt-BR-v2.1.16.png" loading="lazy" width="287" height="138" alt="Tray-Menü auf brasilianischem Portugiesisch mit einem Haken bei Manter perfil ativo ao sair direkt über Sair."></a><figcaption>Das Tray-Menü auf brasilianischem Portugiesisch.</figcaption></figure>
+  </section>
+  <section class="release-feature-section" id="fixes-2116">
+    <h3 id="search-fixes-2116">Dezimalzahlen und die Community-Tabelle</h3>
+    <p>Im erweiterten GPU-Tuning, bei den VBIOS-Grenzen und im erweiterten Stabilizer kannst du Dezimalzahlen mit Komma oder Punkt eingeben. Play liest <code>1,5</code> und <code>1.5</code> als denselben Wert.</p>
+    <p>Bei 300 % Skalierung in Play bleiben die Spalten der Community-Tabelle lesbar. Reicht die Fensterbreite nicht aus, kannst du unten nach rechts scrollen, um die Bewertung und die Quelle zu sehen.</p>
+  </section>
+</section>
+
 <section class="update-preview" id="updates-2115" aria-labelledby="update-2115-title">
   <p class="eyebrow">NV-UV Play v2.1.15</p>
   <h2 id="update-2115-title">Ein Powerlimit für deine Spiele</h2>
@@ -86,6 +127,8 @@
   </section>
 </section>
 
+<details class="news-archive">
+  <summary>NV-UV Play v2.1.14</summary>
 <section class="update-preview" id="updates-2114" aria-labelledby="update-2114-title">
   <p class="eyebrow">NV-UV Play v2.1.14</p>
   <h2 id="update-2114-title">Welche Apps belegen deinen Grafikspeicher?</h2>
@@ -131,6 +174,8 @@
     <p>Bei einem minimierten Windows-Start erfasst das Overlay auch die zweite NVIDIA-GPU, bevor du das Hauptfenster öffnest. Im DCC-Fenster erscheint nach einer zurückgenommenen FPS-Eingabe beim nächsten Einlesen wieder der aktuelle Treiberwert. Der Diagnosebericht enthält jetzt auch Speicherverläufe und Messungen des VRAM Taskmanagers.</p>
   </section>
 </section>
+
+</details>
 
 <details class="news-archive">
   <summary>NV-UV Play v2.1.13</summary>
