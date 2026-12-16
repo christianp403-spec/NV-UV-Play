@@ -8,14 +8,14 @@
   <link rel="alternate" hreflang="de" href="neuigkeiten.html">
   <link rel="alternate" hreflang="en" href="news.html">
   <link rel="icon" type="image/png" href="assets/wordmark.png">
-  <meta name="description" content="NV-UV Play 2.1.16 · NV-UV Play says hello">
-  <link rel="stylesheet" href="styles.css?v=20261216-2116-general">
+  <meta name="description" content="NV-UV Play 2.1.16.1 · Why a flatline can rise again">
+  <link rel="stylesheet" href="styles.css?v=20261216-21161">
   <link rel="stylesheet" href="site-search.css?v=20261022-inline">
   <script src="guide.en.js?v=20261102-overlay-219" defer></script>
   <script src="guide.ui.en.js?v=20261015-v2.1.2" defer></script>
   <script src="guide-app.js?v=20261021-search" defer></script>
   <script src="site-navigation.js?v=20261108-news-2110-nav" defer></script>
-  <script src="site-search.js?v=20261022-inline" defer></script>
+  <script src="site-search.js?v=20261216-21161" defer></script>
 </head>
 <body data-page="news">
 <a class="skip-link" href="#top">Skip to content</a>
@@ -26,11 +26,12 @@
 </header>
 <main id="top">
   <nav class="section-nav news-version-nav wrap" aria-label="Versions">
+    <a href="#updates-21161">2.1.16.1</a>
     <a href="#updates-2116">2.1.16</a>
-    <a href="#updates-2115">2.1.15</a>
     <details class="news-version-menu" data-news-version-menu>
       <summary>Older versions</summary>
       <ul class="news-version-list">
+        <li><a href="#updates-2115">2.1.15</a></li>
         <li><a href="#updates-2114">2.1.14</a></li>
         <li><a href="#updates-2113">2.1.13</a></li>
         <li><a href="#updates-21121">2.1.12.1</a></li>
@@ -56,6 +57,50 @@
   </nav>
   <section class="guide-section wrap" aria-labelledby="news-title">
     <div class="section-heading"><div><p class="eyebrow">UPDATES AND DEVELOPMENT</p><h1 id="news-title">Play News</h1></div></div>
+<section class="update-preview" id="updates-21161" aria-labelledby="update-21161-title">
+  <p class="eyebrow">NV-UV Play v2.1.16.1</p>
+  <h2 id="update-21161-title">Why a flatline can rise again</h2>
+  <p class="release-intro">A few Reddit users asked me this morning why Play rejects some flatlines at low voltages. I was already planning another pass on the curve editor, so I’m bringing this improvement forward.</p>
+  <nav class="release-topics" aria-label="Topics in version 2.1.16.1">
+    <a href="#curve-21161">Two targets</a>
+    <a href="#preview-21161">Preview and clock</a>
+    <a href="#vix-21161">Vix offset floor</a>
+  </nav>
+  <section class="release-feature-section" id="curve-21161">
+    <h3 id="search-curve-21161">Why did 2265 MHz work when 1980 MHz didn’t?</h3>
+    <p>On my RTX 5090, I could set a flatline at <strong>875 mV and 2265 MHz</strong>. At the same voltage, Play rejected <strong>1980 MHz</strong>. The reason lies in the points farther to the right on the curve.</p>
+    <p>Each voltage point has its own stock clock. The offset is how much you add to or subtract from that clock. At 875 mV, my card starts at 1657 MHz. Reaching 1980 MHz at that point takes an offset of <strong>+323 MHz</strong>.</p>
+    <p>As the stock clock rises to the right, keeping the line flat takes an increasingly negative offset. On my card the driver allows a reduction of up to <strong>1000 MHz per point</strong>.</p>
+    <p><strong>At 1110 mV</strong>, the stock clock is 2992 MHz. Hitting 1980 MHz would take an offset of −1012 MHz. The driver stops at −1000 MHz, leaving <strong>1992 MHz</strong>. That’s where the blue section starts.</p>
+    <figure class="release-wide-image">
+      <a href="assets/play-curve-1980-en-v2.1.16.1.png" target="_blank" rel="noopener"><img src="assets/play-curve-1980-en-v2.1.16.1.png" loading="lazy" alt="Preview of 1980 MHz at 875 mV. The blue section rises from 1110 mV." width="1954" height="806"></a>
+      <figcaption>1980 MHz at 875 mV. The blue ring marks the first limited point. The preview reaches 2195 MHz at 1240 mV.</figcaption>
+    </figure>
+    <p><strong>At 2265 MHz</strong>, even the last point with a stock clock of 3195 MHz needs a reduction of only 930 MHz. That’s within the limit, so the higher target can stay flat all the way to the end.</p>
+    <figure class="release-wide-image">
+      <a href="assets/play-curve-2265-en-v2.1.16.1.png" target="_blank" rel="noopener"><img src="assets/play-curve-2265-en-v2.1.16.1.png" loading="lazy" alt="Preview of 2265 MHz at 875 mV. All points to the right of the target are level." width="1954" height="806"></a>
+      <figcaption>2265 MHz at the same 875 mV. The preview stays visible and the blue notice disappears.</figcaption>
+    </figure>
+  </section>
+  <section class="release-feature-section" id="preview-21161">
+    <h3 id="search-preview-21161">What changes in the editor and under load?</h3>
+    <p>Play used to reject the whole flatline if any point could not reach the target. I wanted to avoid showing a perfectly flat curve the driver couldn’t deliver. This was especially common with a low target clock at a low voltage.</p>
+    <p>Now you can see the curve as you drag a point or type a value. The gradient stays intact. Only the affected points hit the minimum offset. The selected target itself must still be within range.</p>
+    <p><strong>Automatic is still the default.</strong> Where supported, you can choose where the gradient starts before the target. That does not change the offset limit to its right. Ctrl+S saves the previewed flatline without applying it. Free editing keeps your individual point edits.</p>
+    <p><strong>The curve cannot guarantee a fixed clock.</strong> If the GPU uses one of the blue points under load, it may run above the target clock. Readback shows the curve reported by the driver after you apply it. Watch the live clock and voltage to see where the GPU runs in a game.</p>
+    <p>UV Try shares the target values. Play calculates the curve on each card, so another user may see the blue section start earlier, later or not at all.</p>
+  </section>
+  <section class="release-feature-section" id="vix-21161">
+    <h3 id="search-vix-21161">What does the GPU offset floor in Vix do?</h3>
+    <p>On supported cards, the Vix panel now lets you adjust the <strong>GPU offset floor</strong>. The field on the left sets how far a point’s clock can be lowered. The field on the right limits increases. The new option is off by default.</p>
+    <figure class="release-wide-image">
+      <a href="assets/play-vix-en-v2.1.16.1.png" target="_blank" rel="noopener"><img src="assets/play-vix-en-v2.1.16.1.png" loading="lazy" alt="Vix showing the unchecked GPU offset floor on the left and the ceiling on the right." width="1004" height="204"></a>
+      <figcaption>Example with simulated values. Each field shows the driver and ROM values below it.</figcaption>
+    </figure>
+    <p>A more negative limit can extend the flat part of the curve. Changing the field alone does not change your curve. After restarting Windows, check which limit the driver actually reports. The values shown are examples and are not recommended settings for your GPU.</p>
+  </section>
+</section>
+
 <section class="update-preview" id="updates-2116" aria-labelledby="update-2116-title">
   <p class="eyebrow">NV-UV Play v2.1.16</p>
   <h2 id="update-2116-title">NV-UV Play says hello</h2>
@@ -100,6 +145,8 @@
   </section>
 </section>
 
+<details class="news-archive">
+  <summary>NV-UV Play v2.1.15</summary>
 <section class="update-preview" id="updates-2115" aria-labelledby="update-2115-title">
   <p class="eyebrow">NV-UV Play v2.1.15</p>
   <h2 id="update-2115-title">One power limit for your games</h2>
@@ -131,6 +178,8 @@
     <p>Game database 2.56 contains 782 games. <strong>Blast Head</strong> and <strong>Citystate Metropolis</strong> start with Balanced. <strong>Gothic 3 with Adanos Engine</strong> uses <code>adanos.exe</code> and starts with Performance. The classic <code>Gothic3.exe</code> uses Eco.</p>
   </section>
 </section>
+
+</details>
 
 <details class="news-archive">
   <summary>NV-UV Play v2.1.14</summary>

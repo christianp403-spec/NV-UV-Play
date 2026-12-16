@@ -8,13 +8,13 @@
   <link rel="alternate" hreflang="de" href="neuigkeiten.html">
   <link rel="alternate" hreflang="en" href="news.html">
   <link rel="icon" type="image/png" href="assets/wordmark.png">
-  <meta name="description" content="NV-UV Play 2.1.16 · NV-UV Play sagt hallo">
-  <link rel="stylesheet" href="styles.css?v=20261216-2116-general">
+  <meta name="description" content="NV-UV Play 2.1.16.1 · Warum die Flatline manchmal wieder ansteigt">
+  <link rel="stylesheet" href="styles.css?v=20261216-21161">
   <link rel="stylesheet" href="site-search.css?v=20261022-inline">
   <script src="guide.de.js?v=20261102-overlay-219" defer></script>
   <script src="guide-app.js?v=20261021-search" defer></script>
   <script src="site-navigation.js?v=20261108-news-2110-nav" defer></script>
-  <script src="site-search.js?v=20261022-inline" defer></script>
+  <script src="site-search.js?v=20261216-21161" defer></script>
 </head>
 <body data-page="news">
 <a class="skip-link" href="#top">Zum Inhalt</a>
@@ -25,11 +25,12 @@
 </header>
 <main id="top">
   <nav class="section-nav news-version-nav wrap" aria-label="Versionen">
+    <a href="#updates-21161">2.1.16.1</a>
     <a href="#updates-2116">2.1.16</a>
-    <a href="#updates-2115">2.1.15</a>
     <details class="news-version-menu" data-news-version-menu>
       <summary>Ältere Versionen</summary>
       <ul class="news-version-list">
+        <li><a href="#updates-2115">2.1.15</a></li>
         <li><a href="#updates-2114">2.1.14</a></li>
         <li><a href="#updates-2113">2.1.13</a></li>
         <li><a href="#updates-21121">2.1.12.1</a></li>
@@ -55,6 +56,50 @@
   </nav>
   <section class="guide-section wrap" aria-labelledby="news-title">
     <div class="section-heading"><div><p class="eyebrow">UPDATES UND ENTWICKLUNG</p><h1 id="news-title">Play-Neuigkeiten</h1></div></div>
+<section class="update-preview" id="updates-21161" aria-labelledby="update-21161-title">
+  <p class="eyebrow">NV-UV Play v2.1.16.1</p>
+  <h2 id="update-21161-title">Warum die Flatline manchmal wieder ansteigt</h2>
+  <p class="release-intro">Heute Morgen haben mich einige Reddit-Nutzer gefragt, warum Play bei niedrigen Spannungen manche Flatlines ablehnt. Ich wollte den Kurveneditor ohnehin noch einmal überarbeiten und ziehe diese Verbesserung deshalb vor.</p>
+  <nav class="release-topics" aria-label="Themen in Version 2.1.16.1">
+    <a href="#curve-21161">Zwei Zielwerte</a>
+    <a href="#preview-21161">Vorschau und Takt</a>
+    <a href="#vix-21161">Vix-Untergrenze</a>
+  </nav>
+  <section class="release-feature-section" id="curve-21161">
+    <h3 id="search-curve-21161">Warum gingen 2265 MHz, aber 1980 MHz nicht?</h3>
+    <p>Auf meiner RTX 5090 konnte ich bei <strong>875 mV</strong> eine Flatline mit <strong>2265 MHz</strong> setzen. Bei derselben Spannung lehnte Play <strong>1980 MHz</strong> ab. Der Grund liegt in den Punkten weiter rechts auf der Kurve.</p>
+    <p>Jeder Spannungspunkt hat seinen eigenen Werkstakt. Der Offset gibt an, wie viel Takt an diesem Punkt dazukommt oder abgezogen wird. Bei 875 mV liegt der Werkstakt meiner Karte bei 1657 MHz. Um 1980 MHz zu erreichen, sind dort <strong>+323 MHz</strong> nötig.</p>
+    <p>Weiter rechts steigen die Werkstakte. Damit die Linie bei 1980 MHz bleibt, muss Play dort immer mehr vom Werkstakt abziehen. Auf meiner Karte erlaubt der Treiber pro Punkt höchstens <strong>1000 MHz Abzug</strong>.</p>
+    <p><strong>Bei 1110 mV</strong> liegt der Werkstakt bei 2992 MHz. Für 1980 MHz wären −1012 MHz nötig. Bei −1000 MHz ist Schluss. Es bleiben <strong>1992 MHz</strong>. Hier beginnt der blaue Abschnitt.</p>
+    <figure class="release-wide-image">
+      <a href="assets/play-curve-1980-de-v2.1.16.1.png" target="_blank" rel="noopener"><img src="assets/play-curve-1980-de-v2.1.16.1.png" loading="lazy" alt="Vorschau mit 1980 MHz bei 875 mV. Ab 1110 mV steigt die Kurve blau markiert wieder an." width="1954" height="806"></a>
+      <figcaption>1980 MHz bei 875 mV. Der blaue Ring markiert den ersten begrenzten Punkt. Bei 1240 mV erreicht die Vorschau 2195 MHz.</figcaption>
+    </figure>
+    <p><strong>Bei 2265 MHz</strong> reicht am letzten Punkt mit 3195 MHz Werkstakt schon ein Abzug von 930 MHz. Das liegt innerhalb der Grenze. Deshalb kann die Linie bei diesem höheren Ziel bis zum Ende flach bleiben.</p>
+    <figure class="release-wide-image">
+      <a href="assets/play-curve-2265-de-v2.1.16.1.png" target="_blank" rel="noopener"><img src="assets/play-curve-2265-de-v2.1.16.1.png" loading="lazy" alt="Vorschau mit 2265 MHz bei 875 mV. Alle Punkte rechts vom Ziel liegen auf einer Höhe." width="1954" height="806"></a>
+      <figcaption>2265 MHz bei denselben 875 mV. Die Vorschau bleibt sichtbar, der blaue Hinweis verschwindet.</figcaption>
+    </figure>
+  </section>
+  <section class="release-feature-section" id="preview-21161">
+    <h3 id="search-preview-21161">Was ändert sich beim Einstellen und unter Last?</h3>
+    <p>Bisher hat Play die gesamte Flatline abgelehnt, sobald sie sich nicht durchziehen ließ. Ich wollte vermeiden, dass der Editor eine flache Kurve verspricht, die der Treiber nicht umsetzen kann. Gerade bei niedriger Spannung und niedrigem Zieltakt kam das häufiger vor.</p>
+    <p>Jetzt seht ihr schon beim Ziehen oder Eintippen, wie die Kurve verlaufen wird. Der Gradient bleibt erhalten. Play begrenzt nur die Punkte, die sich nicht weit genug absenken lassen. Der gewählte Zielpunkt selbst muss weiterhin im zulässigen Bereich liegen.</p>
+    <p><strong>Automatik bleibt die Standardeinstellung.</strong> Mit „Anstieg beginnen bei…“ könnt ihr auf unterstützten Karten festlegen, wo der Gradient vor dem Ziel beginnt. Die Offsetgrenze rechts vom Ziel bleibt dabei gleich. Strg+S speichert die angezeigte Flatline, ohne sie anzuwenden. In der freien Bearbeitung bleiben eure einzelnen Punkte erhalten.</p>
+    <p><strong>Ein fester Takt ist nicht garantiert.</strong> Wenn die GPU unter Last einen der blauen Punkte nutzt, kann sie höher takten als am Zielpunkt. Der Readback zeigt euch nach dem Anwenden, welche Kurve der Treiber zurückmeldet. Welchen Punkt die GPU im Spiel tatsächlich nutzt, seht ihr am laufenden Takt und an der Spannung.</p>
+    <p>Über UV Try teilt ihr die Zielwerte. Play berechnet die Kurve auf der jeweiligen Karte neu. Deshalb kann der blaue Abschnitt bei jemand anderem früher, später oder gar nicht erscheinen.</p>
+  </section>
+  <section class="release-feature-section" id="vix-21161">
+    <h3 id="search-vix-21161">Was bewirkt die GPU-Offset-Untergrenze in Vix?</h3>
+    <p>Auf unterstützten Karten könnt ihr im Vix-Bereich jetzt auch die <strong>GPU-Offset-Untergrenze</strong> anpassen. Das linke Feld bestimmt, wie weit sich der Takt eines Punkts absenken lässt. Das rechte Feld begrenzt die Anhebung. Die neue Auswahl ist standardmäßig aus.</p>
+    <figure class="release-wide-image">
+      <a href="assets/play-vix-de-v2.1.16.1.png" target="_blank" rel="noopener"><img src="assets/play-vix-de-v2.1.16.1.png" loading="lazy" alt="Vix mit deaktivierter GPU-Offset-Untergrenze links und Obergrenze rechts." width="1004" height="204"></a>
+      <figcaption>Beispielansicht mit simulierten Werten. Unter jedem Feld stehen die Angaben von Treiber und ROM.</figcaption>
+    </figure>
+    <p>Eine weiter abgesenkte Grenze kann den flachen Abschnitt verlängern. Das Feld allein ändert eure Kurve noch nicht. Prüft nach einem Windows-Neustart, welche Grenze der Treiber tatsächlich meldet. Die Werte im Bild dienen nur zur Erklärung und sind keine Empfehlung für eure GPU.</p>
+  </section>
+</section>
+
 <section class="update-preview" id="updates-2116" aria-labelledby="update-2116-title">
   <p class="eyebrow">NV-UV Play v2.1.16</p>
   <h2 id="update-2116-title">NV-UV Play sagt hallo</h2>
@@ -99,6 +144,8 @@
   </section>
 </section>
 
+<details class="news-archive">
+  <summary>NV-UV Play v2.1.15</summary>
 <section class="update-preview" id="updates-2115" aria-labelledby="update-2115-title">
   <p class="eyebrow">NV-UV Play v2.1.15</p>
   <h2 id="update-2115-title">Ein Powerlimit für deine Spiele</h2>
@@ -130,6 +177,8 @@
     <p>Die Spieledatenbank 2.56 enthält 782 Spiele. Für <strong>Blast Head</strong> und <strong>Citystate Metropolis</strong> ist Balanced als Startwert hinterlegt. <strong>Gothic 3 mit Adanos Engine</strong> wird über <code>adanos.exe</code> erkannt und startet mit Performance. Das klassische <code>Gothic3.exe</code> verwendet Eco.</p>
   </section>
 </section>
+
+</details>
 
 <details class="news-archive">
   <summary>NV-UV Play v2.1.14</summary>

@@ -83,7 +83,7 @@
         const level = node.tagName === 'SUMMARY' ? 7 : Number(node.tagName.slice(1));
         while (path.length && path.at(-1).level >= level) path.pop();
         const release = node.closest('.update-preview') || node.closest('.news-archive')?.querySelector('.update-preview');
-        const version = release?.querySelector('.eyebrow')?.textContent.match(/\d+\.\d+\.\d+/)?.[0] || '';
+        const version = release?.querySelector('.eyebrow')?.textContent.match(/\d+\.\d+\.\d+(?:\.\d+)?/)?.[0] || '';
         current = {title, context: path.map(item => item.title).join(' · '), category, version,
           url: page + '#' + encodeURIComponent(node.id), text: ''};
         entries.push(current);
