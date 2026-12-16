@@ -9,7 +9,7 @@
   <link rel="alternate" hreflang="en" href="news.html">
   <link rel="icon" type="image/png" href="assets/wordmark.png">
   <meta name="description" content="NV-UV Play 2.1.16 · NV-UV Play sagt hallo">
-  <link rel="stylesheet" href="styles.css?v=20261216-2116">
+  <link rel="stylesheet" href="styles.css?v=20261216-2116-examples">
   <link rel="stylesheet" href="site-search.css?v=20261022-inline">
   <script src="guide.de.js?v=20261102-overlay-219" defer></script>
   <script src="guide-app.js?v=20261021-search" defer></script>
@@ -65,28 +65,32 @@
     <a href="#tray-2116">Profil beim Beenden</a>
     <a href="#fixes-2116">Eingabe und Anzeige</a>
   </nav>
-  <section class="release-feature-section release-2116-columns" id="languages-2116">
-    <div><h3 id="search-languages-2116">Welche Sprache verwendet Play?</h3>
-      <p>Standardmäßig übernimmt Play deine Windows-Anzeigesprache. Wird diese Sprache nicht unterstützt, startet Play auf Englisch.</p>
-      <p>Unter <strong>Einstellungen → Allgemein → Sprache</strong> kannst du selbst eine der sechs Sprachen wählen. Play speichert deine Auswahl und startet automatisch neu.</p>
-      <p>Deine Windows-Anzeigesprache und dein Tastaturlayout bleiben unverändert.</p>
+  <section class="release-feature-section" id="languages-2116">
+    <h3 id="search-languages-2116">Welche Sprache verwendet Play?</h3>
+    <p>Standardmäßig übernimmt Play deine Windows-Anzeigesprache. Wird diese Sprache nicht unterstützt, startet Play auf Englisch.</p>
+    <p>Unter <strong>Einstellungen → Allgemein → Sprache</strong> kannst du selbst eine der sechs Sprachen wählen. Play speichert deine Auswahl und startet automatisch neu.</p>
+    <p>Deine Windows-Anzeigesprache und dein Tastaturlayout bleiben unverändert.</p>
+    <div class="release-2116-columns">
+      <figure><figcaption>Englisch ausgewählt</figcaption><a href="assets/play-language-en-v2.1.16.png" target="_blank" rel="noopener"><img src="assets/play-language-en-v2.1.16.png" loading="lazy" width="3318" height="624" alt="Sprachmenü mit allen sechs Sprachen. „English“ ist ausgewählt."></a></figure>
+      <figure><figcaption>Vereinfachtes Chinesisch ausgewählt</figcaption><a href="assets/play-language-zh-Hans-v2.1.16.png" target="_blank" rel="noopener"><img src="assets/play-language-zh-Hans-v2.1.16.png" loading="lazy" width="2277" height="624" alt="Sprachmenü von Play mit allen sechs Sprachen. Vereinfachtes Chinesisch ist ausgewählt."></a></figure>
     </div>
-    <figure><a href="assets/play-language-zh-Hans-v2.1.16.png" target="_blank" rel="noopener"><img src="assets/play-language-zh-Hans-v2.1.16.png" loading="lazy" width="2277" height="624" alt="Sprachmenü von Play mit allen sechs Sprachen. Vereinfachtes Chinesisch ist ausgewählt."></a><figcaption>Jede Sprache steht mit ihrem eigenen Namen in der Liste.</figcaption></figure>
   </section>
   <section class="release-feature-section" id="notes-2116">
     <h3 id="search-notes-2116">Auch ältere Versionshinweise in deiner Sprache durchsuchen</h3>
     <p>Du hast Play auf Spanisch umgestellt und suchst die Änderung zum Powerlimit für Spiele? Öffne <strong lang="es">Notas de la versión</strong>, drücke <kbd>Strg + F</kbd> und suche nach <strong lang="es">límite de potencia</strong>. So findest du auch den Eintrag zu Version 2.1.15.</p>
     <div class="release-2116-columns">
-      <figure><a href="assets/play-notes-ru-v2.1.16.png" target="_blank" rel="noopener"><img src="assets/play-notes-ru-v2.1.16.png" loading="lazy" width="574" height="63" alt="Russischer Suchhinweis. Alle Suchbegriffe müssen in derselben Version vorkommen. Strg + F öffnet die Suche."></a><figcaption>Der Tooltip zur Suche auf Russisch.</figcaption></figure>
-      <figure><a href="assets/play-notes-es-v2.1.16.png" target="_blank" rel="noopener"><img src="assets/play-notes-es-v2.1.16.png" loading="lazy" width="627" height="63" alt="Spanischer Suchhinweis. Alle Suchbegriffe müssen in derselben Version vorkommen. Strg + F öffnet die Suche."></a><figcaption>Der gleiche Hinweis auf Spanisch.</figcaption></figure>
+      <figure><figcaption>Suchhinweis auf Englisch</figcaption><a href="assets/play-notes-en-v2.1.16.png" target="_blank" rel="noopener"><img src="assets/play-notes-en-v2.1.16.png" loading="lazy" width="638" height="63" alt="Englischer Suchhinweis. Alle Suchbegriffe müssen in derselben Version vorkommen. Strg + F aktiviert das Suchfeld."></a></figure>
+      <figure><figcaption>Suchhinweis auf Spanisch</figcaption><a href="assets/play-notes-es-search-v2.1.16.png" target="_blank" rel="noopener"><img src="assets/play-notes-es-search-v2.1.16.png" loading="lazy" width="627" height="63" alt="Spanischer Suchhinweis. Alle Suchbegriffe müssen in derselben Version vorkommen. Strg + F öffnet die Suche."></a></figure>
     </div>
   </section>
-  <section class="release-feature-section release-2116-columns" id="tray-2116">
-    <div><h3 id="search-tray-2116">Das aktive Profil direkt im Tray beibehalten</h3>
-      <p>Ist eines deiner gespeicherten Profile aktiv, klicke mit der rechten Maustaste auf das Play-Symbol im Infobereich der Taskleiste. Setze direkt über <strong>Beenden</strong> den Haken bei <strong>Aktives Profil beim Beenden beibehalten</strong>.</p>
-      <p>Beendest du Play mit diesem Profil über das Tray, bleiben GPU-Kurve, Powerlimit und VRAM-Offset aktiv. Dein Startprofil für die nächste Windows-Anmeldung bleibt unverändert.</p>
+  <section class="release-feature-section" id="tray-2116">
+    <h3 id="search-tray-2116">Das aktive Profil direkt im Tray beibehalten</h3>
+    <p>Ist eines deiner gespeicherten Profile aktiv, klicke mit der rechten Maustaste auf das Play-Symbol im Infobereich der Taskleiste. Setze direkt über <strong>Beenden</strong> den Haken bei <strong>Aktives Profil beim Beenden beibehalten</strong>.</p>
+    <p>Beendest du Play mit diesem Profil über das Tray, bleiben GPU-Kurve, Powerlimit und VRAM-Offset aktiv. Dein Startprofil für die nächste Windows-Anmeldung bleibt unverändert.</p>
+    <div class="release-2116-columns">
+      <figure><figcaption>Tray-Menü auf Englisch</figcaption><a href="assets/play-tray-en-v2.1.16.png" target="_blank" rel="noopener"><img src="assets/play-tray-en-v2.1.16.png" loading="lazy" width="288" height="138" alt="Im Tray-Menü ist „Keep active profile on exit“ direkt über „Exit“ angehakt."></a></figure>
+      <figure><figcaption>Tray-Menü auf Russisch</figcaption><a href="assets/play-tray-ru-v2.1.16.png" target="_blank" rel="noopener"><img src="assets/play-tray-ru-v2.1.16.png" loading="lazy" width="421" height="138" alt="Im Tray-Menü ist „Оставить активный профиль при выходе“ direkt über „Выход“ angehakt."></a></figure>
     </div>
-    <figure><a href="assets/play-tray-pt-BR-v2.1.16.png" target="_blank" rel="noopener"><img src="assets/play-tray-pt-BR-v2.1.16.png" loading="lazy" width="287" height="138" alt="Tray-Menü auf brasilianischem Portugiesisch mit einem Haken bei Manter perfil ativo ao sair direkt über Sair."></a><figcaption>Das Tray-Menü auf brasilianischem Portugiesisch.</figcaption></figure>
   </section>
   <section class="release-feature-section" id="fixes-2116">
     <h3 id="search-fixes-2116">Dezimalzahlen und die Community-Tabelle</h3>
