@@ -11,9 +11,9 @@
   <link rel="icon" type="image/png" href="assets/wordmark.png">
   <link rel="stylesheet" href="styles.css?v=20261216-guide-21161">
   <link rel="stylesheet" href="site-search.css?v=20261022-inline">
-  <script src="guide.en.js?v=20261216-guide-21161" defer></script>
+  <script src="guide.en.js?v=20261220-guide-2117" defer></script>
   <script src="guide.ui.en.js?v=20261015-v2.1.2" defer></script>
-  <script src="guide-app.js?v=20261216-guide-21161" defer></script>
+  <script src="guide-app.js?v=20261220-guide-2117" defer></script>
   <script src="site-navigation.js?v=20261015-v2.1.2" defer></script>
   <script src="site-search.js?v=20261216-guide-21161" defer></script>
 </head>
@@ -78,7 +78,7 @@
       </details>
       <details>
         <summary>Can Play apply my profile and stay closed afterwards?</summary>
-        <p>Yes. Right-click a filled profile slot and select <strong>Use as startup profile</strong>. At Windows sign-in the startup process waits 15 seconds, applies the profile and exits. You can leave normal Play autostart off. UV Pilot, DCC and other ongoing features need Play to keep running.</p>
+        <p>Yes. Right-click the Play tray icon and select <strong>Use as startup profile</strong> for the active saved profile. Click again to clear the selection. To pick another profile, right-click its slot. At Windows sign-in the startup process waits 15 seconds, applies the profile and exits. You can leave normal Play autostart off. UV Pilot, DCC and other ongoing features need Play to keep running.</p>
         <p><a class="text-link" href="features.html#feature-startup">Set a startup profile <span aria-hidden="true">→</span></a></p>
       </details>
       <details>
@@ -120,6 +120,16 @@
         <p>Exporting a profile requires the curve and settings recorded during learning. Older entries may lack this data. The learned clocks still work. To export the profile, reset just that entry, click <strong>Apply</strong> and play again with DCC enabled.</p>
       </details>
       <details>
+        <summary id="search-faq-correction">Why is Curve correction off by default?</summary>
+        <p>Your GPU may need more voltage for 2900 MHz than for 2887 MHz. Curve correction adjusts the clock offset while keeping the same target voltage. With Gradient Lock, enable it under <strong>Mode</strong> in the curve editor. Test stability under load afterwards. Voltage Lock corrects automatically.</p>
+        <p><a class="text-link" href="features.html#feature-curve-mode">See a Curve correction example <span aria-hidden="true">→</span></a></p>
+      </details>
+      <details>
+        <summary id="search-faq-fancontrol">Can I keep using FanControl?</summary>
+        <p>Yes. Set every fan to Auto in Play. Check the fan profile applied at startup too. A fixed speed or custom fan curve gives Play control again.</p>
+        <p><a class="text-link" href="features.html#feature-fan">Explore fan control <span aria-hidden="true">→</span></a></p>
+      </details>
+      <details>
         <summary id="search-faq-flatline">Why does the flatline rise again on the right?</summary>
         <p>Each point has its own stock clock. Say you want <strong>1980 MHz at 875 mV</strong>. A point further to the right has a stock clock of 2992 MHz. Reaching 1980 MHz there would take a −1012 MHz offset. If the driver only allows −1000 MHz, that point stays at <strong>1992 MHz</strong>.</p>
         <p>The preview marks limited points in blue. If the GPU uses one under load, the clock can exceed your target. The GPU may not hold the target clock. Readback shows the curve reported by the driver. Check the live clock and voltage to see which point the GPU uses in a game.</p>
@@ -152,6 +162,11 @@
         <p>For games I recommend <strong>NVIDIA</strong> or <strong>RTSS</strong> output. NVIDIA integration is experimental. Play connects directly to RivaTuner Statistics Server (RTSS), so MSI Afterburner can stay closed. Play’s own overlay supports the desktop, windowed games and borderless mode. It doesn’t support exclusive fullscreen.</p>
         <p><strong>Anti-cheat systems can restrict any overlay.</strong> Check which overlays your game allows. If in doubt, keep the overlay off.</p>
         <p><a class="text-link" href="features.html#feature-overlay">Set up the overlay <span aria-hidden="true">→</span></a></p>
+      </details>
+      <details>
+        <summary id="search-faq-game-fps">Why do I see GPU temperature but no FPS?</summary>
+        <p>Play can show sensor readings independently of the game. To display FPS and frame times with <strong>Play ETW</strong>, it needs to recognize the active game window. Switch from the launcher to the game. For the GTA VI community port, the game process and folder layout must match Vodka, LARP or Darner.</p>
+        <p><a class="text-link" href="features.html#feature-overlay">Overlay readings <span aria-hidden="true">→</span></a></p>
       </details>
       <details>
         <summary id="search-faq-readings">What do Game FPS, iGPU and CASO mean in the overlay?</summary>

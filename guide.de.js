@@ -64,7 +64,7 @@ window.PLAY_GUIDE_DE = {
       ],
       [
         "Als Startprofil verwenden",
-        "„Als Startprofil verwenden“ wendet das gespeicherte Profil bei der Windows-Anmeldung an. Die Auswahl ist unabhängig davon, welches Profil beim Beenden aktiv bleibt."
+        "Wähle ein gespeichertes Profil per Rechtsklick auf den Slot oder das aktive Profil über das Tray. Die Auswahl für die Windows-Anmeldung ist unabhängig vom Beibehalten beim Beenden."
       ],
       [
         "V-Droop-Komp.",
@@ -130,7 +130,7 @@ window.PLAY_GUIDE_DE = {
       ],
       [
         "Datenbank-Update",
-        "Die mit Play 2.1.16.1 ausgelieferte Datenbank 2.57 enthält 784 Spiele. Ein Datenbank-Update kann die Liste unabhängig von der installierten Play-Version erweitern."
+        "Die mit Play 2.1.17 ausgelieferte Datenbank 2.57 enthält 784 Spiele. Ein Datenbank-Update kann die Liste unabhängig von der installierten Play-Version erweitern."
       ],
       [
         "MFG für ein Spiel wählen",
@@ -234,7 +234,7 @@ window.PLAY_GUIDE_DE = {
       ],
       [
         "Anstieg beginnen bei…",
-        "Wähle unter „Modus“ eine verfügbare Spannung unterhalb deines Ziels. Punkte darunter bleiben erhalten. Ab dem gewählten Start nutzt Play dieselbe Berechnung wie bei „Automatisch (Vorgabe)“. Der Start verändert die Offsetgrenze rechts vom Ziel nicht."
+        "Nur bei „Flatline + Gradient“ kannst du den Start des Anstiegs wählen. „Automatisch (Vorgabe)“ ist voreingestellt. Wählst du eine Spannung unterhalb des Ziels, bleiben die Punkte darunter erhalten. Ein im Profil gespeicherter Startpunkt bleibt ausgewählt."
       ],
       [
         "GPU-Familie und Preset-Modus",
@@ -283,10 +283,36 @@ window.PLAY_GUIDE_DE = {
       [
         "Profil aktualisieren",
         "Diese Auswahl ersetzt die gespeicherten Werte des angezeigten Profils. Um die bisherige Fassung zu behalten, speichere ein neues Profil."
+      ],
+      [
+        "Kurvenkorrektur",
+        "Bei Gradient Lock prüft Play beim Anwenden jedes ausdrücklich in MHz gesetzte Ziel und passt bei Bedarf den Takt-Offset an. Die Zielspannung, bewusst gesetzte Offsets und die Flatline bleiben erhalten. Bei Voltage Lock läuft die Korrektur automatisch."
+      ],
+      [
+        "Flatline + Vorgabe",
+        "Play verwendet die Vorgabe deiner GPU bis zum Zielpunkt und flacht die Kurve ab dort ab. Das ersetzt einzelne Punktänderungen. Bei dieser Vorgabe gibt es keinen wählbaren Startpunkt für den Anstieg."
+      ],
+      [
+        "Flatline vorbereiten mit Strg+Alt+F",
+        "Wähle einen unveränderten Punkt und drücke Strg+Alt+F. Prüfe den Entwurf vor dem Anwenden. Du kannst die Änderung rückgängig machen."
+      ],
+      [
+        "Profil teilen",
+        "Beim Teilen bleiben die ursprünglichen Ziele und deine Eingabe als MHz-Wert oder Offset erhalten. Die Einstellung und die berechneten Korrekturwerte werden nicht übertragen. Wer das Profil importiert, kann die Korrektur auf der eigenen GPU einschalten."
       ]
     ],
     "scenarioTitle": "Warum steigt die Flatline bei 1980 MHz wieder an?",
-    "scenario": "Auf der RTX 5090 im Beispiel braucht der Punkt bei 875 mV für 1980 MHz einen Zuschlag von 323 MHz. Bei 1110 mV liegt der Werkstakt schon bei 2992 MHz. Der Treiber dieser Karte lässt höchstens 1000 MHz Abzug zu. Es bleiben 1992 MHz. Beim höheren Ziel von 2265 MHz reicht der Spielraum auf dieser Karte bis zum Ende der Kurve. Die Werte hängen von deiner GPU ab."
+    "scenario": "Auf der RTX 5090 im Beispiel braucht der Punkt bei 875 mV für 1980 MHz einen Zuschlag von 323 MHz. Bei 1110 mV liegt der Werkstakt schon bei 2992 MHz. Der Treiber dieser Karte lässt höchstens 1000 MHz Abzug zu. Es bleiben 1992 MHz. Beim höheren Ziel von 2265 MHz reicht der Spielraum auf dieser Karte bis zum Ende der Kurve. Die Werte hängen von deiner GPU ab.",
+    "views": {
+      "mode": {
+        "purpose": "Bei Gradient Lock findest du die Kurvenkorrektur im Kurveneditor unter „Modus“. Sie ist standardmäßig aus.",
+        "scenarioTitle": "2900 MHz eingestellt, 2887 MHz ausgelesen?",
+        "scenario": "Im Beispiel erhöht Play den Offset bei 950 mV von +298 auf +311 MHz. Der Treiber meldet danach 2900 MHz zurück. Je nach GPU kann eine kleine Abweichung bleiben.",
+        "benefit": "Bei Gradient Lock prüft Play beim Anwenden jedes ausdrücklich in MHz gesetzte Ziel und passt bei Bedarf den Takt-Offset an. Die Zielspannung, bewusst gesetzte Offsets und die Flatline bleiben erhalten. Bei Voltage Lock läuft die Korrektur automatisch.",
+        "how": "Wähle den Bearbeitungsmodus, aktiviere „Kurvenkorrektur“ und wende die Kurve an. Mit „Kurve zurücklesen“ kannst du das Ergebnis prüfen.",
+        "limit": "Für 2900 MHz braucht deine Karte eventuell mehr Spannung. Prüfe die Stabilität unter Last. Temperatur und Power Limit beeinflussen den Takt im Spiel."
+      }
+    }
   },
   "scanner": {
     "purpose": "Der Voltage Step Scanner prüft Spannungspunkte und Takt mit konfigurierbarer GPU-Testlast. Ergebnisse und Testverlauf helfen dir, deine eigenen Einstellungen weiter abzustimmen.",
@@ -329,6 +355,10 @@ window.PLAY_GUIDE_DE = {
       [
         "Punkt optimieren · Spannungsproben",
         "Prüft ausschließlich niedrigere Spannungspunkte der GPU, höchstens 100 mV unter dem Start und mindestens 700 mV. Bei 875 mV Start liegt die Untergrenze also bei 775 mV. Vergleiche die gemessenen Taktraten und wähle einen Punkt für die erneute Prüfung."
+      ],
+      [
+        "Gespeicherten Lock öffnen",
+        "Die grüne Ziellinie bleibt ab dem Lock-Punkt auf dem Zieltakt, soweit die Offsetgrenzen es zulassen. Die ausgelesene GPU-Kurve zeigt separat, was der Treiber übernommen hat."
       ]
     ]
   },
@@ -405,6 +435,10 @@ window.PLAY_GUIDE_DE = {
       [
         "DCC wiederherstellen",
         "Ist eine Wiederherstellung nötig, wird die Schaltfläche in den DCC-Einstellungen aktiv. Der Hinweis erklärt den Zustand. Nach erfolgreicher manueller Wiederherstellung bleibt DCC ausgeschaltet. Deine Profile bleiben erhalten."
+      ],
+      [
+        "Warte auf Daten bei OpenGL",
+        "Auch wenn DCC ein Spiel erkannt hat, braucht die automatische Regelung aktuelle Bildzeiten. Ich prüfe noch, wie sich diese bei OpenGL-Spielen wie Counter-Strike 1.6 zuverlässig erfassen lassen."
       ]
     ],
     "scenarioTitle": "Hoher Takt trotz geringer Auslastung?",
@@ -525,6 +559,10 @@ window.PLAY_GUIDE_DE = {
       [
         "Spiel-FPS (Reflex)",
         "Dieser experimentelle Messwert verwendet Reflex-Marker des Spiels, um Originalbilder zu zählen. Ohne passende Marker kann die Angabe fehlen. Render-/Ausgabe-FPS sind ein eigener Messwert."
+      ],
+      [
+        "FPS bei separaten Launchern",
+        "Wähle „Play ETW“ und wechsle ins Spielfenster. Beim Community-Port von GTA VI prüft Play für Vodka, LARP und Darner den Spielprozess, den Pfad und je nach Variante Dateien im Spielordner. Andere Launcher können mit derselben Ordnerstruktur und demselben Spielprozess funktionieren."
       ]
     ]
   },
@@ -538,7 +576,7 @@ window.PLAY_GUIDE_DE = {
     "controls": [
       [
         "GPU-Automatik",
-        "Überlässt die Lüfterregelung der GPU. Du benötigst dann keine eigene Kurve."
+        "Play gibt die eigene Regelung frei. Wenn alle Kanäle auf Auto stehen, kann zum Beispiel FanControl die Lüfter weiter regeln."
       ],
       [
         "Feste Drehzahl",
@@ -594,7 +632,7 @@ window.PLAY_GUIDE_DE = {
       ],
       [
         "GPU-Automatik · alle",
-        "Gibt alle Kanäle an die GPU-Automatik zurück. Deine gespeicherten Profile bleiben erhalten. Um nur die Lüfteränderungen von Vix zurückzunehmen und Power- und Offsetwerte zu behalten, wähle die separate Wiederherstellung der Lüftereinstellungen im BIOS-Bereich."
+        "Gibt nur die von Play geregelten Lüfter frei. Eine externe Steuerung bleibt bei einem reinen Auto-Profil auch beim Start und bei „Anwenden & speichern“ erhalten. Für Vix gibt es im BIOS-Bereich eine separate Wiederherstellung der Lüftereinstellungen."
       ],
       [
         "Änderungen verwerfen",
@@ -611,6 +649,10 @@ window.PLAY_GUIDE_DE = {
       [
         "Kurven zurücksetzen",
         "Lädt die vorgegebenen Kurven, die Hysterese und die Mindesthaltezeit in den Entwurf. Das gespeicherte Profil bleibt erhalten."
+      ],
+      [
+        "FanControl weiterverwenden",
+        "Wähle für alle Kanäle „Auto“. Wenn du beim Start von Play ein Lüfterprofil aktivierst, prüfe auch dort alle Kanäle. Mit einer festen Drehzahl oder einer eigenen Kurve übernimmt Play die Regelung."
       ]
     ]
   },
@@ -679,6 +721,10 @@ window.PLAY_GUIDE_DE = {
       [
         "VRAM-Offset ebenfalls reduzieren",
         "Zusätzlich zur GPU-Korrektur kann der Stabilizer den positiven VRAM-Offset schrittweise bis auf 0 MHz senken. Für eine unveränderte GPU-Kurve wähle stattdessen die Strategie „Nur VRAM“."
+      ],
+      [
+        "Stabilizer und Kurvenkorrektur",
+        "Nach „Anwenden & Speichern“ behält der Stabilizer die Wahl für das laufende Profil bei. Wenn du das Profil neu aufrufst oder Play neu startest, ist die optionale Korrektur wieder aus."
       ]
     ],
     "scenarioTitle": "Was geschieht nach einem Treiberabsturz?",
@@ -984,11 +1030,11 @@ window.PLAY_GUIDE_DE = {
       ],
       [
         "Gradient Lock",
-        "Formt den Anstieg unterhalb der gewählten Spannung. Rechts vom Ziel versucht Play, den Takt konstant zu halten. Begrenzte Punkte sind in der Vorschau blau markiert."
+        "Formt den Anstieg vor dem Ziel und die Flatline dahinter. Unter „Modus“ kannst du die Kurvenkorrektur für einzelne MHz-Ziele einschalten."
       ],
       [
         "Voltage Lock",
-        "Unterhalb des Zielpunkts bleiben die Werkstakte erhalten. Rechts davon gelten die Offsetgrenzen der Karte. Die im Spiel gemessene Spannung kann sich mit der Last ändern."
+        "Unterhalb des Zielpunkts bleiben die Werkstakte erhalten. Rechts davon gelten die Offsetgrenzen der Karte. Die im Spiel gemessene Spannung kann sich mit der Last ändern. Voltage Lock korrigiert automatisch."
       ],
       [
         "Hard Lock",
@@ -1027,14 +1073,14 @@ window.PLAY_GUIDE_DE = {
   "startup": {
     "purpose": "Dein gespeichertes GPU-Profil wird bei der Windows-Anmeldung angewendet, ohne dass Play anschließend geöffnet bleiben muss.",
     "benefit": "Einmal auswählen und nach dem nächsten Neustart wieder nutzen. Der normale Play-Autostart darf ausgeschaltet bleiben.",
-    "how": "Speichere das Profil. Klicke mit der rechten Maustaste auf den Slot und wähle „Als Startprofil verwenden“. Nach der Windows-Anmeldung wartet der Startprozess 15 Sekunden, wendet das Profil an, prüft es und beendet sich.",
+    "how": "Klicke mit der rechten Maustaste auf das Play-Symbol im Infobereich und wähle „Als Startprofil verwenden“. Das gilt für das aktive gespeicherte Profil. Für ein anderes Profil öffne das Kontextmenü seines Slots.",
     "limit": "Wähle ein getestetes Profil. DCC, Stabilizer, UV Pilot, Overlay, Smart Hz und die laufende Software-Lüfterkurve brauchen weiterhin die geöffnete App.",
     "scenarioTitle": "Beim Beenden behalten oder beim Anmelden starten?",
     "scenario": "Du kannst heute mit aktivem Balanced über das Tray beenden und bei der nächsten Windows-Anmeldung Eco verwenden. Wähle dafür am gespeicherten Eco-Slot „Als Startprofil verwenden“ und bei aktivem Balanced im Tray „Aktives Profil beim Beenden beibehalten“.",
     "controls": [
       [
         "Als Startprofil verwenden",
-        "Speichere offene Änderungen, bevor du den Slot als Startprofil auswählst. Über „Startprofil entfernen“ hebst du die Auswahl wieder auf."
+        "Ein zweiter Klick entfernt den Haken. Ist die Option ausgegraut, prüfe, ob ein gespeichertes Profil aktiv ist. Nach der Anmeldung wartet Play 15 Sekunden und wendet das Profil an."
       ],
       [
         "15 Sekunden nach der Anmeldung",
@@ -1051,6 +1097,10 @@ window.PLAY_GUIDE_DE = {
       [
         "Autostart und Startprofil",
         "Autostart öffnet die vollständige App. Das Startprofil wendet nur die gespeicherten GPU-Werte an. Über das Slotmenü kannst du auch „Dieses Profil beim Beenden von Play beibehalten“ wählen. Diese Wahl gilt beim Beenden über das Tray mit aktivem Profil."
+      ],
+      [
+        "Spannungspunkte beim Start",
+        "Haben sich die Spannungspunkte verschoben, prüft Play die Zuordnung vor dem Anwenden. Bestätigt sich die Verschiebung, liest Play die Werkskurve neu ein."
       ]
     ]
   },
@@ -1145,12 +1195,12 @@ window.PLAY_GUIDE_DE = {
   "exit": {
     "purpose": "Die GPU kann die Kurve, das Powerlimit und den VRAM-Offset eines aktiven gespeicherten Profils weiterverwenden, wenn du Play über das Tray beendest.",
     "benefit": "So kannst du heute mit Balanced weiterspielen und bei der nächsten Windows-Anmeldung wie gewohnt mit Eco starten.",
-    "how": "Klicke mit der rechten Maustaste auf den belegten Profilplatz und wähle „Dieses Profil beim Beenden von Play beibehalten“. Für das aktive Profil findest du den Haken auch direkt über „Beenden“ im Tray.",
+    "how": "Klicke mit der rechten Maustaste auf das Play-Symbol im Tray. Aktiviere „Aktives Profil beim Beenden beibehalten“ und wähle „Beenden“. Im Slotmenü kannst du die Option auch für ein anderes gespeichertes Profil vormerken.",
     "limit": "Das ausgewählte Profil muss beim Beenden aktiv sein. Laufende Funktionen wie UV Pilot und DCC brauchen Play weiterhin im Hintergrund.",
     "controls": [
       [
         "Als Startprofil verwenden",
-        "Dieser Haken bestimmt, was Play bei der nächsten Windows-Anmeldung anwendet. Er ist unabhängig von der Auswahl für das Beenden."
+        "Legt das aktive gespeicherte Profil für die nächste Windows-Anmeldung fest. Klicke erneut, um die Auswahl aufzuheben. Die Option zum Beibehalten beim Beenden bleibt unverändert."
       ],
       [
         "Beim Beenden beibehalten",
@@ -1588,14 +1638,12 @@ window.PLAY_SCREENS_DE = {
       ["curve", 8, [9.313, 88.636, 13.893, 3.485], "Rückgängig / Wiederholen"],
       ["curve", 26, [23.664, 88.636, 9.059, 3.485], "Entwurf verwerfen"]
     ]},
-  mode: {"file": "play-curve-mode-de-v2.1.16.1.png", "width": 575, "height": 635, "shape": "compact", "alt": "Drei Bearbeitungsmodi und die Wahl des Anstiegs im Kurveneditor", "caption": "„Flatline + Gradient“ verwendet standardmäßig den automatischen Anstieg. Unter „Anstieg beginnen bei…“ kannst du die Startspannung wählen.",
+  mode: {"file": "play-correction-de-v2.1.17.png", "width": 381, "height": 342, "shape": "compact", "alt": "Modus mit „Flatline + Vorgabe“ und aktiver Kurvenkorrektur", "caption": "Hier ist die Kurvenkorrektur eingeschaltet. „Anstieg beginnen bei…“ siehst du nur bei „Flatline + Gradient“.",
     "spots": [
-      ["curve", 24, [1.565, 1.417, 96.696, 22.835], "Flatline + Gradient"],
-      ["curve", 23, [1.565, 24.252, 96.696, 18.583], "Ausgewählter Punkt"],
-      ["curve", 29, [1.565, 42.835, 96.696, 18.583], "Freie Punktbearbeitung"],
-      ["curve", 21, [1.565, 63.937, 96.696, 14.331], "Anstieg beginnen bei…"],
-      ["curve", 24, [1.565, 80.945, 96.696, 8.504], "Automatisch (Vorgabe)"],
-      ["curve", 18, [1.565, 89.449, 96.696, 9.134], "Flatline vorbereiten"]
+      ["curve", 35, [2.1, 2.339, 95.801, 22.515], "Flatline + Vorgabe"],
+      ["curve", 23, [2.1, 25.439, 95.801, 21.93], "Ausgewählter Punkt"],
+      ["curve", 29, [2.1, 48.246, 95.801, 22.807], "Freie Punktbearbeitung"],
+      ["curve", 34, [2.1, 74.854, 95.801, 22.807], "Kurvenkorrektur"]
     ]},
   save: {"file": "play-slot-de-v2.1.16.1.png", "width": 765, "height": 503, "shape": "compact", "alt": "Kurve vorübergehend anwenden, als neues Profil speichern oder „Leise“ aktualisieren", "caption": "„Nur anwenden“ lässt das Profil in Slot 6 unverändert. Mit Strg+S im Editor speicherst du ohne Anwenden.",
     "spots": [
@@ -1696,8 +1744,9 @@ window.PLAY_SCREENS_DE = {
       ["exit", 0, [0.759, 41.532, 98.292, 12.903], "Als Startprofil verwenden"],
       ["exit", 1, [0.759, 55.242, 98.292, 13.306], "Beim Beenden beibehalten"]
     ]},
-  tray: {"file": "play-tray-de-v2.1.16.1.png", "width": 403, "height": 138, "shape": "tray", "alt": "Profil beim Beenden direkt im Tray behalten", "caption": "Rechtsklick auf das Play-Symbol im Infobereich der Taskleiste.",
+  tray: {"file": "play-tray-de-v2.1.17.png", "width": 403, "height": 170, "shape": "tray", "alt": "Tray-Menü mit den Optionen für das Startprofil und das Beenden", "caption": "Hier bleibt das aktive Profil beim Beenden erhalten. Für die nächste Anmeldung ist es nicht ausgewählt.",
     "spots": [
-      ["exit", 1, [0.248, 51.449, 99.256, 24.638], "Beim Beenden beibehalten"]
+      ["exit", 0, [0.496, 41.765, 99.007, 18.824], "Als Startprofil verwenden"],
+      ["exit", 1, [0.496, 60.588, 99.007, 18.824], "Aktives Profil beim Beenden beibehalten"]
     ]},
 };

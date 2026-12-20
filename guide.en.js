@@ -64,7 +64,7 @@ window.PLAY_GUIDE_EN = {
       ],
       [
         "Use as startup profile",
-        "Use as startup profile applies the saved profile at Windows sign-in. This choice is independent of the profile you keep active on exit."
+        "Right-click a filled slot or use the tray for the active saved profile. Your Windows sign-in choice is independent of keeping the profile on exit."
       ],
       [
         "V-droop comp.",
@@ -130,7 +130,7 @@ window.PLAY_GUIDE_EN = {
       ],
       [
         "Database update",
-        "Play 2.1.16.1 ships with database 2.57 covering 784 games. A database update can add entries without changing the installed Play version."
+        "Play 2.1.17 ships with database 2.57 covering 784 games. A database update can add entries without changing the installed Play version."
       ],
       [
         "Choose MFG for a game",
@@ -234,7 +234,7 @@ window.PLAY_GUIDE_EN = {
       ],
       [
         "Start rise at…",
-        "Under Mode, choose an available voltage below the target. Points below that voltage stay as they are. From that point, Play uses the same calculation as Automatic (preset). Changing the start has no effect on the offset limit to the right of the target."
+        "Only Flatline + gradient lets you choose where the rise starts. Automatic (preset) is the default. Choose a voltage below the target to keep the points below that voltage unchanged. Play keeps a starting point saved in the profile."
       ],
       [
         "GPU family and preset mode",
@@ -283,10 +283,36 @@ window.PLAY_GUIDE_EN = {
       [
         "Update profile",
         "This replaces the values in the named profile. To keep the earlier version, save a new profile."
+      ],
+      [
+        "Curve correction",
+        "With Gradient Lock, Play checks each target you entered in MHz when you apply the curve and adjusts its clock offset if needed. The target voltage, offsets you entered and the flatline stay intact. Voltage Lock corrects automatically."
+      ],
+      [
+        "Flatline + preset",
+        "Play uses the GPU preset up to the target, then flattens the curve. This replaces individual point edits. This preset has no adjustable starting point for the rise."
+      ],
+      [
+        "Prepare a flatline with Ctrl+Alt+F",
+        "Select an unmodified point and press Ctrl+Alt+F. Check the draft before applying it. You can undo the edit."
+      ],
+      [
+        "Sharing a profile",
+        "Sharing keeps the original targets and whether you entered a clock or an offset. The switch and calculated adjustments stay local. The person importing the profile can enable correction on their own GPU."
       ]
     ],
     "scenarioTitle": "Why does the flatline rise again at 1980 MHz?",
-    "scenario": "On the example RTX 5090, reaching 1980 MHz at 875 mV takes a +323 MHz offset. At 1110 mV the stock clock is already 2992 MHz. The driver on this card can cut at most 1000 MHz, leaving 1992 MHz. At a higher target of 2265 MHz, this card has enough room to keep the curve flat to the end. Your GPU may have different limits."
+    "scenario": "On the example RTX 5090, reaching 1980 MHz at 875 mV takes a +323 MHz offset. At 1110 mV the stock clock is already 2992 MHz. The driver on this card can cut at most 1000 MHz, leaving 1992 MHz. At a higher target of 2265 MHz, this card has enough room to keep the curve flat to the end. Your GPU may have different limits.",
+    "views": {
+      "mode": {
+        "purpose": "With Gradient Lock, open Mode in the curve editor to find Curve correction. It’s off by default.",
+        "scenarioTitle": "Set 2900 MHz but read back 2887 MHz?",
+        "scenario": "In this example, Play raises the offset at 950 mV from +298 to +311 MHz. The driver then reports 2900 MHz. A small difference may remain on your GPU.",
+        "benefit": "With Gradient Lock, Play checks each target you entered in MHz when you apply the curve and adjusts its clock offset if needed. The target voltage, offsets you entered and the flatline stay intact. Voltage Lock corrects automatically.",
+        "how": "Choose an editing mode, enable Curve correction and apply your curve. Use the curve readback to check the result.",
+        "limit": "Your GPU may need more voltage for 2900 MHz. Test stability under load. Temperature and power limits affect the clock in games."
+      }
+    }
   },
   "scanner": {
     "purpose": "The Voltage Step Scanner checks voltage points and clocks with a configurable GPU test load. Results and test history help you refine your settings.",
@@ -329,6 +355,10 @@ window.PLAY_GUIDE_EN = {
       [
         "Optimize point · voltage probes",
         "Probes only lower voltage points available on the GPU, up to 100 mV below the start and never below 700 mV. Starting at 875 mV gives a lower bound of 775 mV. Compare measured clocks and select a point to verify."
+      ],
+      [
+        "Reopening a saved lock",
+        "The green target line stays at the lock frequency beyond the lock point where offset limits allow. The GPU readback separately shows what the driver accepted."
       ]
     ]
   },
@@ -405,6 +435,10 @@ window.PLAY_GUIDE_EN = {
       [
         "Recover DCC",
         "The button in DCC settings becomes available when recovery is needed. Its tooltip explains the current state. After successful manual recovery, DCC stays off and your saved profiles are kept."
+      ],
+      [
+        "Waiting for data in OpenGL games",
+        "Once DCC recognizes a game, automatic control still needs current frame times. I’m looking into how to measure them reliably in OpenGL games such as Counter-Strike 1.6."
       ]
     ],
     "scenarioTitle": "High clock at low utilization?",
@@ -525,6 +559,10 @@ window.PLAY_GUIDE_EN = {
       [
         "Game FPS (Reflex)",
         "This experimental reading uses Reflex markers from the game to count original frames. It may be unavailable without suitable markers. Render / Present FPS is a separate reading."
+      ],
+      [
+        "FPS with a separate launcher",
+        "Select Play ETW and focus the game window. For Vodka, LARP and Darner in the GTA VI community port, Play checks the game process, its path and, where required, files in the game folder. Other launchers may work if they use the same process and folder layout."
       ]
     ]
   },
@@ -538,7 +576,7 @@ window.PLAY_GUIDE_EN = {
     "controls": [
       [
         "GPU automatic",
-        "Leaves fan control to the GPU. You do not need a custom curve."
+        "Play releases its own control. With all channels on Auto, an app such as FanControl can continue managing your fans."
       ],
       [
         "Fixed speed",
@@ -594,7 +632,7 @@ window.PLAY_GUIDE_EN = {
       ],
       [
         "GPU automatic · all",
-        "Returns all channels to automatic GPU control. Saved profiles are kept. To undo just the Vix fan changes while keeping power and offset values, use the separate fan settings restore option in the BIOS section."
+        "Releases only the fans Play was controlling. An all-Auto profile leaves external control alone at startup and when you select Apply & save. Use the separate fan settings restore option in the BIOS section for Vix changes."
       ],
       [
         "Discard edits",
@@ -611,6 +649,10 @@ window.PLAY_GUIDE_EN = {
       [
         "Reset curves",
         "Loads the default curves, hysteresis and minimum hold time into the draft. The saved profile stays available."
+      ],
+      [
+        "Using FanControl",
+        "Choose Auto for every channel. If you activate a fan profile when Play starts, check those channels too. A fixed speed or custom curve lets Play take control."
       ]
     ]
   },
@@ -679,6 +721,10 @@ window.PLAY_GUIDE_EN = {
       [
         "Also reduce VRAM offset",
         "Alongside the GPU correction, Stabilizer can lower a positive VRAM offset in steps down to 0 MHz. Choose VRAM only to leave the GPU curve unchanged."
+      ],
+      [
+        "Stabilizer and Curve correction",
+        "After Apply & save, the Stabilizer respects the correction setting for the current profile. Loading the profile again or restarting Play leaves optional correction off."
       ]
     ],
     "scenarioTitle": "What happens after a driver crash?",
@@ -984,11 +1030,11 @@ window.PLAY_GUIDE_EN = {
       ],
       [
         "Gradient Lock",
-        "Shapes the rise below the selected voltage. To the right, Play tries to keep the target clock constant. The preview marks limited points in blue."
+        "Shapes the rise before the target and the flatline beyond it. Under Mode, you can turn on Curve correction for individual MHz targets."
       ],
       [
         "Voltage Lock",
-        "Points below the target keep their stock clocks. Points to the right are subject to the card’s offset limits. The voltage you measure in a game can vary with load."
+        "Points below the target keep their stock clocks. Points to the right are subject to the card’s offset limits. The voltage you measure in a game can vary with load. Voltage Lock applies correction automatically."
       ],
       [
         "Hard Lock",
@@ -1027,14 +1073,14 @@ window.PLAY_GUIDE_EN = {
   "startup": {
     "purpose": "Apply your saved GPU profile at Windows sign-in without keeping Play open afterwards.",
     "benefit": "Choose it once and use it again after a restart. Normal Play Autostart can stay off.",
-    "how": "Save your profile. Right-click its slot and select Use as startup profile. After Windows sign-in, the startup process waits 15 seconds, applies the profile, checks it and exits.",
+    "how": "Right-click the Play icon in the system tray and select Use as startup profile for the active saved profile. To choose another profile, right-click its slot.",
     "limit": "Choose a profile you have tested. DCC, Stabilizer, UV Pilot, the overlay, Smart Hz and software fan curves require Play to keep running.",
     "scenarioTitle": "Keep a profile on exit or apply it at sign-in?",
     "scenario": "You can quit from the tray with Balanced active today and start with Eco at your next Windows sign-in. Choose Use as startup profile on the saved Eco slot. With Balanced active, select Keep active profile on exit in the tray.",
     "controls": [
       [
         "Use as startup profile",
-        "Save pending edits before choosing a slot as your startup profile. Use Clear startup profile to remove the selection."
+        "Click again to clear the check mark. If the option is disabled, check that a saved profile is active. Play waits 15 seconds after sign-in before applying it."
       ],
       [
         "15 seconds after sign-in",
@@ -1051,6 +1097,10 @@ window.PLAY_GUIDE_EN = {
       [
         "Autostart and startup profile",
         "Autostart opens the full app. A startup profile applies only the saved GPU values. The slot menu also offers Keep this profile when exiting Play. This takes effect if that profile is active when you quit from the tray."
+      ],
+      [
+        "Voltage points at sign-in",
+        "Play checks the voltage point mapping before applying the profile. If it confirms that the points have shifted, it reads the stock curve again."
       ]
     ]
   },
@@ -1145,12 +1195,12 @@ window.PLAY_GUIDE_EN = {
   "exit": {
     "purpose": "Your GPU can keep using the curve, power limit and VRAM offset of an active saved profile when you exit Play from the system tray.",
     "benefit": "You can keep playing with Balanced today and start with Eco as usual at your next Windows sign-in.",
-    "how": "Right-click an occupied slot and choose to keep that profile when exiting Play. For the active profile, the same option is just above Exit in the tray menu.",
+    "how": "Right-click the Play tray icon. Select Keep active profile on exit, then Exit. You can also mark another saved profile in its slot menu.",
     "limit": "The chosen profile must be active when you exit. Live features such as UV Pilot and DCC still need Play running in the background.",
     "controls": [
       [
         "Use as startup profile",
-        "This controls what Play applies at the next Windows sign-in. It is independent of your exit preference."
+        "Sets the active saved profile for the next Windows sign-in. Click again to clear the selection. This leaves the separate setting for keeping a profile on exit unchanged."
       ],
       [
         "Keep on exit",
@@ -1588,14 +1638,12 @@ window.PLAY_SCREENS_EN = {
       ["curve", 8, [8.142, 88.636, 8.244, 3.485], "Undo / Redo"],
       ["curve", 26, [16.845, 88.636, 6.921, 3.485], "Discard draft"]
     ]},
-  mode: {"file": "play-curve-mode-en-v2.1.16.1.png", "width": 558, "height": 608, "shape": "compact", "alt": "Three editing modes and the start of the rise in the curve editor", "caption": "Flatline + gradient uses an automatic rise by default. Choose Start rise at… to set the starting voltage.",
+  mode: {"file": "play-correction-en-v2.1.17.png", "width": 374, "height": 324, "shape": "compact", "alt": "Mode with Flatline + preset and Curve correction enabled", "caption": "Curve correction is on here. Start rise at… appears only in Flatline + gradient.",
     "spots": [
-      ["curve", 24, [1.613, 1.48, 96.774, 23.849], "Flatline + gradient"],
-      ["curve", 23, [1.613, 25.329, 96.774, 19.408], "Selected point"],
-      ["curve", 29, [1.613, 44.737, 96.774, 14.967], "Free point editing"],
-      ["curve", 21, [1.613, 62.336, 96.774, 14.967], "Start rise at…"],
-      ["curve", 24, [1.613, 80.099, 96.774, 8.882], "Automatic (preset)"],
-      ["curve", 18, [1.613, 88.98, 96.774, 9.539], "Prepare flatline"]
+      ["curve", 35, [2.139, 2.469, 95.722, 23.765], "Flatline + preset"],
+      ["curve", 23, [2.139, 26.852, 95.722, 23.148], "Selected point"],
+      ["curve", 29, [2.139, 50.926, 95.722, 19.136], "Free point editing"],
+      ["curve", 34, [2.139, 73.457, 95.722, 24.074], "Curve correction"]
     ]},
   save: {"file": "play-slot-en-v2.1.16.1.png", "width": 765, "height": 503, "shape": "compact", "alt": "Apply temporarily, save as a new profile or update Quiet", "caption": "Apply only keeps the profile in slot 6 unchanged. Use Ctrl+S in the editor to save without applying.",
     "spots": [
@@ -1696,8 +1744,9 @@ window.PLAY_SCREENS_EN = {
       ["exit", 0, [0.971, 41.532, 97.816, 12.903], "Use as startup profile"],
       ["exit", 1, [0.971, 55.242, 97.816, 13.306], "Keep on exit"]
     ]},
-  tray: {"file": "play-tray-en-v2.1.16.1.png", "width": 288, "height": 138, "shape": "tray", "alt": "Keep the active profile from the tray", "caption": "Right-click the Play icon in the system tray.",
+  tray: {"file": "play-tray-en-v2.1.17.png", "width": 288, "height": 170, "shape": "tray", "alt": "Tray menu showing startup and exit options", "caption": "Here the active profile stays applied on exit. It isn’t selected for the next sign-in.",
     "spots": [
-      ["exit", 1, [0.347, 51.449, 98.958, 24.638], "Keep on exit"]
+      ["exit", 0, [0.694, 41.765, 98.611, 18.824], "Use as startup profile"],
+      ["exit", 1, [0.694, 60.588, 98.611, 18.824], "Keep active profile on exit"]
     ]},
 };

@@ -53,6 +53,7 @@
       vram:'VRAM Taskmanager VRAM Task Manager GPU preference iGPU VRAM optimieren Optimize VRAM',
       background:'Hintergrund-Apps Background apps Autostart pausieren Pause startup',
       vix:'Vix GPU-Offset-Untergrenze GPU offset floor GPU offset ceiling VBIOS',
+      startup:'Tray Startprofil Windows Anmeldung startup profile sign-in',fan:'FanControl GPU Auto',
       curve:'Flatline Kurveneditor Curve editor Kurvenvorschau Live-Vorschau Live preview 875 mV Gradient Readback',
       settings:'Sprache Language Einstellungen Settings',overlay:'CASO Reflex Multi-GPU',hotkeys:'CMD Tastenkürzel Hotkeys',
       power:'Powerlimit Spiele Game power limit',exit:'Tray Profil behalten Keep profile'
@@ -74,7 +75,7 @@
   syncLanguageLink();
   window.addEventListener('hashchange',syncLanguageLink);
   const featureScreens = {
-    startup:'main',profiles:'profiles',community:'community',pilot:'pilot',library:'main',dcc:'dcc',stabilizer:'stabilizer',hz:'main',
+    startup:'tray',profiles:'profiles',community:'community',pilot:'pilot',library:'main',dcc:'dcc',stabilizer:'stabilizer',hz:'main',
     curve:'curve',autouv:'curve',scanner:'curve',fan:'fan',overlay:'overlay',settings:'settings',updates:'settings',
     diagnostics:'settings',experimental:'experimental',expert:'expert',advanced:'advanced',vram:'vram',background:'background',vix:'vix',power:'power',exit:'exit',hotkeys:'hotkeys'
   };
@@ -89,6 +90,7 @@
   };
   const articles = {
     curve:'21161',vix:'21161',stabilizer:'2113',settings:'2116',exit:'2116',power:'2115',
+    startup:'2117',fan:'2117',dcc:'2117',
     vram:'2114',background:'2114',hotkeys:'2114',overlay:'2112',community:'2112'
   };
   const dialog = $('#feature-dialog');
@@ -101,8 +103,9 @@
   let showAreas = false;
   const examples = {
     settings:[['settings',english?'Settings':'Einstellungen'],['general',english?'General & language':'Allgemein & Sprache']],
-    curve:[['curve','Editor'],['mode',english?'Modes':'Modi'],['curve1980','1980 MHz'],['curve2265','2265 MHz'],['save',english?'Apply & save':'Anwenden & speichern']],
-    profiles:[['profiles',english?'Profile editor':'Profileditor'],['newprofile',english?'Assign a slot':'Slot belegen'],['exit',english?'Keep on exit':'Beim Beenden behalten']],
+    curve:[['curve','Editor'],['mode',english?'Mode & correction':'Modus & Korrektur'],['curve1980','1980 MHz'],['curve2265','2265 MHz'],['save',english?'Apply & save':'Anwenden & speichern']],
+    startup:[['tray',english?'Tray menu':'Tray-Menü'],['exit',english?'Profile slot':'Profilplatz']],
+    profiles:[['profiles',english?'Profile editor':'Profileditor'],['newprofile',english?'Assign a slot':'Slot belegen'],['exit',english?'Keep on exit':'Beim Beenden behalten'],['tray',english?'Tray menu':'Tray-Menü']],
     pilot:[['pilot',english?'Desktop profile':'Desktopprofil'],['power',english?'Game power limit':'Powerlimit für Spiele']],
     dcc:[['dcc',t('Keine Wiederherstellung nötig')],['dccrecover',t('Wiederherstellung erforderlich')]],
     vram:[['vram',english?'Memory by app':'Speicher pro App'],['background',features.background[0]]],
@@ -118,7 +121,7 @@
   }
   function articleLink(id) {
     if (!articles[id]) return '';
-    const article = id === 'vix' && view !== 'vix' ? '2113' : articles[id];
+    const article = ['mode','tray'].includes(view) ? '2117' : id === 'vix' && view !== 'vix' ? '2113' : articles[id];
     const url = (english?'news.html':'neuigkeiten.html') + '#updates-' + article;
     return `<a class="text-link guide-article" href="${url}">${english?'Read the illustrated guide':'Zum Beitrag mit Beispielen'} ↗</a>`;
   }
@@ -129,7 +132,7 @@
   }
   function screenMarkup(key, highlighted) {
     const screen = screens[key];
-    return `<img src="assets/${screen.file}?v=20261216-guide-21161" alt="${esc(screen.alt)}" width="${screen.width}" height="${screen.height}">${screen.spots.map((spot,index)=>hotspotMarkup(spot,index,key,highlighted)).join('')}`;
+    return `<img src="assets/${screen.file}?v=20261220-guide-2117" alt="${esc(screen.alt)}" width="${screen.width}" height="${screen.height}">${screen.spots.map((spot,index)=>hotspotMarkup(spot,index,key,highlighted)).join('')}`;
   }
   function setCategory(key, focus=false) {
     if (!Object.hasOwn(categories,key)) return false;
@@ -202,12 +205,17 @@
     const screen = key ? screens[key] : null;
     const ownWindow = key === id || Boolean(examples[id]);
     const contextLabel = ownWindow ? t('Im Originalfenster') : key === 'main' ? t('Im Hauptfenster') : key === 'curve' ? t('Im Kurveneditor') : t('In den Einstellungen');
-    const visual = `<div>${examplesMarkup(id)}<div class="image-instruction"><span>${contextLabel}: ${t("Optionen anklicken")}</span><button class="quiet" data-areas aria-pressed="${showAreas}">${t(showAreas?'Klickbereiche ausblenden':'Klickbereiche zeigen')}</button></div><figure class="original-screen ${screen.shape}">${['wide','dcc'].includes(screen.shape)?`<p class="scroll-hint">${t("Fenster seitlich wischen oder mit den Pfeiltasten bewegen →")}</p>`:''}<div class="image-scroll"${['wide','dcc'].includes(screen.shape)?` tabindex="0" role="region" aria-label="${t("Originalfenster, auf kleinen Bildschirmen horizontal scrollbar")}"`:''}><div class="hotspot-image ${screen.shape}">${screenMarkup(key,ownWindow?null:id)}</div></div><figcaption>${esc(screen.caption)} <a href="assets/${esc(screen.file)}" rel="noopener" target="_blank">${english?"Full size":"Originalgröße"} ↗</a></figcaption></figure>${!ownWindow && (key !== 'main' || id === 'fan') ? `<p class="screen-note">${t("Die Aufnahme zeigt den Zugang zu")} ${esc(features[id][0])}. ${t("Die Optionen der Funktion findest du unten erklärt.")}</p>`:''}</div>`;
+    const visual = `<div>${examplesMarkup(id)}<div class="image-instruction"><span>${contextLabel}: ${t("Optionen anklicken")}</span><button class="quiet" data-areas aria-pressed="${showAreas}">${t(showAreas?'Klickbereiche ausblenden':'Klickbereiche zeigen')}</button></div><figure class="original-screen ${screen.shape}"${['mode','tray'].includes(key) ? ` style="max-width:${screen.width}px"` : ''}>${['wide','dcc'].includes(screen.shape)?`<p class="scroll-hint">${t("Fenster seitlich wischen oder mit den Pfeiltasten bewegen →")}</p>`:''}<div class="image-scroll"${['wide','dcc'].includes(screen.shape)?` tabindex="0" role="region" aria-label="${t("Originalfenster, auf kleinen Bildschirmen horizontal scrollbar")}"`:''}><div class="hotspot-image ${screen.shape}">${screenMarkup(key,ownWindow?null:id)}</div></div><figcaption>${esc(screen.caption)} <a href="assets/${esc(screen.file)}" rel="noopener" target="_blank">${english?"Full size":"Originalgröße"} ↗</a></figcaption></figure>${!ownWindow && (key !== 'main' || id === 'fan') ? `<p class="screen-note">${t("Die Aufnahme zeigt den Zugang zu")} ${esc(features[id][0])}. ${t("Die Optionen der Funktion findest du unten erklärt.")}</p>`:''}</div>`;
     $('#dialog-title').textContent = features[id][0];
     dialog.dataset.feature = id;
     $('#back-dialog').hidden = trail.length === 0;
     $('#dialog-body').innerHTML = `<header class="feature-intro"><p class="eyebrow">${Object.values(categories).find(category=>category.items.includes(id)).name.toUpperCase()}</p><p>${esc(topic.purpose)}</p></header>${topic.scenario ? `<aside class="scenario-inline"><h3>${esc(topic.scenarioTitle)}</h3><p>${esc(topic.scenario)}</p></aside>`:''}<div class="feature-layout">${visual}<aside class="feature-summary"><h3>${t("Was bringt dir das?")}</h3><p>${esc(topic.benefit)}</p><h3>${t("So nutzt du es in Play")}</h3><p>${esc(topic.how)}</p><p class="notice">${esc(topic.limit)}</p><div class="related-features" aria-label="${t("Passende Funktionen")}">${related[id].map(next=>`<button data-open="${next}">${esc(features[next][0])} ↗</button>`).join('')}</div>${articleLink(id)}</aside></div><section class="function-reference"><h3>${t("Die Optionen, einzeln erklärt.")}</h3><div class="control-explanations">${topic.controls.map(([title,text])=>`<details><summary>${esc(title)}</summary><p>${esc(text)}</p></details>`).join('')}</div></section>`;
     if (!preserveScroll) dialog.scrollTop = 0;
+  }
+  function syncFeatureLink() {
+    const hash = currentFeature === 'curve' && view === 'mode' ? '#feature-curve-mode' : '#feature-' + currentFeature;
+    if (location.hash !== hash) history.replaceState(history.state, '', hash);
+    syncLanguageLink();
   }
   function openFeature(id, navigatingBack=false, initialView=null) {
     if (!Object.hasOwn(features,id)) return false;
@@ -221,10 +229,7 @@
     }
     currentFeature = id;
     view = examples[id]?.some(([key])=>key===initialView) ? initialView : featureScreens[id];
-    if (location.hash !== '#feature-'+id) {
-      history.replaceState(history.state,'','#feature-'+id);
-      syncLanguageLink();
-    }
+    syncFeatureLink();
     renderFeature(id);
     if (!dialog.open) {dialog.showModal();document.body.classList.add('modal-open');}
     $('#close-dialog').focus({preventScroll:true});
@@ -248,6 +253,7 @@
     if (button?.dataset.example && examples[currentFeature]?.some(([key])=>key===button.dataset.example)) {
       closeTooltip();
       view = button.dataset.example;
+      syncFeatureLink();
       renderFeature(currentFeature,true);
       dialog.querySelector('[data-example="'+view+'"]').focus({preventScroll:true});
       return;
@@ -293,7 +299,8 @@
   });
   function openLinkedFeature() {
     const id = location.hash.startsWith('#feature-') ? location.hash.slice(9) : null;
-    if (id && Object.hasOwn(features,id)) openFeature(id);
+    if (id === 'curve-mode') openFeature('curve',false,'mode');
+    else if (id && Object.hasOwn(features,id)) openFeature(id);
     else if (dialog.open) dialog.close();
   }
   openLinkedFeature();
