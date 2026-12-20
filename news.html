@@ -9,7 +9,7 @@
   <link rel="alternate" hreflang="en" href="news.html">
   <link rel="icon" type="image/png" href="assets/wordmark.png">
   <meta name="description" content="NV-UV Play 2.1.16.1 · Why a flatline can rise again">
-  <link rel="stylesheet" href="styles.css?v=20261216-guide-21161">
+  <link rel="stylesheet" href="styles.css?v=20261220-2117">
   <link rel="stylesheet" href="site-search.css?v=20261022-inline">
   <script src="guide.en.js?v=20261216-guide-21161" defer></script>
   <script src="guide.ui.en.js?v=20261015-v2.1.2" defer></script>
@@ -26,11 +26,12 @@
 </header>
 <main id="top">
   <nav class="section-nav news-version-nav wrap" aria-label="Versions">
+    <a href="#updates-2117">2.1.17</a>
     <a href="#updates-21161">2.1.16.1</a>
-    <a href="#updates-2116">2.1.16</a>
     <details class="news-version-menu" data-news-version-menu>
       <summary>Older versions</summary>
       <ul class="news-version-list">
+        <li><a href="#updates-2116">2.1.16</a></li>
         <li><a href="#updates-2115">2.1.15</a></li>
         <li><a href="#updates-2114">2.1.14</a></li>
         <li><a href="#updates-2113">2.1.13</a></li>
@@ -57,6 +58,64 @@
   </nav>
   <section class="guide-section wrap" aria-labelledby="news-title">
     <div class="section-heading"><div><p class="eyebrow">UPDATES AND DEVELOPMENT</p><h1 id="news-title">Play News</h1></div></div>
+<section class="update-preview" id="updates-2117" aria-labelledby="update-2117-title">
+  <p class="eyebrow">NV-UV Play v2.1.17</p>
+  <h2 id="update-2117-title">The overlay now shows FPS in GTA VI</h2>
+  <nav class="release-topics" aria-label="Topics in version 2.1.17">
+    <a href="#fps-2117">Overlay</a>
+    <a href="#dcc-opengl-2117">DCC</a>
+    <a href="#profile-2117">Startup profile</a>
+    <a href="#scanner-2117">Curve editor</a>
+    <a href="#curve-correction-2117">Curve correction</a>
+    <a href="#fans-2117">Fan control</a>
+    <a href="#tray-2117">System tray</a>
+  </nav>
+  <section class="release-feature-section" id="fps-2117">
+    <h3 id="search-fps-2117">Game detection</h3>
+    <p>While testing the GTA VI community port, I found a detection issue that could affect other games too. The overlay only checked the executable name.</p>
+    <p>For Vodka, LARP and Darner, Play now checks the path and, for some versions, other files in the game folder. FPS can also show up with other launchers if they start the same game process in a supported folder layout.</p>
+  </section>
+  <section class="release-feature-section" id="dcc-opengl-2117">
+    <h3 id="search-dcc-opengl-2117">DCC and OpenGL</h3>
+    <p>DCC needs recent frame times to adjust the GPU clock automatically. Without them, Play shows “Waiting for data” even when DCC has detected the game. I’m looking into how DCC can reliably measure frame times in OpenGL games such as Counter-Strike 1.6.</p>
+  </section>
+  <section class="release-feature-section" id="profile-2117">
+    <h3 id="search-profile-2117">Startup profile</h3>
+    <p>After a restart, Play could fail to apply the startup profile with an error at point 0. If Play confirms that the voltage points have shifted, it reads the stock curve again.</p>
+    <p>After a failed profile change, Play checks the curve offsets, power limit and VRAM offset before confirming that defaults were restored.</p>
+  </section>
+  <section class="release-feature-section" id="scanner-2117">
+    <h3 id="search-scanner-2117">Scanner profiles</h3>
+    <p>The green line could drop after the lock point when reopening a saved Scanner profile. I fixed the display issue. The saved curve stays the same.</p>
+  </section>
+  <section class="release-feature-section" id="curve-correction-2117">
+    <h3 id="search-curve-correction-2117">Curve correction</h3>
+<table class="curve-example-2117"><caption>Gradient Lock example</caption>
+<thead><tr><th scope="col">Curve point</th><th scope="col">Without correction</th><th scope="col">With correction</th></tr></thead><tbody>
+<tr><th scope="row">Voltage</th><td>950 mV</td><td>950 mV</td></tr>
+<tr><th scope="row">Target clock</th><td>2900 MHz</td><td>2900 MHz</td></tr>
+<tr><th scope="row">Clock offset</th><td>+298 MHz</td><td>+311 MHz</td></tr>
+<tr><th scope="row">Readback</th><td>2887 MHz</td><td>2900 MHz</td></tr>
+</tbody></table>
+    <p>In this example, the driver reports 13 MHz less than requested. Play adds 13 MHz to the clock offset at this point when applying the curve. Voltage stays at 950 mV. A small difference may remain depending on the GPU.</p>
+    <p>Correction is off by default. Your card may need more voltage for 2900 MHz. Test the profile under load.</p>
+    <p>The readback is for that curve point. In a game, temperature and power limits affect boost clocks. If voltage drops under load (Vdroop), the GPU may become unstable or fail to sustain its clock speed. The 13 MHz difference alone does not prove Vdroop.</p>
+    <p>Play adjusts each explicit MHz target individually. Offsets you entered and the flatline stay intact. Shared profiles keep the original targets. The switch and correction values stay local. Voltage Lock still corrects automatically.</p>
+    <p>“Start rise at…” appears only in “Flatline + gradient” and defaults to Automatic. Ctrl+Alt+F prepares the flatline.</p>
+    <figure class="release-wide-image"><a href="assets/play-correction-en-v2.1.17.png" target="_blank" rel="noopener"><img src="assets/play-correction-en-v2.1.17.png" loading="lazy" width="374" height="324" alt="Mode menu with Flatline + preset selected and Curve correction enabled."></a><figcaption>You’ll find the setting under Mode.</figcaption></figure>
+  </section>
+  <section class="release-feature-section" id="fans-2117">
+    <h3 id="search-fans-2117">Fan control</h3>
+    <p>With all fans set to Auto, Play could reset fan speeds set by FanControl at startup or when applying a profile. Play now releases only the fans it was controlling.</p>
+  </section>
+  <section class="release-feature-section" id="tray-2117">
+    <h3 id="search-tray-2117">System tray</h3>
+    <p>In the tray, select “Use as startup profile” to apply the active profile at Windows sign-in. Click again to clear the selection.</p>
+    <p>I removed two tooltips that could stay on the desktop after switching profiles. If a switch is blocked, Play still shows the reason.</p>
+    <figure class="release-wide-image"><a href="assets/play-tray-en-v2.1.17.png" target="_blank" rel="noopener"><img src="assets/play-tray-en-v2.1.17.png" loading="lazy" width="288" height="170" alt="Tray menu with separate options for Windows sign-in and exiting Play."></a><figcaption>Here, the active profile stays applied on exit. This leaves the startup profile unchanged.</figcaption></figure>
+  </section>
+</section>
+
 <section class="update-preview" id="updates-21161" aria-labelledby="update-21161-title">
   <p class="eyebrow">NV-UV Play v2.1.16.1</p>
   <h2 id="update-21161-title">Why a flatline can rise again</h2>
@@ -101,6 +160,8 @@
   </section>
 </section>
 
+<details class="news-archive">
+  <summary>NV-UV Play v2.1.16</summary>
 <section class="update-preview" id="updates-2116" aria-labelledby="update-2116-title">
   <p class="eyebrow">NV-UV Play v2.1.16</p>
   <h2 id="update-2116-title">NV-UV Play says hello</h2>
@@ -144,6 +205,8 @@
     <p>The columns in the Community table stay readable at 300% scaling in Play. If the table is wider than the window, scroll to the right to see the rating and source.</p>
   </section>
 </section>
+
+</details>
 
 <details class="news-archive">
   <summary>NV-UV Play v2.1.15</summary>
