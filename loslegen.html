@@ -11,7 +11,7 @@
   <link rel="icon" type="image/png" href="assets/wordmark.png">
   <link rel="stylesheet" href="styles.css?v=20261216-guide-21161">
   <link rel="stylesheet" href="site-search.css?v=20261022-inline">
-  <script src="guide.de.js?v=20261220-guide-2117" defer></script>
+  <script src="guide.de.js?v=20261220-guide-2117b" defer></script>
   <script src="guide-app.js?v=20261220-guide-2117" defer></script>
   <script src="site-navigation.js?v=20261015-v2.1.2" defer></script>
   <script src="site-search.js?v=20261216-guide-21161" defer></script>
@@ -120,7 +120,8 @@
       </details>
       <details>
         <summary id="search-faq-correction">Warum ist die Kurvenkorrektur standardmäßig aus?</summary>
-        <p>Deine Karte kann für 2900 MHz mehr Spannung brauchen als für 2887 MHz. Die Kurvenkorrektur passt den Takt-Offset an, lässt die Zielspannung aber unverändert. Bei Gradient Lock kannst du sie im Kurveneditor unter <strong>Modus</strong> einschalten. Prüfe danach die Stabilität unter Last. Voltage Lock korrigiert automatisch.</p>
+        <p>Deine GPU kann für 2900 MHz mehr Spannung brauchen als für 2887 MHz. Die Kurvenkorrektur ändert den Takt-Offset bei gleicher Zielspannung. Teste das Profil deshalb unter Last. Bei Gradient Lock ist die Korrektur in allen drei Bearbeitungsmodi optional. Bei Voltage Lock korrigiert Play den Lock-Punkt automatisch, wenn es die Kurve erstellt.</p>
+        <p>Die V-Droop-Kompensation kannst du bei Gradient Lock, Voltage Lock und Hard Lock pro Profil einstellen. Stufe 1 verschiebt denselben Zieltakt auf den nächsthöheren Spannungspunkt. Dadurch können Verbrauch und Temperatur steigen.</p>
         <p><a class="text-link" href="funktionen.html#feature-curve-mode">Kurvenkorrektur am Beispiel ansehen <span aria-hidden="true">→</span></a></p>
       </details>
       <details>

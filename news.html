@@ -11,7 +11,7 @@
   <meta name="description" content="NV-UV Play 2.1.16.1 · Why a flatline can rise again">
   <link rel="stylesheet" href="styles.css?v=20261220-2117">
   <link rel="stylesheet" href="site-search.css?v=20261022-inline">
-  <script src="guide.en.js?v=20261220-guide-2117" defer></script>
+  <script src="guide.en.js?v=20261220-guide-2117b" defer></script>
   <script src="guide.ui.en.js?v=20261015-v2.1.2" defer></script>
   <script src="guide-app.js?v=20261220-guide-2117" defer></script>
   <script src="site-navigation.js?v=20261108-news-2110-nav" defer></script>
@@ -67,6 +67,7 @@
     <a href="#profile-2117">Startup profile</a>
     <a href="#scanner-2117">Curve editor</a>
     <a href="#curve-correction-2117">Curve correction</a>
+    <a href="#vdroop-2117">V-droop</a>
     <a href="#fans-2117">Fan control</a>
     <a href="#tray-2117">System tray</a>
   </nav>
@@ -90,19 +91,26 @@
   </section>
   <section class="release-feature-section" id="curve-correction-2117">
     <h3 id="search-curve-correction-2117">Curve correction</h3>
-<table class="curve-example-2117"><caption>Gradient Lock example</caption>
+<table class="curve-example-2117"><caption>2900 MHz at 950 mV</caption>
 <thead><tr><th scope="col">Curve point</th><th scope="col">Without correction</th><th scope="col">With correction</th></tr></thead><tbody>
 <tr><th scope="row">Voltage</th><td>950 mV</td><td>950 mV</td></tr>
 <tr><th scope="row">Target clock</th><td>2900 MHz</td><td>2900 MHz</td></tr>
 <tr><th scope="row">Clock offset</th><td>+298 MHz</td><td>+311 MHz</td></tr>
 <tr><th scope="row">Readback</th><td>2887 MHz</td><td>2900 MHz</td></tr>
 </tbody></table>
-    <p>In this example, the driver reports 13 MHz less than requested. Play adds 13 MHz to the clock offset at this point when applying the curve. Voltage stays at 950 mV. A small difference may remain depending on the GPU.</p>
-    <p>Correction is off by default. Your card may need more voltage for 2900 MHz. Test the profile under load.</p>
-    <p>The readback is for that curve point. In a game, temperature and power limits affect boost clocks. If voltage drops under load (Vdroop), the GPU may become unstable or fail to sustain its clock speed. The 13 MHz difference alone does not prove Vdroop.</p>
-    <p>Play adjusts each explicit MHz target individually. Offsets you entered and the flatline stay intact. Shared profiles keep the original targets. The switch and correction values stay local. Voltage Lock still corrects automatically.</p>
+    <p>In this example, Play reads back 2887 MHz. When you apply the curve, Curve correction raises the clock offset by 13 MHz. The target voltage stays at 950 mV. A small difference may remain depending on your GPU.</p>
+    <p>With Gradient Lock, turn on Curve correction under Mode. It works with Flatline + gradient (or Flatline + preset), Selected point and Free point editing. Play adjusts each target you set in MHz and preserves your manual offsets and the flatline.</p>
+    <p>This option is off by default because your GPU may need more voltage for 2900 MHz. With Voltage Lock, Play automatically corrects the lock point on curves it generates.</p>
+    <p>When you share this profile through UV Try, the community sees a target of 2900 MHz at 950 mV. Your Curve correction setting and the adjusted offset of +311 MHz stay on your PC.</p>
     <p>“Start rise at…” appears only in “Flatline + gradient” and defaults to Automatic. Ctrl+Alt+F prepares the flatline.</p>
     <figure class="release-wide-image"><a href="assets/play-correction-en-v2.1.17.png" target="_blank" rel="noopener"><img src="assets/play-correction-en-v2.1.17.png" loading="lazy" width="374" height="324" alt="Mode menu with Flatline + preset selected and Curve correction enabled."></a><figcaption>You’ll find the setting under Mode.</figcaption></figure>
+  </section>
+  <section class="release-feature-section" id="vdroop-2117">
+    <h3 id="search-vdroop-2117">V-droop compensation per profile</h3>
+    <p>If your GPU needs more than 950 mV to sustain 2900 MHz under load, you can try V-droop compensation. Open Edit profile and set V-droop comp. to Level 1. Play moves the 2900 MHz target to the next higher voltage point on your GPU’s curve.</p>
+    <p>This may help your GPU sustain that clock speed, but power draw and temperature can rise. Compare both settings in the same game and test stability under load.</p>
+    <p>Temperature and the power limit also affect clock speeds in games. The 13 MHz difference in the table alone doesn’t prove that voltage drops under load (Vdroop).</p>
+    <p><button type="button" class="text-link" data-open="profiles">Show the slider in the profile editor <span aria-hidden="true">↗</span></button></p>
   </section>
   <section class="release-feature-section" id="fans-2117">
     <h3 id="search-fans-2117">Fan control</h3>

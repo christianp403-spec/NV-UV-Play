@@ -11,7 +11,7 @@
   <meta name="description" content="NV-UV Play 2.1.16.1 · Warum die Flatline manchmal wieder ansteigt">
   <link rel="stylesheet" href="styles.css?v=20261220-2117">
   <link rel="stylesheet" href="site-search.css?v=20261022-inline">
-  <script src="guide.de.js?v=20261220-guide-2117" defer></script>
+  <script src="guide.de.js?v=20261220-guide-2117b" defer></script>
   <script src="guide-app.js?v=20261220-guide-2117" defer></script>
   <script src="site-navigation.js?v=20261108-news-2110-nav" defer></script>
   <script src="site-search.js?v=20261216-guide-21161" defer></script>
@@ -66,6 +66,7 @@
     <a href="#profile-2117">Startprofil</a>
     <a href="#scanner-2117">Kurveneditor</a>
     <a href="#curve-correction-2117">Kurvenkorrektur</a>
+    <a href="#vdroop-2117">V-Droop</a>
     <a href="#fans-2117">Lüftersteuerung</a>
     <a href="#tray-2117">Tray-Menü</a>
   </nav>
@@ -89,19 +90,26 @@
   </section>
   <section class="release-feature-section" id="curve-correction-2117">
     <h3 id="search-curve-correction-2117">Kurvenkorrektur</h3>
-<table class="curve-example-2117"><caption>Beispiel für Gradient Lock</caption>
+<table class="curve-example-2117"><caption>2900 MHz bei 950 mV</caption>
 <thead><tr><th scope="col">Kurvenpunkt</th><th scope="col">Ohne Korrektur</th><th scope="col">Mit Korrektur</th></tr></thead><tbody>
 <tr><th scope="row">Spannung</th><td>950 mV</td><td>950 mV</td></tr>
 <tr><th scope="row">Zieltakt</th><td>2900 MHz</td><td>2900 MHz</td></tr>
 <tr><th scope="row">Takt-Offset</th><td>+298 MHz</td><td>+311 MHz</td></tr>
 <tr><th scope="row">Ausgelesen</th><td>2887 MHz</td><td>2900 MHz</td></tr>
 </tbody></table>
-    <p>Im Beispiel fehlen 13 MHz. Beim Anwenden erhöht Play den Takt-Offset an diesem Punkt um 13 MHz. Die Spannung bleibt bei 950 mV. Je nach GPU kann eine kleine Abweichung bleiben.</p>
-    <p>Die Korrektur ist standardmäßig aus. Für 2900 MHz braucht deine Karte eventuell mehr Spannung. Teste das Profil deshalb unter Last.</p>
-    <p>Der ausgelesene Wert gilt für den Kurvenpunkt. Im Spiel beeinflussen Temperatur und Power Limit den Boost-Takt. Fällt die Spannung unter Last ab (Vdroop), kann die Karte instabil werden oder den Takt nicht halten. Die 13 MHz allein sind kein Beleg für Vdroop.</p>
-    <p>Play regelt die vorgegebenen MHz-Ziele einzeln nach. Bewusst gesetzte Offsets und die Flatline bleiben erhalten. Geteilte Profile enthalten die ursprünglichen Ziele. Schalter und Korrekturwerte bleiben lokal. Voltage Lock korrigiert weiterhin automatisch.</p>
+    <p>Im Beispiel liest Play 2887 MHz aus. Beim Anwenden erhöht die Kurvenkorrektur den Takt-Offset um 13 MHz. Der Zielpunkt bleibt bei 950 mV. Je nach GPU kann eine kleine Abweichung bleiben.</p>
+    <p>Bei Gradient Lock kannst du die Kurvenkorrektur unter „Modus“ einschalten. Das geht bei „Flatline + Gradient“ bzw. „Flatline + Vorgabe“, „Ausgewählter Punkt“ und „Freie Punktbearbeitung“. Play regelt die vorgegebenen MHz-Ziele einzeln nach. Bewusst gesetzte Offsets und die Flatline bleiben erhalten.</p>
+    <p>Die Option ist standardmäßig aus, weil deine GPU für 2900 MHz mehr Spannung brauchen kann. Bei Voltage Lock korrigiert Play den Lock-Punkt automatisch, wenn es die Kurve erstellt.</p>
+    <p>Teilst du dein Profil über UV Try, sieht die Community in diesem Beispiel 2900 MHz bei 950 mV. Deine Einstellung zur Kurvenkorrektur und der angepasste Offset von +311 MHz bleiben auf deinem PC.</p>
     <p>„Anstieg beginnen bei…“ gibt es nur bei „Flatline + Gradient“. Standard ist „Automatisch“. Strg+Alt+F bereitet die Flatline vor.</p>
     <figure class="release-wide-image"><a href="assets/play-correction-de-v2.1.17.png" target="_blank" rel="noopener"><img src="assets/play-correction-de-v2.1.17.png" loading="lazy" width="381" height="342" alt="Menü „Modus“ mit „Flatline + Vorgabe“ und eingeschalteter Kurvenkorrektur."></a><figcaption>Die Einstellung findest du unter „Modus“.</figcaption></figure>
+  </section>
+  <section class="release-feature-section" id="vdroop-2117">
+    <h3 id="search-vdroop-2117">V-Droop-Kompensation pro Profil</h3>
+    <p>Braucht deine GPU für 2900 MHz unter Last mehr als 950 mV, kannst du die V-Droop-Kompensation testen. Öffne „Profil bearbeiten“ und stelle „V-Droop-Komp.“ auf Stufe 1. Play legt die 2900 MHz dann auf den nächsthöheren Spannungspunkt deiner GPU.</p>
+    <p>Das kann helfen, den Takt zu halten. Dafür können Stromverbrauch und Temperatur steigen. Vergleiche beide Einstellungen im selben Spiel und prüfe die Stabilität unter Last.</p>
+    <p>Auch Temperatur und Power Limit beeinflussen den Takt im Spiel. Die 13 MHz Unterschied aus der Tabelle allein belegen keinen Spannungsabfall unter Last (Vdroop).</p>
+    <p><button type="button" class="text-link" data-open="profiles">Regler im Profilfenster ansehen <span aria-hidden="true">↗</span></button></p>
   </section>
   <section class="release-feature-section" id="fans-2117">
     <h3 id="search-fans-2117">Lüftersteuerung</h3>

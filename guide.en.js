@@ -68,7 +68,7 @@ window.PLAY_GUIDE_EN = {
       ],
       [
         "V-droop comp.",
-        "Choose Off or +1 to +5 voltage steps for each profile. The step size depends on the GPU. Shifting the target point does not guarantee a constant voltage."
+        "Choose Off or one of five levels for each profile. Level 1 moves the same clock target to the next higher voltage point on your GPU’s curve. This may help sustain the clock under load, but power draw and temperature can rise."
       ],
       [
         "Hotkeys and keeping the active profile on exit",
@@ -286,7 +286,7 @@ window.PLAY_GUIDE_EN = {
       ],
       [
         "Curve correction",
-        "With Gradient Lock, Play checks each target you entered in MHz when you apply the curve and adjusts its clock offset if needed. The target voltage, offsets you entered and the flatline stay intact. Voltage Lock corrects automatically."
+        "With Gradient Lock, Play adjusts each MHz target when you apply the curve. The target voltage, your manual offsets and the flatline stay intact. With Voltage Lock, Play automatically corrects the lock point on curves it generates."
       ],
       [
         "Flatline + preset",
@@ -305,12 +305,12 @@ window.PLAY_GUIDE_EN = {
     "scenario": "On the example RTX 5090, reaching 1980 MHz at 875 mV takes a +323 MHz offset. At 1110 mV the stock clock is already 2992 MHz. The driver on this card can cut at most 1000 MHz, leaving 1992 MHz. At a higher target of 2265 MHz, this card has enough room to keep the curve flat to the end. Your GPU may have different limits.",
     "views": {
       "mode": {
-        "purpose": "With Gradient Lock, open Mode in the curve editor to find Curve correction. It’s off by default.",
+        "purpose": "With Gradient Lock, Curve correction is available in all three editing modes. You’ll find it under Mode. It’s off by default.",
         "scenarioTitle": "Set 2900 MHz but read back 2887 MHz?",
         "scenario": "In this example, Play raises the offset at 950 mV from +298 to +311 MHz. The driver then reports 2900 MHz. A small difference may remain on your GPU.",
-        "benefit": "With Gradient Lock, Play checks each target you entered in MHz when you apply the curve and adjusts its clock offset if needed. The target voltage, offsets you entered and the flatline stay intact. Voltage Lock corrects automatically.",
+        "benefit": "With Gradient Lock, Play adjusts each MHz target when you apply the curve. The target voltage, your manual offsets and the flatline stay intact. With Voltage Lock, Play automatically corrects the lock point on curves it generates.",
         "how": "Choose an editing mode, enable Curve correction and apply your curve. Use the curve readback to check the result.",
-        "limit": "Your GPU may need more voltage for 2900 MHz. Test stability under load. Temperature and power limits affect the clock in games."
+        "limit": "If your GPU needs more voltage for 2900 MHz, you can try V-droop compensation in the profile editor. Higher voltage can increase power draw and temperature. Test stability under load."
       }
     }
   },
@@ -1034,7 +1034,7 @@ window.PLAY_GUIDE_EN = {
       ],
       [
         "Voltage Lock",
-        "Points below the target keep their stock clocks. Points to the right are subject to the card’s offset limits. The voltage you measure in a game can vary with load. Voltage Lock applies correction automatically."
+        "Points below the target keep their stock clocks. Points to the right are subject to the card’s offset limits. The voltage you measure in a game can vary with load. Play automatically corrects the lock point on curves it generates."
       ],
       [
         "Hard Lock",
@@ -1042,7 +1042,7 @@ window.PLAY_GUIDE_EN = {
       ],
       [
         "V-droop comp. in the profile editor",
-        "Compensation shifts the profile’s voltage anchor by up to five steps. The step size depends on the GPU. Additional voltage can increase power draw."
+        "V-droop compensation moves the same clock target to a higher voltage point, up to five steps away. Step size depends on the GPU. Extra voltage may help sustain the clock under load, but power draw and temperature can rise."
       ],
       [
         "Gradient Lock on Ampere",

@@ -11,7 +11,7 @@
   <link rel="icon" type="image/png" href="assets/wordmark.png">
   <link rel="stylesheet" href="styles.css?v=20261216-guide-21161">
   <link rel="stylesheet" href="site-search.css?v=20261022-inline">
-  <script src="guide.en.js?v=20261220-guide-2117" defer></script>
+  <script src="guide.en.js?v=20261220-guide-2117b" defer></script>
   <script src="guide.ui.en.js?v=20261015-v2.1.2" defer></script>
   <script src="guide-app.js?v=20261220-guide-2117" defer></script>
   <script src="site-navigation.js?v=20261015-v2.1.2" defer></script>
@@ -121,7 +121,8 @@
       </details>
       <details>
         <summary id="search-faq-correction">Why is Curve correction off by default?</summary>
-        <p>Your GPU may need more voltage for 2900 MHz than for 2887 MHz. Curve correction adjusts the clock offset while keeping the same target voltage. With Gradient Lock, enable it under <strong>Mode</strong> in the curve editor. Test stability under load afterwards. Voltage Lock corrects automatically.</p>
+        <p>Your GPU may need more voltage for 2900 MHz than for 2887 MHz. Curve correction adjusts the clock offset at the same target voltage. Test the profile under load. With Gradient Lock, correction is optional in all three editing modes. With Voltage Lock, Play automatically corrects the lock point on curves it generates.</p>
+        <p>You can set V-droop compensation per profile with Gradient Lock, Voltage Lock and Hard Lock. Level 1 moves the same clock target to the next higher voltage point. This can increase power draw and temperature.</p>
         <p><a class="text-link" href="features.html#feature-curve-mode">See a Curve correction example <span aria-hidden="true">→</span></a></p>
       </details>
       <details>

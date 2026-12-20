@@ -68,7 +68,7 @@ window.PLAY_GUIDE_DE = {
       ],
       [
         "V-Droop-Komp.",
-        "Pro Profil stehen „Aus“ und +1 bis +5 Spannungsschritte zur Wahl. Die Größe eines Schrittes hängt von der GPU ab. Die Verschiebung des Zielpunkts garantiert keine konstante Spannung."
+        "Wähle pro Profil „Aus“ oder eine der fünf Stufen. Stufe 1 verschiebt denselben Zieltakt auf den nächsthöheren Spannungspunkt deiner GPU. Das kann helfen, den Takt unter Last zu halten. Verbrauch und Temperatur können dabei steigen."
       ],
       [
         "Hotkeys und aktives Profil beim Beenden",
@@ -286,7 +286,7 @@ window.PLAY_GUIDE_DE = {
       ],
       [
         "Kurvenkorrektur",
-        "Bei Gradient Lock prüft Play beim Anwenden jedes ausdrücklich in MHz gesetzte Ziel und passt bei Bedarf den Takt-Offset an. Die Zielspannung, bewusst gesetzte Offsets und die Flatline bleiben erhalten. Bei Voltage Lock läuft die Korrektur automatisch."
+        "Bei Gradient Lock regelt Play beim Anwenden die einzelnen MHz-Ziele nach. Die Zielspannung, bewusst gesetzte Offsets und die Flatline bleiben erhalten. Bei Voltage Lock korrigiert Play den Lock-Punkt automatisch, wenn es die Kurve erstellt."
       ],
       [
         "Flatline + Vorgabe",
@@ -305,12 +305,12 @@ window.PLAY_GUIDE_DE = {
     "scenario": "Auf der RTX 5090 im Beispiel braucht der Punkt bei 875 mV für 1980 MHz einen Zuschlag von 323 MHz. Bei 1110 mV liegt der Werkstakt schon bei 2992 MHz. Der Treiber dieser Karte lässt höchstens 1000 MHz Abzug zu. Es bleiben 1992 MHz. Beim höheren Ziel von 2265 MHz reicht der Spielraum auf dieser Karte bis zum Ende der Kurve. Die Werte hängen von deiner GPU ab.",
     "views": {
       "mode": {
-        "purpose": "Bei Gradient Lock findest du die Kurvenkorrektur im Kurveneditor unter „Modus“. Sie ist standardmäßig aus.",
+        "purpose": "Bei Gradient Lock ist die Kurvenkorrektur in allen drei Bearbeitungsmodi verfügbar. Du findest sie unter „Modus“. Standardmäßig ist sie aus.",
         "scenarioTitle": "2900 MHz eingestellt, 2887 MHz ausgelesen?",
         "scenario": "Im Beispiel erhöht Play den Offset bei 950 mV von +298 auf +311 MHz. Der Treiber meldet danach 2900 MHz zurück. Je nach GPU kann eine kleine Abweichung bleiben.",
-        "benefit": "Bei Gradient Lock prüft Play beim Anwenden jedes ausdrücklich in MHz gesetzte Ziel und passt bei Bedarf den Takt-Offset an. Die Zielspannung, bewusst gesetzte Offsets und die Flatline bleiben erhalten. Bei Voltage Lock läuft die Korrektur automatisch.",
+        "benefit": "Bei Gradient Lock regelt Play beim Anwenden die einzelnen MHz-Ziele nach. Die Zielspannung, bewusst gesetzte Offsets und die Flatline bleiben erhalten. Bei Voltage Lock korrigiert Play den Lock-Punkt automatisch, wenn es die Kurve erstellt.",
         "how": "Wähle den Bearbeitungsmodus, aktiviere „Kurvenkorrektur“ und wende die Kurve an. Mit „Kurve zurücklesen“ kannst du das Ergebnis prüfen.",
-        "limit": "Für 2900 MHz braucht deine Karte eventuell mehr Spannung. Prüfe die Stabilität unter Last. Temperatur und Power Limit beeinflussen den Takt im Spiel."
+        "limit": "Braucht deine GPU für 2900 MHz mehr Spannung, kannst du im Profil die V-Droop-Kompensation testen. Mehr Spannung kann Verbrauch und Temperatur erhöhen. Prüfe die Stabilität unter Last."
       }
     }
   },
@@ -1034,7 +1034,7 @@ window.PLAY_GUIDE_DE = {
       ],
       [
         "Voltage Lock",
-        "Unterhalb des Zielpunkts bleiben die Werkstakte erhalten. Rechts davon gelten die Offsetgrenzen der Karte. Die im Spiel gemessene Spannung kann sich mit der Last ändern. Voltage Lock korrigiert automatisch."
+        "Unterhalb des Zielpunkts bleiben die Werkstakte erhalten. Rechts davon gelten die Offsetgrenzen der Karte. Die im Spiel gemessene Spannung kann sich mit der Last ändern. Wenn Play die Kurve erstellt, korrigiert es den Lock-Punkt automatisch."
       ],
       [
         "Hard Lock",
@@ -1042,7 +1042,7 @@ window.PLAY_GUIDE_DE = {
       ],
       [
         "V-Droop-Komp. im Profilfenster",
-        "Die Kompensation verschiebt den Spannungsanker des Profils um bis zu fünf Schritte. Die Schrittweite hängt von der GPU ab. Zusätzliche Spannung kann den Verbrauch erhöhen."
+        "Der Zieltakt bleibt gleich. Play verschiebt ihn um bis zu fünf Punkte in Richtung höherer Spannung. Die Schrittweite hängt von der GPU ab. Das kann helfen, den Takt unter Last zu halten. Verbrauch und Temperatur können dabei steigen."
       ],
       [
         "Gradient Lock auf Ampere",
