@@ -8,8 +8,8 @@
   <link rel="alternate" hreflang="de" href="neuigkeiten.html">
   <link rel="alternate" hreflang="en" href="news.html">
   <link rel="icon" type="image/png" href="assets/wordmark.png">
-  <meta name="description" content="NV-UV Play 2.1.16.1 · Warum die Flatline manchmal wieder ansteigt">
-  <link rel="stylesheet" href="styles.css?v=20261220-2117">
+  <meta name="description" content="NV-UV Play 2.1.17.1 · Presets und Hotkeys">
+  <link rel="stylesheet" href="styles.css?v=20261222-21171">
   <link rel="stylesheet" href="site-search.css?v=20261022-inline">
   <script src="guide.de.js?v=20261220-guide-2117b" defer></script>
   <script src="guide-app.js?v=20261220-guide-2117" defer></script>
@@ -25,11 +25,12 @@
 </header>
 <main id="top">
   <nav class="section-nav news-version-nav wrap" aria-label="Versionen">
+    <a href="#updates-21171">2.1.17.1</a>
     <a href="#updates-2117">2.1.17</a>
-    <a href="#updates-21161">2.1.16.1</a>
     <details class="news-version-menu" data-news-version-menu>
       <summary>Ältere Versionen</summary>
       <ul class="news-version-list">
+        <li><a href="#updates-21161">2.1.16.1</a></li>
         <li><a href="#updates-2116">2.1.16</a></li>
         <li><a href="#updates-2115">2.1.15</a></li>
         <li><a href="#updates-2114">2.1.14</a></li>
@@ -57,6 +58,45 @@
   </nav>
   <section class="guide-section wrap" aria-labelledby="news-title">
     <div class="section-heading"><div><p class="eyebrow">UPDATES UND ENTWICKLUNG</p><h1 id="news-title">Play-Neuigkeiten</h1></div></div>
+<section class="update-preview" id="updates-21171" aria-labelledby="update-21171-title">
+  <p class="eyebrow">NV-UV Play v2.1.17.1</p>
+  <h2 id="update-21171-title">Presets und Hotkeys</h2>
+  <nav class="release-topics" aria-label="Themen in Version 2.1.17.1">
+    <a href="#eco-21171">Power Limit</a>
+    <a href="#hotkeys-21171">Hotkeys</a>
+    <a href="#database-21171">Spieledatenbank</a>
+  </nav>
+  <section class="release-feature-section release-feature-lead" id="eco-21171">
+    <div>
+      <h3 id="search-eco-21171">Power Limit bei Presets</h3>
+      <p>Lag das Power Limit eines Presets unter dem Mindestwert der Grafikkarte, konnte Play das Preset nicht anwenden. Dieser Fehler ist behoben.</p>
+      <p>Play liest jetzt den zulässigen Bereich direkt von der Grafikkarte aus und passt das Power Limit der integrierten Presets bei Bedarf an. Gespeicherte Profile bleiben unverändert.</p>
+    </div>
+    <figure>
+      <a href="assets/play-eco-de-v2.1.17.1.png" target="_blank" rel="noopener"><img src="assets/play-eco-de-v2.1.17.1.png" loading="lazy" width="750" height="780" alt="Eigenes Profil auf Basis von Eco mit einem Power Limit von 84 %."></a>
+      <figcaption><strong>Beispiel mit dem Eco-Profil</strong><br>Liegt die Untergrenze einer RTX 5070 Ti bei 84 %, verwendet Play diesen Wert statt der vorgesehenen 83 %.</figcaption>
+    </figure>
+  </section>
+  <section class="release-feature-section release-feature-lead" id="hotkeys-21171">
+    <div>
+      <h3 id="search-hotkeys-21171">Profil-Hotkeys ausschalten</h3>
+      <p>Unter <strong>Einstellungen → Hotkeys</strong> kannst du alle globalen Profil-Hotkeys gemeinsam ausschalten. Deine Belegungen bleiben gespeichert.</p>
+      <p>Den Overlay-Hotkey schaltest du separat aus. Wähle bei <strong>Overlay ein-/ausschalten</strong> die Option <strong>Keine</strong> und klicke auf <strong>Speichern</strong>.</p>
+      <p>Oben siehst du, ob Play gerade einen Tastatur- oder Maus-Hook nutzt.</p>
+    </div>
+    <figure>
+      <a href="assets/play-hotkeys-de-v2.1.17.1.png" target="_blank" rel="noopener"><img src="assets/play-hotkeys-de-v2.1.17.1.png" loading="lazy" width="1950" height="2088" alt="Profil-Hotkeys aus, Overlay-Hotkey auf „Keine“. Die Anzeige meldet keine aktiven globalen Eingabe-Hooks."></a>
+      <figcaption>In diesem Beispiel sind beide ausgeschaltet. Play nutzt keinen globalen Eingabe-Hook.</figcaption>
+    </figure>
+  </section>
+  <section class="release-feature-section" id="database-21171">
+    <div>
+      <h3 id="search-database-21171">Spieledatenbank 2.60</h3>
+      <p>Die mitgelieferte Spieledatenbank enthält <strong>789 Spiele</strong>.</p>
+    </div>
+  </section>
+</section>
+
 <section class="update-preview" id="updates-2117" aria-labelledby="update-2117-title">
   <p class="eyebrow">NV-UV Play v2.1.17</p>
   <h2 id="update-2117-title">Das Overlay zeigt jetzt FPS in GTA VI</h2>
@@ -124,6 +164,8 @@
   </section>
 </section>
 
+<details class="news-archive">
+  <summary>NV-UV Play v2.1.16.1</summary>
 <section class="update-preview" id="updates-21161" aria-labelledby="update-21161-title">
   <p class="eyebrow">NV-UV Play v2.1.16.1</p>
   <h2 id="update-21161-title">Warum die Flatline manchmal wieder ansteigt</h2>
@@ -167,6 +209,8 @@
     <p>Eine weiter abgesenkte Grenze kann den flachen Abschnitt verlängern. Das Feld allein ändert eure Kurve noch nicht. Prüft nach einem Windows-Neustart, welche Grenze der Treiber tatsächlich meldet. Die Werte im Bild dienen nur zur Erklärung und sind keine Empfehlung für eure GPU.</p>
   </section>
 </section>
+
+</details>
 
 <details class="news-archive">
   <summary>NV-UV Play v2.1.16</summary>
