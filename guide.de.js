@@ -12,7 +12,7 @@ window.PLAY_GUIDE_DE = {
       ],
       [
         "Eco",
-        "Eco zielt auf einen niedrigen Verbrauch. Vergleiche bei gleichem FPS-Limit, ob dein Spiel die gewünschte Bildrate auch mit dem geringeren Zieltakt erreicht."
+        "Eco zielt auf einen niedrigen Verbrauch. Play passt das Powerlimit aller Desktop-Vorgaben an den Bereich an, den deine Karte meldet. Liegt die Untergrenze bei 84 %, verwendet Eco zum Beispiel 84 % statt 83 %. Eigene Profile bleiben unverändert."
       ],
       [
         "Balanced",
@@ -130,7 +130,7 @@ window.PLAY_GUIDE_DE = {
       ],
       [
         "Datenbank-Update",
-        "Die mit Play 2.1.17 ausgelieferte Datenbank 2.57 enthält 784 Spiele. Ein Datenbank-Update kann die Liste unabhängig von der installierten Play-Version erweitern."
+        "Die mit Play 2.1.17.1 ausgelieferte Datenbank 2.60 enthält 789 Spiele. Ein Datenbank-Update kann die Liste unabhängig von der installierten Play-Version erweitern."
       ],
       [
         "MFG für ein Spiel wählen",
@@ -1209,7 +1209,7 @@ window.PLAY_GUIDE_DE = {
     ]
   },
   "hotkeys": {
-    "purpose": "Unter Einstellungen → Hotkeys kannst du die Tasten für den Profilwechsel, jeden der sechs Slots und das Overlay selbst belegen.",
+    "purpose": "Unter Einstellungen → Hotkeys kannst du die globalen Profil-Hotkeys gemeinsam ausschalten. Die Belegungen bleiben gespeichert. Den Overlay-Hotkey stellst du separat ein.",
     "benefit": "Mit Strg + linker Alt-Taste + 1 aktivierst du standardmäßig Slot 1 auf der primären GPU. Die 0 stellt den GPU-Standard wieder her. Das funktioniert auch bei minimiertem Hauptfenster.",
     "how": "Klicke auf eine Belegung, drücke die neue Tastenkombination und speichere die Änderung. Für Skripte bietet Play auch eine Profilsteuerung per Kommandozeile.",
     "limit": "Für die CMD-Steuerung muss Play mit aktivierter Profilsteuerung laufen. Starte das aufrufende Programm mit Administratorrechten unter demselben Windows-Benutzer in derselben Sitzung.",
@@ -1220,23 +1220,23 @@ window.PLAY_GUIDE_DE = {
       ],
       [
         "GPU-Standard wiederherstellen",
-        "Die Tastenkombination mit 0 ruft den GPU-Standard auf. Deine gespeicherten Profile bleiben erhalten."
+        "Mit der Standardbelegung stellt Strg + linke Alt-Taste + 0 den GPU-Standard wieder her. Im Beispiel ist dafür keine Taste belegt."
       ],
       [
         "Slot 1 bis 6",
         "Die Ziffer bezeichnet den Platz. Prüfe vor dem Wechsel, welches Profil dort gespeichert ist."
       ],
       [
-        "Overlay ein- und ausblenden",
-        "Standardmäßig schaltest du das Overlay mit Strg + linker Alt-Taste + O um."
+        "Overlay ein-/ausschalten",
+        "Standardmäßig schaltest du das Overlay mit Strg + linker Alt-Taste + O um. Wähle in dieser Zeile „Keine“ und speichere, um das Kürzel zu entfernen. Die Overlay-Anzeige kannst du weiterhin in Play umschalten."
       ],
       [
         "Alle gespeicherten Profile einschließen",
         "So erreichst du beim Durchschalten auch gespeicherte Profile außerhalb der sechs Slots. Die Zifferntasten bleiben den Slots zugeordnet."
       ],
       [
-        "Hotkeys zurücksetzen und speichern",
-        "Setze die Belegung bei Bedarf auf die Vorgaben zurück und bestätige mit „Speichern“."
+        "Profil-Hotkeys zurücksetzen und speichern",
+        "Bei ausgeschalteten Profil-Hotkeys setzt diese Schaltfläche nur die Profilbelegungen zurück. Der Schalter bleibt aus. Klicke auf „Speichern“, um die Änderungen zu übernehmen."
       ],
       [
         "Tastenkürzel im Fenster",
@@ -1245,6 +1245,14 @@ window.PLAY_GUIDE_DE = {
       [
         "Profilsteuerung per CMD",
         "NV-UV-Play.exe --status --json und --list-slots --json geben Status und Slotliste aus. --profile 1 aktiviert den belegten Slot 1, --restore-default stellt den GPU-Standard wieder her und --auto wechselt zu UV Pilot."
+      ],
+      [
+        "Aktive Eingabe-Hooks",
+        "Oben siehst du, ob Play gerade einen Tastatur- oder Maus-Hook nutzt. Unter jeder Aktion steht die Art der Belegung. Ein Standard-Hotkey funktioniert ohne Hook. Änderungen gelten erst nach dem Speichern."
+      ],
+      [
+        "Globale Profil-Hotkeys aktivieren",
+        "Schalte die Profil-Hotkeys aus und speichere. Beim erneuten Einschalten stehen deine Belegungen wieder bereit. Um ein einzelnes Kürzel zu löschen, wähle in seiner Zeile „Keine“."
       ]
     ]
   },
@@ -1480,16 +1488,17 @@ window.PLAY_SCREENS_DE = {
       ["background", 2, [71.351, 24.218, 24.505, 50.406], "Windows-Autostart pausieren"],
       ["background", 3, [61.622, 90.151, 20.36, 6.141], "Auswahl speichern"]
     ]},
-  hotkeys: {"file": "play-hotkeys-de-v2.1.16.1.png", "width": 975, "height": 1163, "shape": "wide", "alt": "Standardtasten für Profilwechsel, GPU-Standard, sechs Profilplätze und Overlay", "caption": "Mit Strg + linker Alt-Taste + 1 aktivierst du Slot 1. Mit der 0 stellst du den GPU-Standard wieder her.",
+  hotkeys: {"file":"play-hotkeys-de-v2.1.17.1.png","width":1950,"height":2088,"shape":"wide","alt":"Profil-Hotkeys aus, Overlay-Hotkey auf „Keine“ und keine globalen Eingabe-Hooks aktiv","caption":"Beispiel mit eigener Belegung. Strg + Umschalt + F7 bleibt für Slot 1 gespeichert, ist aber inaktiv.",
     "spots": [
-      ["hotkeys", 0, [3.077, 13.414, 92.308, 8.942], "Voriges und nächstes Profil"],
-      ["hotkeys", 1, [3.077, 22.872, 92.308, 4.213], "GPU-Standard wiederherstellen"],
-      ["hotkeys", 2, [3.077, 27.601, 92.308, 27.859], "Slot 1 bis 6"],
-      ["hotkeys", 3, [3.077, 55.976, 92.308, 4.213], "Overlay ein- und ausblenden"],
-      ["hotkeys", 4, [3.282, 61.737, 91.897, 5.159], "Alle gespeicherten Profile einschließen"],
-      ["hotkeys", 5, [3.282, 68.186, 22.667, 4.213], "Hotkeys zurücksetzen und speichern"],
-      ["hotkeys", 6, [3.077, 74.291, 92.923, 11.092], "Tastenkürzel im Fenster"],
-      ["hotkeys", 5, [83.385, 93.551, 13.333, 4.213], "Speichern"]
+      ["hotkeys",8,[3.282,7.759,90.359,4.981],"Aktive Eingabe-Hooks"],
+      ["hotkeys",9,[3.333,14.272,90.308,10.153],"Globale Profil-Hotkeys aktivieren"],
+      ["hotkeys",0,[3.282,25.814,90.359,9.77],"Voriges und nächstes Profil"],
+      ["hotkeys",1,[3.282,36.015,90.359,4.837],"GPU-Standard wiederherstellen"],
+      ["hotkeys",2,[3.282,41.188,90.359,31.322],"Slot 1 bis 6"],
+      ["hotkeys",3,[3.282,73.132,90.359,5.029],"Overlay ein-/ausschalten"],
+      ["hotkeys",4,[4.41,80.364,43.385,4.167],"Alle gespeicherten Profile einschließen"],
+      ["hotkeys",5,[3.487,86.877,27.333,3.544],"Profil-Hotkeys zurücksetzen und speichern"],
+      ["hotkeys",5,[83.282,93.008,13.436,4.55],"Speichern"]
     ]},
   pilot: {"file": "play-pilot-de-v2.1.16.1.png", "width": 930, "height": 1140, "shape": "portrait", "alt": "UV Pilot mit MFG für Spiele und Eco für den Desktop", "caption": "Play 2.1.16.1 · Im Beispiel nutzt UV Pilot für Spiele MFG und wechselt danach zurück zu Eco. Geschützte Spiele behalten ihre Zuordnung.",
     "spots": [

@@ -12,7 +12,7 @@ window.PLAY_GUIDE_EN = {
       ],
       [
         "Eco",
-        "Eco prioritizes lower power use. Keep the same FPS cap and check whether your game still reaches the frame rate you want at the lower target clock."
+        "Eco prioritizes lower power use. Play adjusts the power limit of each built-in desktop preset to the range your card reports. For example, if the minimum is 84%, Eco uses 84% instead of 83%. Your custom profiles stay unchanged."
       ],
       [
         "Balanced",
@@ -130,7 +130,7 @@ window.PLAY_GUIDE_EN = {
       ],
       [
         "Database update",
-        "Play 2.1.17 ships with database 2.57 covering 784 games. A database update can add entries without changing the installed Play version."
+        "Play 2.1.17.1 ships with database 2.60 covering 789 games. A database update can add entries without changing the installed Play version."
       ],
       [
         "Choose MFG for a game",
@@ -1209,7 +1209,7 @@ window.PLAY_GUIDE_EN = {
     ]
   },
   "hotkeys": {
-    "purpose": "Open Settings → Hotkeys to assign shortcuts for cycling profiles, selecting any of the six slots and toggling the overlay.",
+    "purpose": "In Settings → Hotkeys, you can turn off all global profile hotkeys and keep your saved bindings. The overlay hotkey has its own setting.",
     "benefit": "By default, Ctrl + Left Alt + 1 activates slot 1 on the primary GPU. Use 0 instead of 1 to restore GPU defaults. Both work with the main window minimized.",
     "how": "Click an assignment, press the new key combination and save the change. Play also supports profile control from the command line for scripts.",
     "limit": "For CMD control, Play must be running with profile control enabled. Run the calling program as administrator under the same Windows account in the same session.",
@@ -1220,7 +1220,7 @@ window.PLAY_GUIDE_EN = {
       ],
       [
         "Restore GPU defaults",
-        "The shortcut ending in 0 restores GPU defaults. Your saved profiles remain available."
+        "By default, Ctrl + Left Alt + 0 restores GPU defaults. In this example, no shortcut is assigned to this action."
       ],
       [
         "Slots 1 to 6",
@@ -1228,15 +1228,15 @@ window.PLAY_GUIDE_EN = {
       ],
       [
         "Toggle overlay",
-        "The default shortcut for toggling the overlay is Ctrl + Left Alt + O."
+        "The default shortcut is Ctrl + Left Alt + O. Select None in this row and save to remove the shortcut. You can still toggle the overlay in Play."
       ],
       [
         "Include all saved profiles",
         "Include saved profiles outside the six slots when cycling. Number shortcuts still select the corresponding slots."
       ],
       [
-        "Reset and save hotkeys",
-        "Restore the default assignments if needed, then select Save."
+        "Reset profile hotkeys and save",
+        "When profile hotkeys are off, this button resets only the profile bindings. The switch stays off. Select Save to apply your changes."
       ],
       [
         "In-window shortcuts",
@@ -1245,6 +1245,14 @@ window.PLAY_GUIDE_EN = {
       [
         "Profile control via CMD",
         "Use NV-UV-Play.exe --status --json and --list-slots --json to read status and list slots. Use --profile 1 to activate an occupied slot 1, --restore-default to restore GPU defaults and --auto to switch to UV Pilot."
+      ],
+      [
+        "Active input hooks",
+        "The status at the top shows whether Play is using a keyboard or mouse hook. Each row shows how its shortcut works. A standard hotkey works without a hook. Changes take effect when you save."
+      ],
+      [
+        "Enable global profile hotkeys",
+        "Turn the switch off and save. Your bindings are available again when you turn it back on. To clear a single shortcut, select None in its row."
       ]
     ]
   },
@@ -1480,16 +1488,17 @@ window.PLAY_SCREENS_EN = {
       ["background", 2, [71.351, 24.218, 24.505, 47.393], "Pause Windows startup"],
       ["background", 3, [67.658, 90.151, 16.486, 6.141], "Save selection"]
     ]},
-  hotkeys: {"file": "play-hotkeys-en-v2.1.16.1.png", "width": 975, "height": 1163, "shape": "wide", "alt": "Default shortcuts for switching profiles, restoring GPU defaults, selecting six slots and toggling the overlay", "caption": "Press Ctrl + Left Alt + 1 to activate slot 1. Use 0 instead of 1 to restore GPU defaults.",
+  hotkeys: {"file":"play-hotkeys-en-v2.1.17.1.png","width":1950,"height":2088,"shape":"wide","alt":"Profile hotkeys off, overlay shortcut set to None and no global input hooks active","caption":"Example with custom bindings. Ctrl + Shift + F7 is still assigned to slot 1 but is inactive.",
     "spots": [
-      ["hotkeys", 0, [3.077, 13.414, 92.308, 8.942], "Previous and next profile"],
-      ["hotkeys", 1, [3.077, 22.872, 92.308, 4.213], "Restore GPU defaults"],
-      ["hotkeys", 2, [3.077, 27.601, 92.308, 27.859], "Slots 1 to 6"],
-      ["hotkeys", 3, [3.077, 55.976, 92.308, 4.213], "Toggle overlay"],
-      ["hotkeys", 4, [3.282, 61.737, 91.897, 5.159], "Include all saved profiles"],
-      ["hotkeys", 5, [3.282, 68.186, 16.205, 4.213], "Reset and save hotkeys"],
-      ["hotkeys", 6, [3.077, 74.291, 92.923, 9.114], "In-window shortcuts"],
-      ["hotkeys", 5, [83.795, 93.551, 12.923, 4.213], "Save"]
+      ["hotkeys",8,[3.282,7.759,90.359,4.981],"Active input hooks"],
+      ["hotkeys",9,[3.333,14.272,90.308,7.854],"Enable global profile hotkeys"],
+      ["hotkeys",0,[3.282,23.515,90.359,9.77],"Previous and next profile"],
+      ["hotkeys",1,[3.282,33.716,90.359,4.837],"Restore GPU defaults"],
+      ["hotkeys",2,[3.282,38.889,90.359,31.322],"Slots 1 to 6"],
+      ["hotkeys",3,[3.282,70.833,90.359,5.029],"Toggle overlay"],
+      ["hotkeys",4,[4.41,78.065,43.385,4.167],"Include all saved profiles"],
+      ["hotkeys",5,[3.487,84.579,21.641,4.454],"Reset profile hotkeys and save"],
+      ["hotkeys",5,[84,93.008,12.718,4.55],"Save"]
     ]},
   pilot: {"file": "play-pilot-en-v2.1.16.1.png", "width": 930, "height": 1140, "shape": "portrait", "alt": "UV Pilot with MFG for games and Eco for the desktop", "caption": "Play 2.1.16.1 · In this example UV Pilot uses MFG for games and returns to Eco afterwards. Protected games keep their assignments.",
     "spots": [

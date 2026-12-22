@@ -91,7 +91,7 @@
   const articles = {
     curve:'21161',vix:'21161',stabilizer:'2113',settings:'2116',exit:'2116',power:'2115',
     startup:'2117',fan:'2117',dcc:'2117',
-    vram:'2114',background:'2114',hotkeys:'2114',overlay:'2112',community:'2112'
+    vram:'2114',background:'2114',hotkeys:'21171',overlay:'2112',community:'2112'
   };
   const dialog = $('#feature-dialog');
   const tooltip = $('#control-tooltip');
